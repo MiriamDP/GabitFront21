@@ -1,0 +1,11 @@
+<main>
+    <div class="image-container">
+        <img src="assets/2647626.jpg">
+    </div>
+    <login-form class="card" (submitForm)="onLogin($event)" [resetPassword]="resetPassword()" [isLoading]="isLoading()"></login-form>
+    @if(errorMessage()){
+        <div>
+            <p>{{errorMessage()}}</p>
+        </div>
+    }
+</main>

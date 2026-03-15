@@ -1,0 +1,5 @@
+@if (formUtils.isInvalidField(formGroup(),fieldName())) {
+    <span class="error">
+            {{formUtils.getFieldError(formGroup(),fieldName())}}
+    </span>
+}

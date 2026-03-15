@@ -1,0 +1,11 @@
+<main>
+    <div class="image-container">
+        <img src="assets/2647626.jpg">
+    </div>
+    <sign-up-form class="card" (submitForm)="onSignUp($event)" [isLoading]="isLoading()"></sign-up-form>
+    @if(errorMessage()){
+        <div>
+            <p>{{errorMessage()}}</p>
+        </div>
+    }
+</main>

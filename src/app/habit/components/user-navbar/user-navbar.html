@@ -1,0 +1,16 @@
+  <div class="user-section">
+    @if (user()?.photo) {
+        <div class="user-avatar">
+          <img [src]="user()?.photo" alt="Foto de perfil" class="avatar-image"> 
+        </div>
+    }@else {
+        <div>
+          <div class="user-avatar">
+            {{ user()?.username?.charAt(0)?.toUpperCase() || 'U' }}
+          </div>
+        </div>
+    }
+    <div class="user-info">
+      <p class="user-name">{{ user()?.username || 'Usuario' }}</p>
+    </div>
+  </div>
