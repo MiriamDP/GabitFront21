@@ -17,7 +17,7 @@ type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private _user = signal<User | null>(null);
+  private _user = signal<User | null>(JSON.parse(localStorage.getItem('user')??'null'));
   private _token = signal<string | null>(localStorage.getItem('token'));
 
   private _authStatus = signal<AuthStatus>('checking');
@@ -51,6 +51,7 @@ export class AuthService {
         this._user.set(resp.user);
         this._token.set(resp.access_token);
         localStorage.setItem('token', resp.access_token);
+        localStorage.setItem('user', JSON.stringify(resp.user));
       }),
       map(() => true), //debe devolver un observable de true?
       catchError((error: any) => {
@@ -81,11 +82,9 @@ export class AuthService {
         //no se setean el resto porque en la respuesta solo obtenemos true o false
         // this._user.set(resp.user);
         this._authStatus.set('authenticated');
-        // this._token.set(resp.access_token);
-
-        // localStorage.setItem('token', resp.access_token);
-
-        //seteamos cookie
+        //las seteamos del local storage y no del backend porque en el backend solo obtenemos true o false, podriamos hacerlo desde el backend
+        this._token.set(localStorage.getItem('token'));
+        this._user.set(JSON.parse(localStorage.getItem('user')??'null'));
       }),
       map(() => true), 
       catchError((error: any) => {
