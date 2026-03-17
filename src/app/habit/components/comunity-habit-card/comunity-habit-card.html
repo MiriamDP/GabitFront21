@@ -1,12 +1,26 @@
-<div class="card">
-    <div class="main-info">
-        <h1>{{habit().name}}</h1>
-        <h3>{{habit().category?.name}}</h3>
+<div class="habit-card" [style.border-left]="'4px solid ' + habit().color">
+
+    <div class="habit-header">
+        <div class="habit-category">
+            <span class="category-name">{{ habit().category?.name | category }}</span>
+        </div>
     </div>
-    <p>Descripcion: Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta eum nobis deleniti, doloremque quis laboriosam nisi aliquam perferendis placeat mollitia dolorum natus esse architecto veritatis pariatur id provident vel laudantium!</p>
-    <div class="duration-info">
-        <h5>Niveles: 5</h5>
-        <h5>Misiones: 5</h5>
+
+    <div class="habit-body">
+        <h3 class="habit-name">{{ habit().name }}</h3>
+        <p class="habit-description">{{ habit().description }}</p>
     </div>
-    <button>Ver mas</button>
+
+    <div class="habit-stats">
+        <div class="stat-item">
+            <span class="stat-text">{{ habit().total_levels }} niveles</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-text">{{ habit().total_missions }} misiones</span>
+        </div>
+    </div>
+
+    <div class="habit-actions">
+        <button class="delete">Ver mas</button>
+    </div>
 </div>
