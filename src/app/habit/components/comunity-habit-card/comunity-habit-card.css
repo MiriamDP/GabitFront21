@@ -1,0 +1,12 @@
+.card{
+    width: 20vw;
+    background-color: white;
+
+    .main-info{
+        display: flex;
+    }
+
+    .duration-info{
+        display: flex;
+    }
+}
