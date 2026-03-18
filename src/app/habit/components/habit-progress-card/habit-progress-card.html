@@ -1,0 +1,73 @@
+<div class="habit-card" [routerLink]="['../habit',habit().idHabit]" [style.border-left]="'4px solid '+ habit().color">
+
+    <div class="habit-header">
+        <div class="habit-category">
+            <!-- <lucide-icon [name]="habit.category_icon || 'circle'"></lucide-icon> -->
+            <span class="category-name">{{ habit().category?.name || 'General' }}</span>
+        </div>
+        @if (habit().visibility) {
+        <div class="habit-badge">Público</div>
+        }@else {
+        <div class="habit-badge">Privado</div>
+        }
+    </div>
+
+    <div class="habit-body">
+        <h3 class="habit-name">{{ habit().name }}</h3>
+        <p class="habit-description">{{ habit().description }}</p>
+    </div>
+
+    <button (click)="print()">Imprimir</button>
+
+    <!-- Nivel actual -->
+    <div class="habit-level-info">
+        <div class="level-badge" [style.background-color]="habit().color + '22'" [style.color]="habit().color">
+            <!-- <lucide-icon name="Zap" size="14"></lucide-icon> -->
+            <span>Nivel {{ habit().current_level }} de {{ habit().total_levels }}</span>
+        </div>
+        <div class="days-active">
+            <!-- <lucide-icon name="Calendar1" size="14"></lucide-icon> -->
+            <span>{{ habit().days_active | dayCounter}}</span>
+        </div>
+    </div>
+
+    <!-- Progreso del nivel actual -->
+    @if (habit().current_level_missions>0) {
+        <div class="progress-header">
+            <span class="progress-label">Nivel {{ habit().current_level }}</span>
+            <span class="progress-percentage">
+                {{ habit().current_level_completed }}/{{ habit().current_level_missions }} misiones
+            </span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" [style.width.%]="getCurrentLevelPercentage()"
+                [style.background-color]="habit().color">
+            </div>
+        </div>
+        @if(getMissionsRemaining()>0){
+            <p class="missions-remaining">
+                <!-- <lucide-icon name="Lock" size="12"></lucide-icon> -->
+                {{ getMissionsRemaining() | missionRemaining}}
+            </p>
+        }
+
+        @if(getMissionsRemaining()===0 && habit().current_level_missions>0){
+        <p class="missions-remaining level-complete">
+            <!-- <lucide-icon name="CircleCheck" size="12"></lucide-icon> -->
+            ¡Nivel completado!
+        </p>
+        }
+    }
+    <!-- <div class="habit-progress" *ngIf="(habit.current_level_missions ?? 0) > 0">
+        <p class="missions-remaining level-complete"
+            *ngIf="getMissionsRemaining(habit) === 0 && (habit.current_level_missions ?? 0) > 0">
+            <lucide-icon name="CircleCheck" size="12"></lucide-icon>
+            ¡Nivel completado!
+        </p>
+    </div> -->
+
+    <div class="habit-footer">
+        <span class="creation-date">Creado el {{ habit().created_at | date: 'longDate':'es-ES'}}</span>
+        <span class="creation-date">Por: {{ habit().author.username }}</span>
+    </div>
+</div>

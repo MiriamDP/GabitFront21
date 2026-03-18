@@ -6,6 +6,7 @@ import { LibraryPage } from './pages/library-page/library-page';
 import { EditProfilePage } from './pages/edit-profile-page/edit-profile-page';
 import { CommunityPage } from './pages/community-page/community-page';
 import { HabitDetailPage } from './pages/habit-detail-page/habit-detail-page';
+import { HabitCreationPage } from './pages/habit-creation-page/habit-creation-page';
 
 export const habitRoutes: Routes = [
     {path:'', component: HabitLayout, children:[
@@ -30,6 +31,7 @@ export const habitRoutes: Routes = [
             icon:'user'
         }},
     ]},
+    {path:'habit/new', component: HabitCreationPage},
     {path:'habit/:id', component: HabitDetailPage},
     {path:'**',redirectTo:'dashboard'}
 ];
