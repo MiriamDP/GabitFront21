@@ -152,3 +152,9 @@
   }
 
 }
+
+@media (max-width: 768px) {
+  .section-title { font-size: 1.5rem; }
+  .habit-card { border-radius: 20px; padding: 1.5rem; }
+  .habit-name { font-size: 1.3rem; }
+}
