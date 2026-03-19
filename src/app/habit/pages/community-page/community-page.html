@@ -1,8 +1,10 @@
-<h1>Encuentra tu proximo habito</h1>
-<h3>Sube de nivel</h3>
 
-<section class="container">
-    @for (habit of habitsResource.value(); track habit.idHabit) {
-        <comunity-habit-card [habit]="habit"></comunity-habit-card>
-    }
+<section class="main-content">
+    <h1>Encuentra tu proximo habito</h1>
+    <h3>Sube de nivel</h3>
+    <div class="habits-grid">
+        @for (habit of habitsResource.value(); track habit.idHabit) {
+            <comunity-habit-card [habit]="habit"></comunity-habit-card>
+        }
+    </div>
 </section>
