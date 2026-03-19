@@ -1,66 +1,59 @@
 <main class="main-content">
+    <header class="dashboard-header">
+        <app-greeting [username]="username"></app-greeting>
+        <button class="btn-create" [routerLink]="['../habit/new']">
+            <!-- <lucide-icon name="plus" size="18" style="margin-right: 8px;"></lucide-icon> -->
+            Crear hábito
+        </button>
+    </header>
 
-  <div class="dashboard-container">
+    <section class="stats-grid">
 
-        <header class="dashboard-header">
-            <app-greeting [username]="username"></app-greeting>
-            <button class="btn-create" [routerLink]="['../habit/new']">
-                <!-- <lucide-icon name="plus" size="18" style="margin-right: 8px;"></lucide-icon> -->
-                Crear hábito
-            </button>
-        </header>
+        <app-stat-card statName="habits" title="Puntos conseguidos" [stat]="statsResource.value()?.total_points ?? 0"></app-stat-card>
+        <app-stat-card statName="levels" title="Niveles superados" [stat]="statsResource.value()?.total_completed_levels ?? 0"></app-stat-card>
+        <app-stat-card statName="missions" title="Misiones completadas" [stat]="statsResource.value()?.total_completed_missions ?? 0"></app-stat-card>
+        <app-stat-card statName="streak" title="Caminos completados" [stat]="statsResource.value()?.total_completed_habits ?? 0"></app-stat-card>
 
-        <section class="stats-grid">
+    </section>
 
-            <app-stat-card statName="habits" title="Habitos activos"></app-stat-card>
-            <app-stat-card statName="levels" title="Niveles superados"></app-stat-card>
-            <app-stat-card statName="missions" title="Misiones completadas"></app-stat-card>
-            <app-stat-card statName="streak" title="Racha"></app-stat-card>
-
-        </section>
-
-        @if (habitsResource.isLoading()) {
-            <div class="loading-state">
-                <div class="spinner"></div>
-                <p>Cargando tus habitos</p>
-            </div>
-        }
-
-        @if (habitsResource.error()) {
-            <div class="error-state">
-                <p class="error-message">{{ habitsResource.error()?.message }}</p>
-                <button class="btn-retry" (click)="habitsResource.reload()" >Reintentar</button>
-            </div>
-        }
-
-        @if (habitsResource.hasValue()) {
-            @if (habitsResource.value().length===0) {
-                <div class="empty-state">
-                    <h3>No tienes caminos aun</h3>
-                </div>
-                <p>Crea tu primer camino y comienza tu viaje de crecimiento personal</p>
-                <button class="btn-create-empty" [routerLink]="['../habit/new']">
-                Crear mi primer camino
-                </button>
-            }@else {
-                <div class="habits-section">
-
-                    <div class="habits-content">
-                        <div class="section-header">
-                            <h2 class="section-title">Mis Caminos</h2>
-                            <p class="section-subtitle">{{habitsResource.value().length | habitCounter}}</p>
-                        </div>
-                    </div>
-                    <div class="habit-grid">
-                        @for (habit of habitsResource.value(); track habit.idHabit) {
-                            <app-habit-progress-card [habit]="habit"></app-habit-progress-card>
-                        }
-                    </div>
-                </div>
-            }
-        }
-
-
+    @if (habitsResource.isLoading()) {
+    <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Cargando tus habitos</p>
     </div>
+    }
 
+    @if (habitsResource.error()) {
+    <div class="error-state">
+        <p class="error-message">{{ habitsResource.error()?.message }}</p>
+        <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
+    </div>
+    }
+
+    @if (habitsResource.hasValue()) {
+    <div class="habits-section">
+
+        @if (habitsResource.value().length===0) {
+        <div class="empty-state">
+            <h3>No tienes caminos aun</h3>
+            <p>Crea tu primer camino y comienza tu viaje de crecimiento personal</p>
+            <button class="btn-create-empty" [routerLink]="['../habit/new']">
+                Crear mi primer camino
+            </button>
+        </div>
+        }@else {
+        <div class="habits-content">
+            <div class="section-header">
+                <h2 class="section-title">Mis Caminos</h2>
+                <p class="section-subtitle">{{habitsResource.value().length | habitCounter}}</p>
+            </div>
+            <div class="habits-grid">
+                @for (habit of habitsResource.value(); track habit.idHabit) {
+                    <app-habit-progress-card [habit]="habit"></app-habit-progress-card>
+                }
+            </div>
+        </div>
+        }
+    </div>
+    }
 </main>

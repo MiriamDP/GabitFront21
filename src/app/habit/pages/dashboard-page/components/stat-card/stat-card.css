@@ -1,17 +1,17 @@
-
 .stat-card {
-  background: #e8efef;
+  background: var(--bg-color-light);
   border-radius: 20px;
   padding: 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), 
-              -8px -8px 16px rgba(255, 255, 255, 0.8);
+  box-shadow: 8px 8px 16px var(--shadow-dark), 
+              -8px -8px 16px var(--shadow-light);
   border: 1px solid rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease;
 }
 
+/*Muy sutil*/
 .stat-card:hover {
   box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.6), 
               -10px -10px 20px rgba(255, 255, 255, 0.9);
@@ -42,13 +42,13 @@
 }
 
 .stat-icon.streak { 
-  background: linear-gradient(135dg, #DC2626 0%, #F87171 100%); 
+  background: linear-gradient(135deg, #DC2626 0%, #F87171 100%); 
 }
 
 .stat-value {
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-color);
   margin: 0;
   line-height: 1;
 }

@@ -1,7 +1,7 @@
 <div class="habit-card" [routerLink]="['../habit',habit().idHabit]" [style.border-left]="'4px solid '+ habit().color">
 
     <div class="habit-header">
-        <div class="habit-category">
+        <div class="habit-category" [style.border-color]="habit().category?.color">
             <!-- <lucide-icon [name]="habit.category_icon || 'circle'"></lucide-icon> -->
             <span class="category-name">{{ habit().category?.name || 'General' }}</span>
         </div>
@@ -17,17 +17,11 @@
         <p class="habit-description">{{ habit().description }}</p>
     </div>
 
-    <button (click)="print()">Imprimir</button>
-
     <!-- Nivel actual -->
     <div class="habit-level-info">
         <div class="level-badge" [style.background-color]="habit().color + '22'" [style.color]="habit().color">
             <!-- <lucide-icon name="Zap" size="14"></lucide-icon> -->
             <span>Nivel {{ habit().current_level }} de {{ habit().total_levels }}</span>
-        </div>
-        <div class="days-active">
-            <!-- <lucide-icon name="Calendar1" size="14"></lucide-icon> -->
-            <span>{{ habit().days_active | dayCounter}}</span>
         </div>
     </div>
 
@@ -58,16 +52,12 @@
         </p>
         }
     }
-    <!-- <div class="habit-progress" *ngIf="(habit.current_level_missions ?? 0) > 0">
-        <p class="missions-remaining level-complete"
-            *ngIf="getMissionsRemaining(habit) === 0 && (habit.current_level_missions ?? 0) > 0">
-            <lucide-icon name="CircleCheck" size="12"></lucide-icon>
-            ¡Nivel completado!
-        </p>
-    </div> -->
 
     <div class="habit-footer">
-        <span class="creation-date">Creado el {{ habit().created_at | date: 'longDate':'es-ES'}}</span>
-        <span class="creation-date">Por: {{ habit().author.username }}</span>
+        <div class="days-active">
+            <!-- <lucide-icon name="Calendar1" size="14"></lucide-icon> -->
+            <span>{{ habit().days_active | dayCounter}}</span>
+        </div>
+        <span class="creation-date">Creador: {{ habit().author.username }}</span>
     </div>
 </div>

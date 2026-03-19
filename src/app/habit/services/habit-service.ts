@@ -5,6 +5,8 @@ import { map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment.development';
 import { Habit } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
+import { UserStats } from '../interfaces/user-stats';
+import { User } from '@auth/interfaces/user';
 
 const baseUrl=`${environment.baseUrl}/habits`;
 
@@ -25,8 +27,16 @@ export class HabitService {
       map(resp=>resp.data),
       tap(resp=>{
         this.suscribedHabitsCache.set(resp); //tras obtener los datos seteamos la cache
+        console.log(resp);
       })
     );
+  }
+
+  getUserStats():Observable<UserStats>{
+    return this.http.get<ApiResponse<UserStats>>(`${baseUrl}/stats`).pipe(
+      map(resp=>resp.data),
+      tap(resp=>console.log('Stats ',resp))
+    )
   }
 
   getAllPublicHabits()

@@ -1,14 +1,12 @@
 import { Component, input } from '@angular/core';
-import { Habit } from '../../interfaces/habit';
 import { HabitSuscribed } from '../../interfaces/habit-suscribed';
 import { DayCounterPipe } from '@shared/pipes/day-counter-pipe';
-import { DatePipe } from '@angular/common';
 import { MissionRemainingPipe } from '@shared/pipes/mission-remaining-pipe';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-habit-progress-card',
-  imports: [DayCounterPipe, DatePipe, MissionRemainingPipe, RouterLink],
+  imports: [DayCounterPipe, MissionRemainingPipe, RouterLink],
   templateUrl: './habit-progress-card.html',
   styleUrl: './habit-progress-card.css',
 })
@@ -17,7 +15,7 @@ export class HabitProgressCard {
   habit=input.required<HabitSuscribed>();
 
   print(){
-    console.log(this.habit);
+    console.log(this.habit());
   }
 
   getCurrentLevelPercentage(): number {

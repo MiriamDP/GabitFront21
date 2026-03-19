@@ -15,4 +15,5 @@ export class StatCard {
   title=input.required<string>();
   statName=input.required<string>();
   icon=''; //r.data?.['icon'] ? ICONS_MAP[r.data['icon']] : undefined
+  stat=input.required<number>();
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { AuthService } from '@auth/services/auth-service';
 import { Greeting } from '../../components/greeting/greeting';
 import { RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { HabitService } from '../../services/habit-service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { HabitProgressCard } from '../../components/habit-progress-card/habit-progress-card';
 import { HabitCounterPipe } from '@shared/pipes/habit-counter-pipe';
+import { UserStats } from '../../interfaces/user-stats';
 
 
 @Component({
@@ -19,6 +20,10 @@ export class DashboardPage {
   private authSvc=inject(AuthService);
   private habitSvc=inject(HabitService);
   username=this.authSvc.user()?.username || 'usuario';
+  
+  statsResource=rxResource({
+    stream: ()=>this.habitSvc.getUserStats()
+  });
 
   habitsResource=rxResource({
     stream: ()=>this.habitSvc.getUserHabits()

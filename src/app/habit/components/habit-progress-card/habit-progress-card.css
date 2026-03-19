@@ -1,11 +1,9 @@
-
 .habit-card {
-  background: #e8efef;
   border-radius: 24px;
   padding: 1.75rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 12px 12px 24px rgba(163,177,198,0.6), -12px -12px 24px rgba(255,255,255,0.9);
+  box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
   border: 1px solid rgba(255,255,255,0.8);
 }
 
@@ -23,7 +21,8 @@
   padding: 0.5rem 0.85rem;
   background: #e8efef;
   border-radius: 14px;
-  box-shadow: inset 4px 4px 8px rgba(163,177,198,0.4), inset -4px -4px 8px rgba(255,255,255,0.7);
+  border: 2px solid transparent;
+  box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
 }
 
 .category-name {
@@ -36,7 +35,7 @@
 
 .habit-badge {
   padding: 0.4rem 0.75rem;
-  background: var(--primary);
+  background: var(--primary-color);
   color: white;
   border-radius: 12px;
   font-size: 0.75rem;
@@ -125,7 +124,7 @@
   background: #e8efef;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: inset 3px 3px 6px rgba(163,177,198,0.4), inset -3px -3px 6px rgba(255,255,255,0.7);
+  box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
   margin-bottom: 0.6rem;
 }
 
@@ -165,4 +164,16 @@
   font-size: 0.75rem;
   color: var(--text-light);
   font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .section-title { font-size: 1.5rem; }
+  .habit-card { border-radius: 20px; padding: 1.5rem; }
+  .habit-name { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+  .habit-level-info { flex-wrap: wrap; gap: 0.5rem; }
+  .habit-badge{ display: none;}
+  .habit-footer {display: none;}
 }
