@@ -2,9 +2,27 @@
 <section class="main-content">
     <h1>Encuentra tu proximo habito</h1>
     <h3>Sube de nivel</h3>
-    <div class="habits-grid">
-        @for (habit of habitsResource.value(); track habit.idHabit) {
-            <comunity-habit-card [habit]="habit"></comunity-habit-card>
-        }
+
+    @if (habitsResource.isLoading()) {
+        <app-load-spinner message="Buscando habitos publicos"></app-load-spinner>
+    }
+
+    @if (habitsResource.error()) {
+    <div class="error-state">
+        <p class="error-message">{{ habitsResource.error()?.message }}</p>
+        <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
     </div>
+    }
+
+    @if (habitsResource.hasValue()) {
+        @if (habitsResource.value().length===0) {
+            <app-empty-state title="No hay habitos publicos" subtitle="No hay nuevos habitos publicos disponibles para ti" [showNewButton]="false"></app-empty-state>
+        }@else {
+            <div class="habits-grid">
+                @for (habit of habitsResource.value(); track habit.idHabit) {
+                    <comunity-habit-card [habit]="habit"></comunity-habit-card>
+                }
+            </div>
+        }
+    }
 </section>

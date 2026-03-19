@@ -7,12 +7,12 @@ import { HabitService } from '../../services/habit-service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { HabitProgressCard } from '../../components/habit-progress-card/habit-progress-card';
 import { HabitCounterPipe } from '@shared/pipes/habit-counter-pipe';
-import { UserStats } from '../../interfaces/user-stats';
+import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [Greeting, RouterLink, StatCard, HabitProgressCard, HabitCounterPipe],
+  imports: [Greeting, RouterLink, StatCard, HabitProgressCard, HabitCounterPipe, LoadSpinner],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.css',
 })
