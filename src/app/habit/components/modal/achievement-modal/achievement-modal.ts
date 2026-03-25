@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Achievement } from '../../interfaces/achievement';
+import { Achievement } from '../../../interfaces/achievement';
 
 @Component({
   selector: 'app-achievement-modal',
