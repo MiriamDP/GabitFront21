@@ -18,13 +18,17 @@
             </aside>
             <main class="main-content">
                 <app-habit-level-progress></app-habit-level-progress>
-                <app-missions-level></app-missions-level>
+                <app-missions-level (showAchievement)="openAchievementModal($event)"></app-missions-level>
             </main>
         </div>
     }
 
     @if (showModal()) {
         <app-level-up-modal [newLevel]="currentLevel()" (close)="closeModal()"></app-level-up-modal>
+    }
+    
+    @if(showAchievementModal()){
+        <app-achievement-modal [achievements]="achievements()" (close)="closeAchivementModal()"></app-achievement-modal>
     }
     
 </div>

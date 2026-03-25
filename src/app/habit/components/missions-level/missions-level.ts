@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { MissionCard } from '../mission-card/mission-card';
 
@@ -13,4 +13,9 @@ export class MissionsLevel {
   missions=this.habitProgressSvc.missions;
   completedMissions=computed(()=>this.habitProgressSvc.completedMissions)
   totalMissions=computed(()=>this.habitProgressSvc.totalMissions)
+  showAchievement=output<boolean>();
+
+  show(show: boolean){
+    this.showAchievement.emit(show);
+  }
 }

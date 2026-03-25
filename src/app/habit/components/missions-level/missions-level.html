@@ -5,7 +5,7 @@
   </div>
 <div class="missions-grid">
     @for (mission of missions(); track mission.idMission) {
-        <app-mission-card [mission]="mission"></app-mission-card>
+        <app-mission-card [mission]="mission" (showAchievement)="show($event)"></app-mission-card>
     }
 </div>
 </div>

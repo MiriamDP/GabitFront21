@@ -1,6 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Level } from '../interfaces/habit';
 import { Mission } from '../interfaces/mission';
+import { Achievement } from '../interfaces/achievement';
 
 @Injectable({
   providedIn: 'root',
@@ -17,6 +18,7 @@ export class HabitProgressService {
   });
   missions=computed(()=>this.levelSelected().missions);
   showModal=signal<boolean>(false);
+  achievements=signal<Achievement[]>([]);
 
   isLevelUnlocked(level: Level):boolean{
     if (level.levelNumber === 1) return true;
