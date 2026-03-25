@@ -9,9 +9,8 @@ import { of, tap } from 'rxjs';
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { MissionsLevel } from '../../components/missions-level/missions-level';
-import { LevelUpModal } from '../../components/level-up-modal/level-up-modal';
-import { Achievement } from '../../interfaces/achievement';
-import { AchievementModal } from '../../components/achievement-modal/achievement-modal';
+import { LevelUpModal } from '../../components/modal/level-up-modal/level-up-modal';
+import { AchievementModal } from '../../components/modal/achievement-modal/achievement-modal';
 import { Level } from '../../interfaces/habit';
 
 @Component({
@@ -39,8 +38,6 @@ export class HabitDetailPage {
       if(params.id==='') return of(null); //aqui hariamos la navegacion a la pagina de error
       return this.habitSvc.getHabitById(params.id).pipe(
         tap(habit=>{
-          console.log('nivel actual');
-          console.log(habit.current_level);
           this.habitProgresSvc.levels.set(habit.levels);
           let currentLevel:Level;
           if(habit.current_level>habit.levels.length){

@@ -8,7 +8,7 @@
   </button>
 
   <div class="habit-info">
-    <div class="habit-icon" [style.background-color]="habit().category?.color">
+    <div class="habit-icon" [style.background-color]="habit().color">
       <!-- <lucide-icon [name]="habit()?.category?.icon || 'circle'"></lucide-icon> -->
     </div>
     
@@ -20,7 +20,7 @@
           </p>
       }
       @if (habit().category) {
-          <span class="habit-category" [style.border-color]="habit().category?.color">
+          <span class="habit-category">
             {{habit().category?.name }}
           </span>
       }

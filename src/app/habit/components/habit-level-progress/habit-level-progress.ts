@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, Input, input } from '@angular/core';
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { Level } from '../../interfaces/habit';
 
@@ -10,6 +10,7 @@ import { Level } from '../../interfaces/habit';
 })
 export class HabitLevelProgress {
   private habitProgressSvc=inject(HabitProgressService);
+  @Input() habitColor!:string;
 
   level=this.habitProgressSvc.levelSelected;
   isLevelCompleted=computed(()=>this.habitProgressSvc.isLevelCompleted);

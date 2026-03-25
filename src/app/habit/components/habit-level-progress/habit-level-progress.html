@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="stat-item">
-      <div class="stat-icon missions">
+      <div class="stat-icon missions" [style.background]="habitColor">
         <!-- <lucide-icon name="ListChecks" [size]="24"></lucide-icon> -->
       </div>
       <div class="stat-content">
@@ -44,13 +44,14 @@
   <div class="progress-section">
     <div class="progress-header">
       <span class="progress-title">Progreso del nivel</span>
-      <span class="progress-percentage">{{ completionPercentage() }}%</span>
+      <span class="progress-percentage" [style.color]="habitColor">{{ completionPercentage() }}%</span>
     </div>
     <div class="progress-bar-container">
       <div 
         class="progress-bar-fill" 
         [class.completed]="isLevelCompleted()"
-        [style.width.%]="completionPercentage()">
+        [style.width.%]="completionPercentage()"
+        [style.background]="habitColor">
         <div class="progress-shimmer"></div>
       </div>
     </div>
