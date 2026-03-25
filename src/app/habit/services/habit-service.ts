@@ -3,12 +3,13 @@ import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment.development';
-import { Habit } from '../interfaces/habit';
+import { Habit, HabitDetail } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
 
 const baseUrl=`${environment.baseUrl}/habits`;
+const baseUrl2=`${environment.baseUrl}`;
 
 @Injectable({
   providedIn: 'root',
@@ -27,16 +28,21 @@ export class HabitService {
       map(resp=>resp.data),
       tap(resp=>{
         this.suscribedHabitsCache.set(resp); //tras obtener los datos seteamos la cache
-        console.log(resp);
       })
     );
   }
 
   getUserStats():Observable<UserStats>{
     return this.http.get<ApiResponse<UserStats>>(`${baseUrl}/stats`).pipe(
-      map(resp=>resp.data),
-      tap(resp=>console.log('Stats ',resp))
+      map(resp=>resp.data)
     )
+  }
+
+  getHabitById(id: string):Observable<HabitDetail>
+  {
+    return this.http.get<ApiResponse<HabitDetail>>(`${baseUrl}/${id}/detail`).pipe(
+      map(resp=>resp.data)
+    );
   }
 
   getAllPublicHabits()
@@ -49,6 +55,16 @@ export class HabitService {
       ),
       
     )
+  }
+
+  //esta quizas deberia ser una peticion put
+  completeMission(misionId: number): Observable<any> {
+    return this.http.post(`${baseUrl2}/missions/${misionId}/complete`, {}).pipe(
+      //actualizamos la cache
+      tap(()=>{this.suscribedHabitsCache.set([])
+                this.getUserHabits().subscribe();
+      })
+    );
   }
 
 }

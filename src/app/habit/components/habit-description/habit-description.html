@@ -1,0 +1,29 @@
+<div class="habit-header">
+  <!-- Botón de volver -->
+  <button class="back-button" routerLink="my-gabit/dashboard">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Volver al Dashboard
+  </button>
+
+  <div class="habit-info">
+    <div class="habit-icon" [style.background-color]="habit().category?.color">
+      <!-- <lucide-icon [name]="habit()?.category?.icon || 'circle'"></lucide-icon> -->
+    </div>
+    
+    <div class="title-content">
+      <h1 class="habit-name">{{ habit().name }}</h1>
+      @if (habit().description) {
+          <p class="habit-description" >
+            {{habit().description }}
+          </p>
+      }
+      @if (habit().category) {
+          <span class="habit-category" [style.border-color]="habit().category?.color">
+            {{habit().category?.name }}
+          </span>
+      }
+    </div>
+  </div>
+</div>

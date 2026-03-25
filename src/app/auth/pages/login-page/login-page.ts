@@ -32,7 +32,6 @@ export class LoginPage {
       
       if(isAuthenticated){
         this.errorMessage.set('');
-        console.log('Login correcto');
         this.router.navigateByUrl('/my-gabit/dashboard');
         return;
       }

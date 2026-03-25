@@ -1,0 +1,11 @@
+<div class="mission-list-container">
+  <div class="missions-header">
+    <h2 class="missions-title">Misiones</h2>
+    <span class="missions-count">{{ completedMissions() }} / {{ totalMissions() }}</span>
+  </div>
+<div class="missions-grid">
+    @for (mission of missions(); track mission.idMission) {
+        <app-mission-card [mission]="mission"></app-mission-card>
+    }
+</div>
+</div>

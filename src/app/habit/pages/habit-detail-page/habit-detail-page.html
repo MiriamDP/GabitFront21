@@ -1,1 +1,25 @@
-<p>habit-detail-page works!</p>
+<div class="habit-detail-container">
+
+    @if (habitResource.isLoading()) {
+        <app-load-spinner message="Cargando habito"></app-load-spinner>
+    }
+    
+    @if (habitResource.error()) {
+        <p>Ha ocurrido un error intentelo de nuevo</p>
+        <p>{{habitResource.error()?.message}}</p>
+        <button (click)="habitResource.reload()">Reintentar</button>
+    }
+    
+    @if (habitResource.hasValue()) {
+        <app-habit-description [habit]="habitResource.value()!"></app-habit-description>
+        <div class="content-grid">
+            <aside class="levels-sidebar">
+                <app-habit-levels></app-habit-levels>
+            </aside>
+            <main class="main-content">
+                <app-habit-level-progress></app-habit-level-progress>
+                <app-missions-level></app-missions-level>
+            </main>
+        </div>
+    }
+</div>
