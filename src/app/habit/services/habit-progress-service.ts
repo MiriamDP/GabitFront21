@@ -16,6 +16,7 @@ export class HabitProgressService {
     missions: []
   });
   missions=computed(()=>this.levelSelected().missions);
+  showModal=signal<boolean>(false);
 
   isLevelUnlocked(level: Level):boolean{
     if (level.levelNumber === 1) return true;
@@ -131,11 +132,17 @@ export class HabitProgressService {
       const maxLevelNumber = this.levels().length;
       if (nextLevelNumber <= maxLevelNumber) {
         this.currentLevel.set(nextLevelNumber); // desbloquea el siguiente nivel
+        this.showModal.set(true);
       }
     }
 
     return updatedLevel;
   });
+}
+
+closeModal(){
+  this.showModal.set(false);
+
 }
 
 }

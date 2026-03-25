@@ -10,10 +10,11 @@ import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
 import { JsonPipe } from '@angular/common';
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { MissionsLevel } from '../../components/missions-level/missions-level';
+import { LevelUpModal } from '../../components/level-up-modal/level-up-modal';
 
 @Component({
   selector: 'app-habit-detail-page',
-  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel],
+  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel, LevelUpModal],
   templateUrl: './habit-detail-page.html',
   styleUrl: './habit-detail-page.css',
 })
@@ -22,6 +23,8 @@ export class HabitDetailPage {
   private activatedRoute=inject(ActivatedRoute);
   private router=inject(Router);
   private habitProgresSvc=inject(HabitProgressService);
+  showModal=this.habitProgresSvc.showModal;
+  currentLevel=this.habitProgresSvc.currentLevel;
 
   habitResource=rxResource({
     params:()=>{
@@ -40,5 +43,9 @@ export class HabitDetailPage {
       );
     }
   });
+
+  closeModal(){
+    this.habitProgresSvc.closeModal();
+  }
 
 }

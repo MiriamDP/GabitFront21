@@ -22,4 +22,9 @@
             </main>
         </div>
     }
+
+    @if (showModal()) {
+        <app-level-up-modal [newLevel]="currentLevel()" (close)="closeModal()"></app-level-up-modal>
+    }
+    
 </div>
