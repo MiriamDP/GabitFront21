@@ -14,6 +14,5 @@ export const notAuthenticatedGuard: CanActivateFn = async (route, state) => {
     router.navigateByUrl('/my-gabit/dashboard');
     return false;
   }
-
   return true;
 };

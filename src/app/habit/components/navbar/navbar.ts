@@ -21,7 +21,7 @@ export class Navbar {
   logOutIcon=LogOut;
   private authSvc=inject(AuthService);
   private router=inject(Router);
-  user=signal(this.authSvc.user());
+  user=this.authSvc.user;
 
   logout(){
     this.authSvc.logout().subscribe({

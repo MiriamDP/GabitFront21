@@ -1,0 +1,42 @@
+:host {
+    display: flex;
+    /* Esto activa el modo "Lado a Lado" */
+    width: 100%;
+}
+
+/* Contenedor del contenido derecho */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+}
+
+h1 {
+    color: var(--primary-color);
+}
+
+.btn-delete {
+    width: 30%;
+    background-color: transparent;
+    padding: 0.6em;
+    color: #c0392b;
+    border-radius: 1rem;
+    font-weight: bold;
+    font-size: 0.85rem;
+    align-self: center;
+    border: 2px solid #c0392b;
+    font-family: var(--bodycopy);
+    cursor: pointer;
+    box-shadow:
+        4px 4px 8px var(--shadow-light-dark-side),
+        -4px -4px 8px var(--shadow-light-light-side);
+    transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+    color: white;
+    box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
+}

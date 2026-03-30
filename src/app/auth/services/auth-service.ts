@@ -5,6 +5,8 @@ import { AuthResponse } from '@auth/interfaces/auth-response';
 import { LoginRequest } from '@auth/interfaces/login-request';
 import { SignUpRequest } from '@auth/interfaces/sign-up-request';
 import { User } from '@auth/interfaces/user';
+import { UserRequest } from '@auth/interfaces/user-request';
+import { UserResponse } from '@auth/interfaces/user-response';
 import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment.development';
 
@@ -103,6 +105,7 @@ export class AuthService {
         this._authStatus.set('not-authenticated');
 
         localStorage.removeItem('token');
+        localStorage.removeItem('user');
         //borramos cookie
       })
     )
@@ -116,14 +119,34 @@ export class AuthService {
       this._user.set(resp.user);
       this._token.set(resp.access_token);
       localStorage.setItem('token', resp.access_token);
+      localStorage.setItem('user', JSON.stringify(resp.user));
+
+
     }),
     map(() => true),
     catchError((error: HttpErrorResponse) => {
-      // console.log(error);
-      // console.log('Errores en el registro');
-      // console.log(error.error.message);
-      return of(error.error.message); //devuelvemos el mensaje de error del backend
+      return of(error.error.message);
     })
   );
+  }
+
+  updateUser(newData: UserRequest, id: number):Observable<UserResponse>{
+    return this.http.put<UserResponse>(`${baseUrl}/user/${id}`,newData).pipe(
+      tap((resp)=>{this._user.set(resp.user);
+        localStorage.setItem('user', JSON.stringify(resp.user));
+      })
+    )
+  }
+
+  deleteUser(){
+    return this.http.delete(`${baseUrl}/user/${this._user()?.idUser}`).pipe(
+      tap(()=>{
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        this._user.set(null);
+        this._token.set(null);
+        this._authStatus.set('not-authenticated');
+      })
+    );
   }
 }
