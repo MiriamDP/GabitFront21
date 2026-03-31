@@ -1,0 +1,33 @@
+
+:host {
+  display: flex;       /* Esto activa el modo "Lado a Lado" */
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Contenedor del contenido derecho */
+.main-content {
+  flex: 1;              /* Ocupa todo el espacio restante */
+  padding: 2rem 3rem;   /* Espacio interno generoso */
+}
+
+h1{
+    color: var(--primary-color);
+}
+
+.grid{
+    /* background-color: var(--bg-color-light); */
+    border-radius: 2em;
+    padding: 2em;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2em;
+}
+
+section>h1{
+    text-align: center;
+}
+
+section{
+    margin-bottom: 2rem;
+}
