@@ -13,6 +13,8 @@ import { PluralPipe } from '@shared/pipes/plural-pipe';
 export class HabitLibraryCard {
   habit=input.required<HabitLibrary>()
   action=output<{action:string,id: number}>();
+  origin=input.required<string>();
+
 
   deleteHabit(){
     this.action.emit({action:'delete',id:this.habit().idHabit})
@@ -26,5 +28,9 @@ export class HabitLibraryCard {
     this.action.emit({action:'pause',id:this.habit().idHabit})
   }
 
+  show(){
+    console.log('Habito: ',this.habit());
+    console.log('Origen:',this.origin());
+  }
 
 }

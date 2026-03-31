@@ -23,7 +23,7 @@
         </div>
         @if(habitsResource.hasValue()){
             @for (habit of habitsResource.value(); track habit.idHabit) {
-                <app-habit-library-card [habit]="habit" (action)="changeHabit($event)"></app-habit-library-card>
+                <app-habit-library-card [habit]="habit" (action)="changeHabit($event)" [origin]="searchHabit()"></app-habit-library-card>
             }
         }
     </section>

@@ -10,6 +10,11 @@
                 Pausado
             </div>
         }
+        @if (habit().completed_at) {
+            <div class="habit-badge">
+                Completado
+            </div>
+        }
         <div class="habit-badge">
                 @if (habit().visibility) {
                     Público
@@ -49,7 +54,7 @@
     <div class="habit-footer">
         <span class="creation-date">
             <!-- <lucide-icon name="calendar-1" size="14"></lucide-icon> -->
-            Creado el {{ habit().created_at | date: 'longDate':'es-ES' }}
+            Añadido el {{ habit().created_at | date: 'longDate':'es-ES' }}
         </span>
         @if (habit().leave_date) {
             <span class="creation-date">
@@ -57,13 +62,23 @@
                 Pausado el {{ habit().leave_date | date: 'longDate':'es-ES' }}
             </span>
         }
-    </div>
-    <div class="habit-actions">
-        <button class="delete" (click)="deleteHabit()">Borrar</button>
-        @if (habit().leave_date) {
-            <button class="restart" (click)="restartHabit()">Reanudar</button>
-        }@else{
-            <button class="paused" (click)="pauseHabit()">Pausar</button>
+        @if (habit().completed_at) {
+            <span class="creation-date">
+                <!-- <lucide-icon name="calendar-1" size="14"></lucide-icon> -->
+                Completado el {{ habit().completed_at | date: 'longDate':'es-ES' }}
+            </span>
         }
     </div>
+    @if (origin()!=='completed') {
+        <div class="habit-actions">
+            <button class="delete" (click)="deleteHabit()">Borrar</button>
+            @if (!habit().completed_at) {
+                @if (habit().leave_date) {
+                    <button class="restart" (click)="restartHabit()">Reanudar</button>
+                }@else{
+                    <button class="paused" (click)="pauseHabit()">Pausar</button>
+                }
+            }
+        </div>
+    }
 </div>
