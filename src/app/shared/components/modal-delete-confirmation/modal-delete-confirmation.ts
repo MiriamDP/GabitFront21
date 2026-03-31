@@ -11,15 +11,19 @@ export class ModalDeleteConfirmation {
   @Input() message: string = 'Esta acción no se puede deshacer.';
   @Input() confirmText: string = 'Eliminar';
   @Input() cancelText: string = 'Cancelar';
+  @Input() id?:number;
 
   close=output<boolean>();
-  deleteItem=output<boolean>();
+  deleteItem=output<boolean|number>();
 
   closeModal(){
     this.close.emit(false);
   }
 
   delete(){
+    if(this.id){
+      this.deleteItem.emit(this.id);
+    }
     this.deleteItem.emit(true);
   }
 

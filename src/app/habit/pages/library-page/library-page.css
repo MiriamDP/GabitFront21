@@ -1,0 +1,16 @@
+h1{
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.content{
+    display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  
+}
+
+.full{
+  grid-column:1/-1;
+}

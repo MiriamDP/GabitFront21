@@ -3,7 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment.development';
-import { Habit, HabitDetail } from '../interfaces/habit';
+import { Habit, HabitDetail, HabitLibrary } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
@@ -67,4 +67,32 @@ export class HabitService {
     );
   }
 
+  getHabitsByFilter(filter:string){
+    console.log('Filtro: ', filter);
+    switch(filter){
+      case 'created': return this.getUserCreatedHabits();break;
+      default: return this.getCompletedHabits();
+    }
+  }
+
+  getUserCreatedHabits(): Observable<HabitLibrary[]> {
+    return this.http.get<HabitLibrary[]>(`${baseUrl}/created-by-user`);
+  }
+
+  getCompletedHabits():Observable<HabitLibrary[]>{
+    return this.http.get<HabitLibrary[]>(`${baseUrl}/completed`);
+
+  }
+
+  deleteHabit(habitId: number) {
+    return this.http.delete(`${baseUrl}/${habitId}/delete`);
+  }
+
+  leaveHabit(habitId: number) {
+    return this.http.put(`${baseUrl}/${habitId}/leave`, {});
+  }
+
+  restartHabit(habitId: number) {
+    return this.http.put(`${baseUrl}/${habitId}/restart`, {});
+  }
 }

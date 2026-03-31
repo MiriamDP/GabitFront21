@@ -35,3 +35,8 @@ export interface Subscription {
     started_at: string;
     days_active: number;
 }
+
+export interface HabitLibrary extends Habit{
+    leave_date: Date|null|string,
+    completed_at:Date|null|string,
+}

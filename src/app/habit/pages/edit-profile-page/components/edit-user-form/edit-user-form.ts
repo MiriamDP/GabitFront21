@@ -66,7 +66,6 @@ export class EditUserForm {
   }
 
   onSubmit() {
-    console.log('Click boton')
     this.editUserForm.markAllAsTouched();
 
     if (this.editUserForm.valid) {

@@ -24,7 +24,6 @@ export class MissionCard {
           const { progress, level_up, unlocked_achievements } = response.data;
 
           if (unlocked_achievements?.length > 0) {
-            console.log(unlocked_achievements);
             this.habitProgressSvc.achievements.set(unlocked_achievements);
             this.showAchievement.emit(true);
           }
