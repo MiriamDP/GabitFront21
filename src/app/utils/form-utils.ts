@@ -43,7 +43,7 @@ export class FormUtils{
                 case 'required': return 'Este campo es obligatorio';
                 case 'email': return `Introduzca un email valido`;
                 case 'passwordNotEquals': return `Amabas contraseñas deben ser iguales`;
-                case 'minLength': return `El campo debe tener al menos 8 caracteres`;
+                case 'minlength': return `El campo debe tener al menos 8 caracteres`;
                 case 'pattern':
                     if(errors['pattern'].requiredPattern==FormUtils.passwordPattern){
                         return "La contraseña no cumple el patron";
@@ -58,6 +58,8 @@ export class FormUtils{
                     return "Solo se admiten imagenes png o jpg o jpeg";
                 case 'maxSizeExceeded':
                     return `Tamaño maximo superado. La imagen debe ser menor a ${errors['maxSize']/(1024*1024)} MB`;
+                case 'inArray':
+                    return `El valor introducido no esta entre los valores disponibles validos`
             }
         }
 
@@ -106,4 +108,5 @@ export class FormUtils{
         return null;
 
     }
+
 }

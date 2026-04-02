@@ -1,0 +1,295 @@
+.creation-form .form-step {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.creation-form .step-content {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.creation-form .step-title {
+  font-family: 'Caprasimo', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #05576B;
+  margin: 0 0 0.5rem 0;
+}
+
+.creation-form .step-description {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 1rem;
+  color: #64748B;
+  margin: 0 0 2rem 0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group-inline {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-group-inline .form-group {
+  margin-bottom: 0;
+}
+
+.form-group-inline .flex-1 {
+  flex: 1;
+}
+
+.form-label {
+  display: block;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #021D24;
+  margin-bottom: 0.5rem;
+}
+
+.form-label .required {
+  color: #9B1426;
+}
+
+.form-label-sm {
+  display: block;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #021D24;
+  margin-bottom: 0.4rem;
+}
+
+.form-label-sm .required {
+  color: #9B1426;
+}
+
+.form-hint {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.85rem;
+  color: #64748B;
+  margin: -0.25rem 0 0.75rem 0;
+}
+
+.form-input,
+.form-textarea,
+.form-select,
+.form-input-sm,
+.form-textarea-sm,
+.form-select-sm {
+  width: 100%;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 1rem;
+  color: #021D24;
+  background: #F0F6F6;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder,
+.form-select::placeholder,
+.form-input-sm::placeholder,
+.form-textarea-sm::placeholder,
+.form-select-sm::placeholder {
+  color: #64748B;
+  opacity: 0.6;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus,
+.form-input-sm:focus,
+.form-textarea-sm:focus,
+.form-select-sm:focus {
+  outline: none;
+  background: white;
+  border-color: #3C9CB4;
+  box-shadow: 0 0 0 3px rgba(60, 156, 180, 0.1);
+}
+
+.form-input:hover:not(:focus),
+.form-textarea:hover:not(:focus),
+.form-select:hover:not(:focus),
+.form-input-sm:hover:not(:focus),
+.form-textarea-sm:hover:not(:focus),
+.form-select-sm:hover:not(:focus) {
+  border-color: #D4E6F2;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.form-input-sm {
+  font-size: 0.9rem;
+  padding: 0.6rem 0.875rem;
+}
+
+.form-textarea-sm {
+  font-size: 0.9rem;
+  padding: 0.6rem 0.875rem;
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-select-sm {
+  font-size: 0.9rem;
+  padding: 0.6rem 0.875rem;
+  cursor: pointer;
+}
+
+.form-error {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.85rem;
+  color: #9B1426;
+  margin-top: 0.5rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #F0F6F6;
+  transition: background 0.3s ease;
+}
+
+.checkbox-label:hover {
+  background: #D4E6F2;
+}
+
+.checkbox-label .form-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  cursor: pointer;
+  accent-color: #05576B;
+  margin-top: 2px;
+}
+
+.checkbox-label .checkbox-text {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.95rem;
+  color: #021D24;
+  line-height: 1.5;
+}
+
+.checkbox-label .checkbox-text strong {
+  font-weight: 600;
+  color: #05576B;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  background: #F0F6F6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.category-card .category-icon {
+  font-size: 2rem;
+}
+
+.category-card .category-name {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #021D24;
+  text-align: center;
+}
+
+.category-card:hover {
+  background: #D4E6F2;
+  transform: translateY(-2px);
+}
+
+.category-card.selected {
+  background: white;
+  border-color: #05576B;
+  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.15);
+}
+
+.category-card.selected .category-name {
+  color: #05576B;
+}
+
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #F0F6F6;
+  border-radius: 12px;
+}
+
+.color-option {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.color-option .color-check {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-option.selected {
+  border-color: #05576B;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+button{
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 1rem;
+}
+
+button:disabled{
+    background-color: #64748B;
+}

@@ -1,0 +1,67 @@
+<form [formGroup]="generalInfoForm">
+    <div class="step-content">
+        <h2 class="step-title">Información básica del hábito</h2>
+        <p class="step-description">Define las características principales de tu nuevo hábito</p>
+
+        <div class="form-group">
+            <label for="habitName" class="form-label">Nombre del hábito <span class="required">*</span></label>
+            <input id="habitName" type="text" formControlName="name" class="form-input"
+                placeholder="Ej: Leer 30 minutos diarios" maxlength="50" minlength="3">
+            <app-error-message-input [formGroup]="generalInfoForm" fieldName="name"></app-error-message-input>
+        </div>
+
+        <div class="form-group">
+            <label for="habitDescription" class="form-label">Descripción <span class="required">*</span></label>
+            <textarea id="habitDescription" formControlName="description" class="form-textarea"
+                placeholder="Describe tu hábito y por qué es importante para ti..." rows="4" minlength="10"
+                maxlength="200"></textarea>
+            <app-error-message-input [formGroup]="generalInfoForm" fieldName="description"></app-error-message-input>
+
+        </div>
+
+        <div class="form-group">
+            <label for="habitCategory" class="form-label">Categoría <span class="required">*</span></label>
+            @if (categoriesResource.isLoading()) {
+            <app-load-spinner message="Cargando categorias..."></app-load-spinner>
+            }
+            @if (categoriesResource.hasValue()) {
+            <div class="category-grid">
+                @for (category of categoriesResource.value(); track category.idCategory) {
+                <div class="category-card"
+                    [class.selected]="generalInfoForm.get('category')?.value === category.idCategory"
+                    (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
+                    [style.border-color]="category.color">
+                    <!-- <lucide-icon [name]="category.icon" class="category-icon" [size]="28"></lucide-icon> -->
+                    <span class="category-name">{{ category.name }}</span>
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Color del hábito <span class="required">*</span></label>
+            <p class="form-hint">Elige un color que represente tu hábito</p>
+            <div class="color-picker">
+                @for (color of availableColors; track $index) {
+                <div class="color-option" [class.selected]="generalInfoForm.get('color')?.value === color"
+                    [style.background-color]="color"
+                    (click)="generalInfoForm.patchValue({ color: color });generalInfoForm.get('color')?.markAsTouched()">
+                    <!-- <lucide-icon *ngIf="basicInfo.get('color')?.value === color" name="check" class="color-check"
+                    [size]="20"></lucide-icon> -->
+                </div>
+                }
+            </div>
+            <app-error-message-input [formGroup]="generalInfoForm" fieldName="color"></app-error-message-input>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" formControlName="isPublic" class="form-checkbox">
+                <span class="checkbox-text"><strong>Hacer público</strong> - Otros usuarios podrán ver y usar este
+                    hábito</span>
+            </label>
+        </div>
+        <button class="btn" (click)="onSubmit()">Siguente paso</button>
+    </div>
+</form>

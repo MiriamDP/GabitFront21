@@ -1,1 +1,23 @@
-<p>habit-creation-page works!</p>
+<div class="habit-creation-container">
+  <div class="creation-header">
+    <div class="header-content">
+      <h1 class="page-title">Crear nuevo hábito</h1>
+      <button class="btn-cancel" routerLink="/my-gabit/dashboard">Cancelar</button>
+    </div>
+
+  <app-form-steps [steps]="steps" [currentStep]="currentStep()" (nextStep)="moveToStep($event)"></app-form-steps>
+
+  @if (currentStep()===1) {
+    <general-info-form (generalInfo)="addToForm($event)"></general-info-form>
+  }@else if (currentStep()===2) {
+    <p>Formulario 2</p>
+  }@else if (currentStep()===3) {
+    <p>Formulario 3</p>
+  }@else if (currentStep()===4) {
+    <p>Formulario 4</p>
+  }
+</div>
+
+
+
+

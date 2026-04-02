@@ -1,0 +1,99 @@
+
+.progress-indicator {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.progress-indicator .progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.progress-indicator .progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-indicator .progress-step .step-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F0F6F6;
+  border: 3px solid #D4E6F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #64748B;
+  transition: all 0.3s ease;
+}
+
+.progress-indicator .progress-step .step-circle .check-icon {
+  color: white;
+  font-size: 1.3rem;
+}
+
+.progress-indicator .progress-step .step-label {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748B;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.progress-indicator .progress-step.active .step-circle {
+  background: #05576B;
+  border-color: #05576B;
+  color: white;
+  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.3);
+  transform: scale(1.05);
+}
+
+.progress-indicator .progress-step.active .step-label {
+  color: #05576B;
+}
+
+.progress-indicator .progress-step.completed .step-circle {
+  background: #056B3B;
+  border-color: #056B3B;
+  color: white;
+}
+
+.progress-indicator .progress-step.completed .step-label {
+  color: #056B3B;
+}
+
+.progress-indicator .progress-step:hover:not(.active) .step-circle {
+  transform: scale(1.05);
+  border-color: #3C9CB4;
+}
+
+.progress-indicator .progress-bar {
+  height: 6px;
+  /* background: #D4E6F2; */
+  border-radius: 3px;
+  overflow: hidden;
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  z-index: 0;
+}
+
+.progress-indicator .progress-bar .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #05576B 0%, #3C9CB4 100%);
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}

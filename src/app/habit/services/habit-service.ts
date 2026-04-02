@@ -7,6 +7,7 @@ import { Habit, HabitDetail, HabitLibrary } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
+import { Category, CategoryResponse } from '../interfaces/category';
 
 const baseUrl=`${environment.baseUrl}/habits`;
 const baseUrl2=`${environment.baseUrl}`;
@@ -94,5 +95,11 @@ export class HabitService {
 
   restartHabit(habitId: number) {
     return this.http.put(`${baseUrl}/${habitId}/restart`, {});
+  }
+
+  getCategories():Observable<Category[]>{
+    return this.http.get<CategoryResponse>(`${baseUrl2}/categories`).pipe(
+      map(resp=>resp.data)
+    );
   }
 }

@@ -1,0 +1,45 @@
+
+.habit-creation-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.creation-header {
+  margin-bottom: 3rem;
+}
+
+.creation-header .header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.creation-header .page-title {
+  font-family: 'Caprasimo', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #05576B;
+  margin: 0;
+}
+
+.creation-header .btn-cancel {
+  background: transparent;
+  border: 2px solid #D4E6F2;
+  color: #64748B;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.creation-header .btn-cancel:hover {
+  border-color: #9B1426;
+  color: #9B1426;
+  background: rgba(155, 20, 38, 0.05);
+}
