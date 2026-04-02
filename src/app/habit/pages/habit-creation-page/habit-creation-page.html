@@ -8,9 +8,9 @@
   <app-form-steps [steps]="steps" [currentStep]="currentStep()" (nextStep)="moveToStep($event)"></app-form-steps>
 
   @if (currentStep()===1) {
-    <general-info-form (generalInfo)="addToForm($event)"></general-info-form>
+    <general-info-form (submit)="nextStep($event)" [availableColors]="availableColors" [generalInfoForm]="generalForm"></general-info-form>
   }@else if (currentStep()===2) {
-    <p>Formulario 2</p>
+    <app-levels-form [levelsForm]="levelsForm" (submit)="nextStep($event)"></app-levels-form>
   }@else if (currentStep()===3) {
     <p>Formulario 3</p>
   }@else if (currentStep()===4) {

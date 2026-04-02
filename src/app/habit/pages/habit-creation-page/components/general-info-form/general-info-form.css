@@ -288,6 +288,7 @@ button{
     border: none;
     border-radius: 20px;
     padding: 1rem;
+    cursor: pointer;
 }
 
 button:disabled{

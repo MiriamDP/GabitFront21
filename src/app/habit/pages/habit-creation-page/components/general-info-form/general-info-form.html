@@ -62,6 +62,6 @@
                     hábito</span>
             </label>
         </div>
-        <button class="btn" (click)="onSubmit()">Siguente paso</button>
+        <button class="btn" [disabled]="generalInfoForm.invalid" (click)="onSubmit()" type="button">Siguente paso</button>
     </div>
 </form>

@@ -6,10 +6,11 @@ import { GeneralInfoForm } from './components/general-info-form/general-info-for
 import { HabitService } from '../../services/habit-service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
+import { LevelsForm } from './components/levels-form/levels-form';
 
 @Component({
   selector: 'app-habit-creation-page',
-  imports: [FormSteps, RouterLink, ReactiveFormsModule, GeneralInfoForm],
+  imports: [FormSteps, RouterLink, ReactiveFormsModule, GeneralInfoForm, LevelsForm],
   templateUrl: './habit-creation-page.html',
   styleUrl: './habit-creation-page.css',
 })
@@ -25,8 +26,18 @@ export class HabitCreationPage {
   ];
 
   habitForm=this.fb.group({
-    general:this.fb.group({}),
-    levels:this.fb.group({}),
+    general:this.fb.group({
+    name:['',[Validators.required,Validators.minLength(3),Validators.maxLength(50)]],
+    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
+    category: ['', [Validators.required]],
+    color: ['#3B82F6', [Validators.required, inArrayValidator(this.availableColors)]],
+    isPublic: [false]
+  }),
+    levels: this.fb.group({
+      numberOfLevels: [3, [Validators.required, Validators.min(1), Validators.max(10)]],
+        //Detalles de cada nivel, nombre y puntos requeridos
+        levelDetails: this.fb.array([])
+      }),
     missions:this.fb.group({}),
     achievements:this.fb.group({}),
   })
@@ -35,12 +46,24 @@ export class HabitCreationPage {
     this.currentStep.set(step);
   }
 
-  addToForm(formGroup: {group: FormGroup, label: string}){
-    if(formGroup.label==='general'){
-      this.habitForm.setControl('general', formGroup.group);
-      this.currentStep.update(v=>v+1);
+  nextStep(submit: boolean){
+    console.log(this.currentStep())
+    if(submit){
+      if(this.currentStep()+1<this.steps.length){
+        console.log(this.currentStep())
+        this.currentStep.update(v=>v+1)
+        console.log(this.habitForm.value);
+        console.log(this.currentStep())
+      }else{
+        console.log("Enviar al backend");
+      }
     }
-
-    console.log(this.habitForm.value);
   }
+
+  get generalForm(): FormGroup {
+  return this.habitForm.get('general') as FormGroup;
+}
+  get levelsForm(): FormGroup {
+  return this.habitForm.get('levels') as FormGroup;
+}
 }
