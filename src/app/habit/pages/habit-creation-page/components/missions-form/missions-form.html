@@ -1,0 +1,82 @@
+<div class="form-step" [formArray]="missionsForm">
+    <div class="step-content">
+        <h2 class="step-title">Crea las misiones</h2>
+        <p class="step-description">Define las tareas que los usuarios completarán en cada nivel</p>
+
+        <div class="missions-container">
+            @for (level of levelFormGroups; track $index; let levelIndex=$index) {
+                <div class="mission-level-section">
+                    <div class="mission-level-header">
+                        <h3 class="mission-level-title">{{ level.get('name')?.value }} - Nivel {{ levelIndex + 1 }}</h3>
+                        <button type="button" class="btn-add-small" (click)="addMission(levelIndex)">+ Añadir
+                            misión</button>
+                    </div>
+
+                    @if (getMissionsInALevel(levelIndex)===0) {
+                        No hay misiones. Debes añadir al menos un mision
+                    }
+
+    
+                    @if (getMissionsInALevel(levelIndex)!==0) {
+                        <details [open]="expandedLevels[levelIndex]">
+                                <summary>
+                                Mostrar {{ getMissionsInALevel(levelIndex) |plural:'mision':'misiones' }} añadidas
+                                </summary>
+                            @for (mission of getMissionsLevelArray(levelIndex).controls; track $index; let missionIndex=$index) {
+        
+                                <div [formArrayName]="levelIndex" class="missions-list">
+                                    <div class="mission-card" [formGroupName]="missionIndex">
+                                        <div class="mission-header">
+                                            <span class="mission-number">Misión {{ missionIndex + 1 }}</span>
+                                            <button type="button" class="btn-remove-icon"
+                                                (click)="removeMission(levelIndex, missionIndex)">
+                                                <!-- <lucide-icon name="x" [size]="18"></lucide-icon> -->
+                                                 Eliminar mision
+                                            </button>
+                                        </div>
+                                        <div class="mission-body">
+                                            <div class="form-group">
+                                                <label [for]="'missionDesc' + levelIndex + missionIndex"
+                                                    class="form-label-sm">Descripción de la
+                                                    misión</label>
+                                                <input [id]="'missionDesc' + levelIndex + missionIndex" type="text"
+                                                    formControlName="description" class="form-input-sm"
+                                                    placeholder="Ej: Completar 3 sesiones esta semana">
+                                            </div>
+                                            <div class="form-group-inline">
+                                                <div class="form-group flex-1">
+                                                    <label [for]="'missionPoints' + levelIndex + missionIndex"
+                                                        class="form-label-sm">Puntos</label>
+                                                    <input [id]="'missionPoints' + levelIndex + missionIndex" type="number"
+                                                        formControlName="points" class="form-input-sm" min="1" placeholder="10">
+                                                </div>
+                                                <div class="form-group flex-1">
+                                                    <label [for]="'missionType' + levelIndex + missionIndex"
+                                                        class="form-label-sm">Tipo</label>
+                                                    <select [id]="'missionType' + levelIndex + missionIndex" formControlName="type"
+                                                        class="form-select-sm">
+                                                        @for (type of missionTypes; track $index) {
+                                                        <option [value]="type.value">{{ type.label }}</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="form-group flex-1">
+                                                    <label [for]="'missionReq' + levelIndex + missionIndex"
+                                                        class="form-label-sm">Cantidad</label>
+                                                    <input [id]="'missionReq' + levelIndex + missionIndex" type="number"
+                                                        formControlName="requirement" class="form-input-sm" min="1" placeholder="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </details>
+                    }
+                </div>
+            }
+
+        </div>
+        <button [disabled]="missionsForm.invalid" (click)="onSubmit()">Siguiente paso</button>
+    </div>
+</div>

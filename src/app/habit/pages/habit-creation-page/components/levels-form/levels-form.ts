@@ -12,6 +12,7 @@ import { ErrorMessageInput } from "@shared/components/error-message-input/error-
 export class LevelsForm {
   fb=inject(FormBuilder);
   @Input({required: true}) levelsForm!: FormGroup;
+  @Input({required: true}) missionForm!: FormArray;
   submit=output<boolean>();
 
   get levelDetails():FormArray{
@@ -43,10 +44,12 @@ export class LevelsForm {
           name: [defaultName, [Validators.required]],
         })
       );
+      this.missionForm.push(this.fb.array([]));
     }
 
     while (levelDetails.length > numLevels) {
       levelDetails.removeAt(levelDetails.length - 1);
+      this.missionForm.removeAt(levelDetails.length - 1);
     }
   }
 

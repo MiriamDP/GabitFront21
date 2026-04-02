@@ -1,0 +1,90 @@
+<div class="form-step">
+    <div class="step-content">
+        <h2 class="step-title">Logros especiales (opcional)</h2>
+        <p class="step-description">Crea hitos importantes que motiven a los usuarios. Puedes asociar cada logro al
+            hábito completo, a un nivel o a una misión específica.</p>
+
+        <button type="button" class="btn-add" (click)="addAchievement()">+ Añadir logro</button>
+
+        @if (achievementsForm.length===0) {
+            <app-empty-state title="No has añadido ningun logro todavia" subtitle="Los logros son opcionales pero hacen el hábito más motivador." [showNewButton]="false"></app-empty-state>
+        }
+
+        <!-- <div formArrayName="achievements" class="achievements-list">
+            <div *ngFor="let achievement of achievements.controls; let i = index" class="achievement-card"
+                [formGroupName]="i"> -->
+                <!-- <div class="achievement-header">
+                    <span class="achievement-icon-display">
+                        <lucide-icon name="trophy" [size]="48"></lucide-icon>
+                    </span>
+                    <button type="button" class="btn-remove-icon" (click)="removeAchievement(i)" title="Eliminar logro">
+                        <lucide-icon name="x" [size]="18"></lucide-icon>
+                    </button>
+                </div> -->
+                <div class="achievement-body">
+                    <!-- <div class="form-group">
+                        <label [for]="'achievementName' + i" class="form-label-sm">Nombre del logro</label>
+                        <input [id]="'achievementName' + i" type="text" formControlName="name" class="form-input-sm"
+                            placeholder="Ej: Racha de 30 días">
+                    </div>
+                    <div class="form-group">
+                        <label [for]="'achievementDesc' + i" class="form-label-sm">Descripción</label>
+                        <textarea [id]="'achievementDesc' + i" formControlName="description" class="form-textarea-sm"
+                            rows="2" placeholder="Describe qué significa conseguir este logro..."></textarea>
+                    </div> -->
+                    <!-- Asociación del logro -->
+                    <!-- <div class="form-group">
+                        <label [for]="'achievementAssociation' + i" class="form-label-sm">Asociar a</label>
+                        <select [id]="'achievementAssociation' + i" formControlName="associationType"
+                            class="form-select-sm" (change)="onAssociationTypeChange(i)">
+                            <option value="habit">Hábito completo</option>
+                            <option value="level">Un nivel específico</option>
+                            <option value="mission">Una misión específica</option>
+                        </select>
+                    </div> -->
+
+                    <!-- Selector de nivel (cuando se asocia a un nivel) -->
+                    <!-- <div class="form-group" *ngIf="achievement.get('associationType')?.value === 'level'">
+                        <label [for]="'achievementLevel' + i" class="form-label-sm">Nivel</label>
+                        <select [id]="'achievementLevel' + i" formControlName="associationIndex" class="form-select-sm">
+                            <option [ngValue]="null" disabled>Selecciona un nivel</option>
+                            <option *ngFor="let level of levelDetails.controls; let li = index" [ngValue]="li">
+                                {{ level.get('name')?.value || 'Nivel ' + (li + 1) }}
+                            </option>
+                        </select>
+                    </div> -->
+
+                    <!-- Selectores de nivel + misión (cuando se asocia a una misión) -->
+                    <!-- <div class="form-group-inline" *ngIf="achievement.get('associationType')?.value === 'mission'">
+                        <div class="form-group flex-1">
+                            <label [for]="'achievementMissionLevel' + i" class="form-label-sm">Nivel</label>
+                            <select [id]="'achievementMissionLevel' + i" formControlName="associationLevelIndex"
+                                class="form-select-sm" (change)="onAchievementLevelChange(i)">
+                                <option [ngValue]="null" disabled>Selecciona un nivel</option>
+                                <option *ngFor="let level of levelDetails.controls; let li = index" [ngValue]="li">
+                                    {{ level.get('name')?.value || 'Nivel ' + (li + 1) }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label [for]="'achievementMission' + i" class="form-label-sm">Misión</label>
+                            <select [id]="'achievementMission' + i" formControlName="associationMissionIndex"
+                                class="form-select-sm"
+                                [attr.disabled]="achievement.get('associationLevelIndex')?.value === null ? true : null">
+                                <option [ngValue]="null" disabled>Selecciona una misión</option>
+                                <ng-container *ngIf="achievement.get('associationLevelIndex')?.value !== null">
+                                    <option
+                                        *ngFor="let mission of getMissionsForLevel(achievement.get('associationLevelIndex')?.value).controls; let mi = index"
+                                        [ngValue]="mi">
+                                        {{ mission.get('description')?.value || 'Misión ' + (mi + 1) }}
+                                    </option>
+                                </ng-container>
+                            </select>
+                        </div>
+                    </div> -->
+
+                </div>
+            <!-- </div> -->
+        <!-- </div> -->
+    </div>
+</div>
