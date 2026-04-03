@@ -36,6 +36,8 @@
                 </div>
                 }
             </div>
+            <app-error-message-input [formGroup]="generalInfoForm" fieldName="category"></app-error-message-input>
+
             }
         </div>
 
@@ -62,6 +64,6 @@
                     hábito</span>
             </label>
         </div>
-        <button class="btn" [disabled]="generalInfoForm.invalid" (click)="onSubmit()" type="button">Siguente paso</button>
+        <button class="btn-submit" (click)="onSubmit()" type="button"><span>Siguiente paso</span><svg lucideArrowRight></svg></button>
     </div>
 </form>

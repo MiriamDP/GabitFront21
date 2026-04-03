@@ -1,32 +1,32 @@
-    <form class="form-step" [formGroup]="levelsForm">
-      <div class="step-content">
-        <h2 class="step-title">Configura los niveles</h2>
-        <p class="step-description">Define cuántos niveles tendrá tu hábito</p>
-
-        <div class="form-group">
-          <label for="levelCount" class="form-label">Número de niveles <span class="required">*</span></label>
-          <div class="slider-container">
-              <input id="levelCount" type="range" min="1" max="10" formControlName="numberOfLevels"
-                 class="form-slider">
-            <div class="slider-value">{{ levelsForm.get('numberOfLevels')?.value | plural:'nivel':'niveles' }}</div>
-          </div>
-        </div>
-
-        <div class="levels-configuration" formArrayName="levelDetails">
-            @for (level of levelFormGroups; track $index; let i=$index) {
-                <div class="level-card" [formGroupName]="i">
-                  <div class="level-header"><span class="level-number">Nivel {{ $index + 1 }}</span></div>
-                  <div class="level-body">
-                    <div class="form-group">
-                      <label [for]="'levelName' + $index" class="form-label-sm">Nombre del nivel</label>
-                      <input [id]="'levelName' + $index" type="text" formControlName="name" class="form-input-sm"
-                        placeholder="Ej: Principiante">
-                    </div>
-                    <app-error-message-input [formGroup]="level" fieldName="name"></app-error-message-input>
-                  </div>
-                </div>
-            }
-        </div>
-        <button class="btn" [disabled]="levelsForm.invalid" (click)="onSubmit()">Siguiente paso</button>
+  <form class="form-step" [formGroup]="levelsForm">
+    <div class="step-content">
+      <h2 class="step-title">Configura los niveles</h2>
+      <p class="step-description">Define cuántos niveles tendrá tu hábito</p>
+      
+      <div class="form-group">
+        <label for="levelCount" class="form-label">Número de niveles <span class="required">*</span></label>
+        <div class="slider-container">
+          <input id="levelCount" type="range" min="1" max="10" formControlName="numberOfLevels" class="form-slider">
+        <div class="slider-value">{{ levelsForm.get('numberOfLevels')?.value | plural:'nivel':'niveles' }}</div>
       </div>
-    </form>
+    </div>
+    
+    <div class="levels-configuration" formArrayName="levelDetails">
+      @for (level of levelFormGroups; track $index; let i=$index) {
+        <div class="level-card" [formGroupName]="i">
+          <div class="level-header"><span class="level-number">Nivel {{ $index + 1 }}</span></div>
+          <div class="level-body">
+            <div class="form-group">
+              <label [for]="'levelName' + $index" class="form-label-sm">Nombre del nivel</label>
+              <input [id]="'levelName' + $index" type="text" formControlName="name" class="form-input-sm"
+              placeholder="Ej: Principiante">
+            </div>
+            <app-error-message-input [formGroup]="level" fieldName="name"></app-error-message-input>
+          </div>
+      </div>
+      }
+      <button class="btn-submit" (click)="onSubmit()" type="button"><span>Siguiente paso</span><svg lucideArrowRight></svg></button>
+
+    </div>
+  </div>
+</form>

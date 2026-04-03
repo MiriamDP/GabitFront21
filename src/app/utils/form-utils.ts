@@ -41,9 +41,10 @@ export class FormUtils{
         for(const key of Object.keys(errors)){
             switch(key){
                 case 'required': return 'Este campo es obligatorio';
+                case 'min': return `Valor minimo permitido ${errors["min"]?.min}`;
                 case 'email': return `Introduzca un email valido`;
                 case 'passwordNotEquals': return `Amabas contraseñas deben ser iguales`;
-                case 'minlength': return `El campo debe tener al menos 8 caracteres`;
+                case 'minlength': return `El campo debe tener al menos ${errors["minlength"]?.requiredLength} caracteres`;
                 case 'pattern':
                     if(errors['pattern'].requiredPattern==FormUtils.passwordPattern){
                         return "La contraseña no cumple el patron";

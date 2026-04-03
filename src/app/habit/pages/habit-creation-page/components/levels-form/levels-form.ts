@@ -2,15 +2,17 @@ import { Component, inject, Input, output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
+import { LucideArrowRight } from '@lucide/angular';
 
 @Component({
   selector: 'app-levels-form',
-  imports: [ReactiveFormsModule, PluralPipe, ErrorMessageInput],
+  imports: [ReactiveFormsModule, PluralPipe, ErrorMessageInput, LucideArrowRight],
   templateUrl: './levels-form.html',
-  styleUrl: './levels-form.css',
+  styleUrls: ['./levels-form.css','../../../../../shared/styles/forms.css'],
+
 })
 export class LevelsForm {
-  fb=inject(FormBuilder);
+  private fb=inject(FormBuilder);
   @Input({required: true}) levelsForm!: FormGroup;
   @Input({required: true}) missionForm!: FormArray;
   submit=output<boolean>();

@@ -71,3 +71,26 @@
 .mission-card .mission-body {
   padding: 1rem;
 }
+
+details{
+  color: var(--primary-color);
+  font-size: 1.25rem;
+  font-family: var(--bodycopy);
+  position: relative;
+  padding-left: 1.5rem;
+  cursor: pointer;
+  
+  summary{
+    list-style: url('../../../../../../assets/svg-icons/list-todo.svg');
+  }
+  
+  
+  span{
+    color: black;
+  }
+}
+details[open]>summary{
+  list-style: url('../../../../../../assets/svg-icons/chevron-right.svg');
+  margin-bottom: 1.5rem;
+
+}

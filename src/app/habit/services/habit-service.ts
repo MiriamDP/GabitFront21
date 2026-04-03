@@ -20,6 +20,7 @@ export class HabitService {
 
   publicHabitsCache=signal([]);
   suscribedHabitsCache=signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
+  categoriesCache=signal<Category[]>([]);
   
   getUserHabits(): Observable<HabitSuscribed[]> {
     if(this.suscribedHabitsCache().length>0){
@@ -99,7 +100,8 @@ export class HabitService {
 
   getCategories():Observable<Category[]>{
     return this.http.get<CategoryResponse>(`${baseUrl2}/categories`).pipe(
-      map(resp=>resp.data)
+      map(resp=>resp.data),
+      tap(categories=>this.categoriesCache.set(categories))
     );
   }
 }

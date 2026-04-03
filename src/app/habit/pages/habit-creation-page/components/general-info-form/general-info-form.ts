@@ -4,12 +4,14 @@ import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
+import { of } from 'rxjs';
+import { LucideArrowRight } from '@lucide/angular';
 
 @Component({
   selector: 'general-info-form',
-  imports: [ReactiveFormsModule, ErrorMessageInput, LoadSpinner],
+  imports: [ReactiveFormsModule, ErrorMessageInput, LoadSpinner, LucideArrowRight],
   templateUrl: './general-info-form.html',
-  styleUrl: './general-info-form.css',
+  styleUrls: ['./general-info-form.css','../../../../../shared/styles/forms.css'],
 })
 
 export class GeneralInfoForm {
@@ -21,7 +23,11 @@ export class GeneralInfoForm {
   
   categoriesResource=rxResource({
     stream:()=>{
-      return this.habitSvc.getCategories();
+      if(this.habitSvc.categoriesCache().length===0){
+        return this.habitSvc.getCategories();
+      }else{
+        return of(this.habitSvc.categoriesCache());
+      }
     }
   });
 

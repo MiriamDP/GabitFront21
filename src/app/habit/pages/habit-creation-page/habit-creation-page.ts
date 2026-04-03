@@ -3,8 +3,6 @@ import { FormSteps } from '@shared/components/form-steps/form-steps';
 import { RouterLink } from "@angular/router";
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GeneralInfoForm } from './components/general-info-form/general-info-form';
-import { HabitService } from '../../services/habit-service';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
 import { LevelsForm } from './components/levels-form/levels-form';
 import { MissionsForm } from './components/missions-form/missions-form';
@@ -21,6 +19,7 @@ export class HabitCreationPage {
   fb=inject(FormBuilder);
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);
+  validSteps=signal([1]);
 
   availableColors = [
     '#3B82F6', '#1D4ED8', '#6366F1', '#A855F7',
@@ -56,15 +55,16 @@ export class HabitCreationPage {
   }
 
   nextStep(submit: boolean){
-    console.log(this.currentStep())
+    console.log('Al entrar en next ',this.currentStep())
     if(submit){
       if(this.currentStep()+1<=this.steps.length){
-        console.log(this.currentStep())
+        console.log('Vamos a cambiar de paso ',this.currentStep())
         this.currentStep.update(v=>v+1)
         console.log(this.habitForm.value);
-        console.log(this.currentStep())
+        console.log('Paso cambiado ',this.currentStep())
+        this.validSteps().push(this.currentStep());
       }else{
-        console.log("Enviar al backend");
+        this.onSubmit();
       }
     }
   }
@@ -84,5 +84,12 @@ export class HabitCreationPage {
 
   get levelDetails(): FormArray{
     return this.habitForm.get('levels')?.get('levelDetails') as FormArray;
+  }
+
+  onSubmit(){
+    this.habitForm.markAllAsTouched();
+    if(this.habitForm.valid){
+      console.log(this.habitForm.value);
+    }
   }
 }

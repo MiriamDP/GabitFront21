@@ -1,13 +1,16 @@
 import { Component, inject, Input, output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { required } from '@angular/forms/signals';
+import { LucideArrowRight, LucideFile, LucideSquareX } from '@lucide/angular';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
+import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
 
 @Component({
   selector: 'app-missions-form',
-  imports: [ReactiveFormsModule,PluralPipe],
+  standalone: true,
+  imports: [ReactiveFormsModule, PluralPipe, LucideSquareX, ErrorMessageInput, LucideArrowRight],
   templateUrl: './missions-form.html',
-  styleUrl: './missions-form.css',
+  styleUrls: ['./missions-form.css','../../../../../shared/styles/forms.css'],
+
 })
 export class MissionsForm {
   @Input({required: true}) missionTypes!:{value: string,label: string}[]; 
@@ -27,6 +30,9 @@ export class MissionsForm {
 
   getMissionsLevelArray(levelIndex: number):FormArray{
     return this.missionsForm.at(levelIndex) as FormArray
+  }
+  getMissionsLevelArrayFormGroup(levelIndex: number):FormGroup[]{
+    return (this.missionsForm.at(levelIndex) as FormArray).controls as FormGroup[]
   }
 
   addMission(levelIndex: number){
