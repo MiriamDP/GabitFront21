@@ -17,7 +17,7 @@ export class AchievementForm {
   @Input({required:true}) missionsForm!:FormArray;
   submit=output<boolean>();
   icons=Object.entries(ICONS_AVAILABLE).map(([key,value])=>({key, value}));
-  openIcons=signal<boolean>(false);
+  openIcons=signal<number|null>(null);
 
  private fb=inject(FormBuilder);
 

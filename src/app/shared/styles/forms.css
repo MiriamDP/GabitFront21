@@ -313,11 +313,8 @@
   border: none;
   /* color: #64748B; */
   color: #9B1426;
-  font-size: 1.2rem;
+  /* font-size: 1.2rem; */
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition: all 0.3s ease;
 }
 

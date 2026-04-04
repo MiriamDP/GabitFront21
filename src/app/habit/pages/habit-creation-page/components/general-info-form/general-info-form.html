@@ -31,7 +31,6 @@
                     [class.selected]="generalInfoForm.get('category')?.value === category.idCategory"
                     (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
                     [style.border-color]="category.color">
-                    <!-- <lucide-icon [name]="category.icon" class="category-icon" [size]="28"></lucide-icon> -->
                      <svg [lucideIcon]="category.icon"></svg>
                     <span class="category-name">{{ category.name }}</span>
                 </div>
@@ -50,8 +49,9 @@
                 <div class="color-option" [class.selected]="generalInfoForm.get('color')?.value === color"
                     [style.background-color]="color"
                     (click)="generalInfoForm.patchValue({ color: color });generalInfoForm.get('color')?.markAsTouched()">
-                    <!-- <lucide-icon *ngIf="basicInfo.get('color')?.value === color" name="check" class="color-check"
-                    [size]="20"></lucide-icon> -->
+                    @if (generalInfoForm.get('color')?.value===color) {
+                        <svg lucideCheck></svg>
+                    }
                 </div>
                 }
             </div>

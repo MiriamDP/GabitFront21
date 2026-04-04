@@ -16,26 +16,37 @@
             @for (achievement of getAchievementsFormGroup(); track $index) {
             <div class="achievement-card" [formGroupName]="$index">
                 <div class="achievement-header">
-                        <span class="achievement-icon-display">
-                            @if (openIcons()) {
-                                <div class="icon-grid">
-                                        @for (icon of icons; track icon.key) {
-                                            <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(false)" [class.selected]="achievement.get('icon')?.value===icon.key">
-                                                <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
-                                            </div>
-                                        }
-                                </div>
-                            }@else{
-                                @if (achievement.get('icon')?.value) {
-                                    <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set(true)"></svg>
-                                }
-                            }
-                        </span>
                         <button type="button" class="btn-remove-icon" (click)="removeAchievement($index)" title="Eliminar logro">
                             <svg lucideSquareX class="danger" [size]="32"></svg>
                         </button>
                 </div>
                 <div class="achievement-body">
+                    <div class="form-group">
+
+                        <label [for]="'achievementName' + $index" class="form-label-sm">Elegir icono</label>
+                        <div class="achievement-icon-input">
+
+                            @if (openIcons()===$index) {
+                                <div class="icon-grid">
+                                    @for (icon of icons; track icon.key) {
+                                        <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key">
+                                            <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            @if (achievement.get('icon')?.value) {
+                                <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set($index)"></svg>
+                            }
+                        </div>
+
+                    </div>
+
+
+
+
+
+
                     <div class="form-group">
                         <label [for]="'achievementName' + $index" class="form-label-sm">Nombre del logro</label>
                         <input [id]="'achievementName' + $index" type="text" formControlName="name"

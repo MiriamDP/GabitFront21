@@ -24,9 +24,14 @@
   background: linear-gradient(135deg, #F2D639 0%, #FA914F 100%);
   padding: 1.5rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  height: 5rem;
+  height: 4rem;
+}
+
+.achievement-icon-input{
+  position: relative;
+  z-index: 5;
 }
 
 .achievement-card .achievement-header .achievement-icon-display {

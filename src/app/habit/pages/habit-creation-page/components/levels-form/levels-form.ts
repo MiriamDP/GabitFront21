@@ -43,7 +43,8 @@ export class LevelsForm {
       
       levelDetails.push(
         this.fb.group({
-          name: [defaultName, [Validators.required]],
+          name: [defaultName, [Validators.required, Validators.minLength(3)]],
+          description:['',[Validators.required, Validators.minLength(10)]]
         })
       );
       this.missionForm.push(this.fb.array([]));

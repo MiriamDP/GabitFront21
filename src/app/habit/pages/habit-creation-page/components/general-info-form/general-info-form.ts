@@ -5,11 +5,11 @@ import { HabitService } from 'src/app/habit/services/habit-service';
 import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
 import { of } from 'rxjs';
-import { LucideArrowRight, LucideDynamicIcon } from '@lucide/angular';
+import { LucideArrowRight, LucideDynamicIcon, LucideCheck } from '@lucide/angular';
 
 @Component({
   selector: 'general-info-form',
-  imports: [ReactiveFormsModule, ErrorMessageInput, LoadSpinner, LucideArrowRight,LucideDynamicIcon],
+  imports: [ReactiveFormsModule, ErrorMessageInput, LoadSpinner, LucideArrowRight, LucideDynamicIcon, LucideCheck],
   templateUrl: './general-info-form.html',
   styleUrls: ['./general-info-form.css','../../../../../shared/styles/forms.css'],
 })

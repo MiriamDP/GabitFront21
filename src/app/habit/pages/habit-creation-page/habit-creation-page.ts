@@ -8,6 +8,8 @@ import { LevelsForm } from './components/levels-form/levels-form';
 import { MissionsForm } from './components/missions-form/missions-form';
 import { allLevelsHaveMissionValidator } from '@shared/validators/allLevelsHaveMission.validator copy';
 import { AchievementForm } from './components/achievement-form/achievement-form';
+import { HabitCreationMapper } from '../../mapper/habit-creation.mapper';
+import { HabitService } from '../../services/habit-service';
 
 @Component({
   selector: 'app-habit-creation-page',
@@ -16,6 +18,7 @@ import { AchievementForm } from './components/achievement-form/achievement-form'
   styleUrl: './habit-creation-page.css',
 })
 export class HabitCreationPage {
+  private habitSvc=inject(HabitService);
   fb=inject(FormBuilder);
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);
@@ -28,9 +31,9 @@ export class HabitCreationPage {
   ];
 
     missionTypes = [
-      { value: 'diaria', label: 'Diaria' },
-      { value: 'semanal', label: 'Semanal' },
-      { value: 'unica', label: 'Única' }
+      { value: 'daily', label: 'Diaria' },
+      { value: 'weekly', label: 'Semanal' },
+      { value: 'unique', label: 'Única' }
     ];
 
   habitForm=this.fb.group({
@@ -55,13 +58,9 @@ export class HabitCreationPage {
   }
 
   nextStep(submit: boolean){
-    console.log('Al entrar en next ',this.currentStep())
     if(submit){
       if(this.currentStep()+1<=this.steps.length){
-        console.log('Vamos a cambiar de paso ',this.currentStep())
         this.currentStep.update(v=>v+1)
-        console.log(this.habitForm.value);
-        console.log('Paso cambiado ',this.currentStep())
         this.validSteps().push(this.currentStep());
       }else{
         this.onSubmit();
@@ -90,6 +89,16 @@ export class HabitCreationPage {
     this.habitForm.markAllAsTouched();
     if(this.habitForm.valid){
       console.log(this.habitForm.value);
+      let habit=HabitCreationMapper.habitFormToHabitCreationRequest(this.habitForm);
+      console.log('HabitMap', habit);
+      this.habitSvc.createHabit(habit).subscribe({
+        next:(resp)=>{
+          console.log(resp.message);
+        },
+        error:(resp)=>{
+          console.error(resp.message);
+        }
+      });
     }
   }
 }

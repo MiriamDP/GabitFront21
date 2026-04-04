@@ -45,7 +45,7 @@ export class MissionsForm {
     return this.fb.group({
       description: ['', [Validators.required, Validators.minLength(5)]],
       points: [10, [Validators.required, Validators.min(1)]],
-      type: ['diaria', Validators.required],
+      type: [this.missionTypes[0].value, Validators.required],
       requirement: [1, [Validators.required, Validators.min(1)]]
     })
   }

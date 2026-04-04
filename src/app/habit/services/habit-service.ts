@@ -9,6 +9,7 @@ import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
 import { Category, CategoryResponse } from '../interfaces/category';
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
+import { HabitCreationRequest } from '../interfaces/habit-creation-request';
 
 const baseUrl=`${environment.baseUrl}/habits`;
 const baseUrl2=`${environment.baseUrl}`;
@@ -110,5 +111,9 @@ export class HabitService {
         })
       })
     );
+  }
+
+  createHabit(habit: HabitCreationRequest):Observable<ApiResponse<any>>{
+    return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit);
   }
 }

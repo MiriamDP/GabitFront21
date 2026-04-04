@@ -16,12 +16,20 @@
         <div class="level-card" [formGroupName]="i">
           <div class="level-header"><span class="level-number">Nivel {{ $index + 1 }}</span></div>
           <div class="level-body">
+
             <div class="form-group">
               <label [for]="'levelName' + $index" class="form-label-sm">Nombre del nivel</label>
               <input [id]="'levelName' + $index" type="text" formControlName="name" class="form-input-sm"
               placeholder="Ej: Principiante">
             </div>
             <app-error-message-input [formGroup]="level" fieldName="name"></app-error-message-input>
+            <div class="form-group">
+              <label [for]="'levelDescription' + $index" class="form-label-sm">Descripcion del nivel</label>
+              <input [id]="'levelDescription' + $index" type="text" formControlName="description" class="form-input-sm"
+              placeholder="Describe que persigues con este nivel">
+            </div>
+            <app-error-message-input [formGroup]="level" fieldName="description"></app-error-message-input>
+
           </div>
       </div>
       }
