@@ -11,6 +11,7 @@
   border: 2px solid #D4E6F2;
   border-radius: 12px;
   transition: all 0.3s ease;
+  position: relative;
 }
 
 .achievement-card:hover {
@@ -32,6 +33,7 @@
   font-size: 3rem;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
   position: relative;
+  z-index: 5;
 }
 
 .achievement-card .achievement-body {
@@ -51,6 +53,9 @@
   overflow-y: auto;
   position: absolute;
   z-index: 999;
+  top: 100%;
+  left: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .icon-item {
@@ -78,4 +83,10 @@
   height: 32px;
   cursor: pointer;
   stroke: var(--primary-color);
+}
+
+.form-step{
+  button{
+    margin-top:1rem;
+  }
 }

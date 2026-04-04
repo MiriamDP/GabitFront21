@@ -19,15 +19,15 @@
                         <span class="achievement-icon-display">
                             @if (openIcons()) {
                                 <div class="icon-grid">
-                                        @for (icon of icons; track $index) {
-                                            <div class="icon-item" (click)="achievement.patchValue({icon: icon}); openIcons.set(false)" [class.selected]="achievement.get('icon')?.value===icon">
-                                                <svg [lucideIcon]="icon" class="icon" [size]="16"></svg>
+                                        @for (icon of icons; track icon.key) {
+                                            <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(false)" [class.selected]="achievement.get('icon')?.value===icon.key">
+                                                <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
                                             </div>
                                         }
                                 </div>
                             }@else{
                                 @if (achievement.get('icon')?.value) {
-                                    <svg class="iconSelected" [lucideIcon]="achievement.get('icon')?.value"  [size]="32" (click)="openIcons.set(true)"></svg>
+                                    <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set(true)"></svg>
                                 }
                             }
                         </span>
@@ -121,6 +121,6 @@
 
             }
         </div>
-        <button class="btn-submit" (click)="onSubmit()"> <svg lucideSave></svg><span>Guardar habito</span></button>
     </div>
-    </div>
+    <button class="btn-submit" (click)="onSubmit()"> <svg lucideSave></svg><span>Guardar habito</span></button>
+</div>

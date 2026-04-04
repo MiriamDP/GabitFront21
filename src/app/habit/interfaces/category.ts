@@ -1,7 +1,9 @@
+import { LucideIconInput } from "@lucide/angular";
+
 export interface Category {
     idCategory: number;
     name: string,
-    icon: string,
+    icon: string|LucideIconInput,
     color: string,
 }
 

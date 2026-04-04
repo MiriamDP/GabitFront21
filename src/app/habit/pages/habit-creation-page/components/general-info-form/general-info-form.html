@@ -32,6 +32,7 @@
                     (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
                     [style.border-color]="category.color">
                     <!-- <lucide-icon [name]="category.icon" class="category-icon" [size]="28"></lucide-icon> -->
+                     <svg [lucideIcon]="category.icon"></svg>
                     <span class="category-name">{{ category.name }}</span>
                 </div>
                 }

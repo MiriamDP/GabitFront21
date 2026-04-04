@@ -8,6 +8,7 @@ import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
 import { Category, CategoryResponse } from '../interfaces/category';
+import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 
 const baseUrl=`${environment.baseUrl}/habits`;
 const baseUrl2=`${environment.baseUrl}`;
@@ -101,7 +102,13 @@ export class HabitService {
   getCategories():Observable<Category[]>{
     return this.http.get<CategoryResponse>(`${baseUrl2}/categories`).pipe(
       map(resp=>resp.data),
-      tap(categories=>this.categoriesCache.set(categories))
+      tap(categories=>{this.categoriesCache.set(categories)
+        categories.forEach(cat=>{
+          const iconName=cat.icon as string;
+          const iconComponent=ICONS_AVAILABLE[iconName];
+          cat.icon=iconComponent;
+        })
+      })
     );
   }
 }
