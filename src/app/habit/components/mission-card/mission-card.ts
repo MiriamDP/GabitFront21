@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, Input, input, output } from '@angular/core';
 import { Mission } from '../../interfaces/mission';
 import { DatePipe } from '@angular/common';
 import { HabitService } from '../../services/habit-service';
@@ -16,6 +16,7 @@ export class MissionCard {
   private habitProgressSvc=inject(HabitProgressService);
   mission=input.required<Mission>();
   showAchievement=output<boolean>();
+  @Input() showButton=true;
   onCompleteMission(){
 
     this.habitSvc.completeMission(this.mission().idMission).subscribe({

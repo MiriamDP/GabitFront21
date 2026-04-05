@@ -1,0 +1,47 @@
+import { Component, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { of, tap } from 'rxjs';
+import { Level } from '../../interfaces/habit';
+import { HabitProgressService } from '../../services/habit-progress-service';
+import { HabitService } from '../../services/habit-service';
+import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
+import { HabitDescription } from '../../components/habit-description/habit-description';
+import { HabitLevels } from '../../components/habit-levels/habit-levels';
+import { AllLevelsPublic } from '../../components/all-levels-public/all-levels-public';
+import { PublicMissionsLevel } from '../../components/public-missions-level/public-missions-level';
+
+@Component({
+  selector: 'app-community-detail-page',
+  imports: [LoadSpinner, HabitDescription, AllLevelsPublic,PublicMissionsLevel],
+  templateUrl: './community-detail-page.html',
+  styleUrl: './community-detail-page.css',
+})
+export class CommunityDetailPage {
+  private habitSvc = inject(HabitService);
+  private activatedRoute = inject(ActivatedRoute);
+  levelSelected=signal(0);
+  showSuscriptionBtn=signal(true);
+  showLeaveBtn=signal(false);
+
+  habitResource = rxResource({
+    params: () => {
+      const id = this.activatedRoute.snapshot.paramMap.get('id') ?? '';
+      return { id: id };
+    },
+    stream: ({ params }) => {
+      if (params.id === '') return of(null); //aqui hariamos la navegacion a la pagina de error
+      return this.habitSvc.getPublicDetail(params.id)
+    }
+  });
+
+  suscribeToHabit(idHabit: number){
+    this.habitSvc.suscribeTo(idHabit).subscribe({
+      next:()=>{
+        this.showSuscriptionBtn.set(false);
+        this.showLeaveBtn.set(true);
+      }
+    })
+  }
+
+}

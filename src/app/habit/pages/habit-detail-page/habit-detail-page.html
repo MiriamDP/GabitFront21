@@ -11,7 +11,7 @@
     }
     
     @if (habitResource.hasValue()) {
-        <app-habit-description [habit]="habitResource.value()!"></app-habit-description>
+        <app-habit-description [habit]="habitResource.value()!" [leaveButton]="leaveBtn()" (leave)="leaveHabit($event)" (restart)="restartHabit($event)"></app-habit-description>
         <div class="content-grid">
             <aside class="levels-sidebar">
                 <app-habit-levels></app-habit-levels>

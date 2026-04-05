@@ -17,10 +17,14 @@ export interface Habit {
     updated_at?: string;
 }
 
+export interface HabitPublic extends Habit{
+    levels: Level[];
+}
+
 export interface HabitDetail extends Habit{
     current_level: number;
     levels: Level[];
-    suscription: Subscription;
+    subscription: Subscription;
 }
 
 export interface Level {
@@ -33,7 +37,10 @@ export interface Level {
 
 export interface Subscription {
     started_at: string;
+    leave_date?:string;
+    completed_at?:string;
     days_active: number;
+
 }
 
 export interface HabitLibrary extends Habit{

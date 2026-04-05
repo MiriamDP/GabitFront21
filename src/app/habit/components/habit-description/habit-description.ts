@@ -1,13 +1,35 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, effect, Input, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HabitDetail } from '../../interfaces/habit';
+import { Habit, HabitDetail } from '../../interfaces/habit';
+import { LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause } from "@lucide/angular";
+import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 
 @Component({
   selector: 'app-habit-description',
-  imports: [RouterLink],
+  imports: [RouterLink, LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause],
   templateUrl: './habit-description.html',
   styleUrl: './habit-description.css',
 })
 export class HabitDescription {
-  habit=input.required<HabitDetail>();
-}
+  habit=input.required<HabitDetail|Habit>();
+  @Input() url:string='my-gabit/dashboard';
+  @Input() btnLabel: string='al Dashboard';
+  categoryIcon=computed(()=>{
+    const category=this.habit().category;
+    return ICONS_AVAILABLE[category?.icon as string];
+  })
+  @Input() suscribeButton: boolean=false;
+  @Input() leaveButton: boolean=false;
+  suscribe=output<number>();
+  leave=output<number>();
+  restart=output<number>();
+
+  isHabitDetail(habit: Habit|HabitDetail):habit is HabitDetail{
+    return (habit as HabitDetail).subscription!==undefined;
+  }
+
+  get habitDetail():HabitDetail|null{
+    return this.isHabitDetail(this.habit())? this.habit() as HabitDetail:null;
+  }
+
+  }

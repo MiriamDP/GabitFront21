@@ -59,12 +59,9 @@
         width: 100%;
         border-radius: 50%;
         border: 2px solid var(--primary-color);
-    
-        img{
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
-        }
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }
 

@@ -28,6 +28,7 @@ export class HabitDetailPage {
   showAchievementModal=signal(false);
   currentLevel=this.habitProgresSvc.currentLevel;
   achievements=this.habitProgresSvc.achievements;
+  leaveBtn=signal(true);
 
   habitResource=rxResource({
     params:()=>{
@@ -48,6 +49,11 @@ export class HabitDetailPage {
             currentLevel=habit.levels.find(l=>l.levelNumber===habit.current_level)!;
           }
           this.habitProgresSvc.levelSelected.set(currentLevel);
+          if(habit.subscription.leave_date!==null){
+            this.leaveBtn.set(false);
+          }else{
+            this.leaveBtn.set(true);
+          }
         })
       );
     }
@@ -63,5 +69,18 @@ export class HabitDetailPage {
 
   openAchievementModal(show: boolean){
     this.showAchievementModal.set(show);
+  }
+
+  leaveHabit(id: number){
+    this.habitSvc.leaveHabit(id).subscribe({
+      next:()=>{
+        this.router.navigateByUrl('/my-gabit/dashboard');
+      }
+    })
+  }
+
+  restartHabit(id:number){
+    this.habitSvc.restartHabit(id).subscribe(
+      ()=>this.habitResource.reload())
   }
 }

@@ -120,6 +120,37 @@ lucide-icon {
               inset -4px -4px 8px rgba(255, 255, 255, 0.7);
 }
 
+.actions{
+  display: flex;
+  justify-content: space-between;
+}
+
+.suscribe-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: rgb(103, 9, 226);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), 
+              -6px -6px 12px rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+  font-family: 'Epilogue', sans-serif;
+  margin-bottom: 1.5rem;
+}
+
+.suscribe-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgb(58, 5, 128);
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), 
+              -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .habit-header {

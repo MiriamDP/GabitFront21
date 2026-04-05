@@ -3,7 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment.development';
-import { Habit, HabitDetail, HabitLibrary } from '../interfaces/habit';
+import { Habit, HabitDetail, HabitLibrary, HabitPublic } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
 import { User } from '@auth/interfaces/user';
@@ -93,11 +93,21 @@ export class HabitService {
   }
 
   leaveHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/leave`, {});
+    return this.http.put(`${baseUrl}/${habitId}/leave`, {}).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
   }
 
   restartHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/restart`, {});
+    return this.http.put(`${baseUrl}/${habitId}/restart`, {}).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
   }
 
   getCategories():Observable<Category[]>{
@@ -115,5 +125,16 @@ export class HabitService {
 
   createHabit(habit: HabitCreationRequest):Observable<ApiResponse<any>>{
     return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit);
+  }
+
+  getPublicDetail(id: string):Observable<HabitPublic>
+  {
+    return this.http.get<ApiResponse<HabitPublic>>(`${baseUrl}/public/${id}/detail`).pipe(
+      map(resp=>resp.data)
+    );
+  }
+
+  suscribeTo(id: number){
+    return this.http.get(`${baseUrl}/suscribe/${id}`);
   }
 }

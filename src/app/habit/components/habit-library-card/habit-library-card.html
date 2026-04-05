@@ -3,7 +3,7 @@
     <div class="habit-header">
         <div class="habit-category">
             <!-- <lucide-icon [name]="habit.category_icon || 'circle'"></lucide-icon> -->
-            <span class="category-name">{{ habit().name || 'General' }}</span>
+            <span class="category-name">{{ habit().category?.name || 'General' }}</span>
         </div>
         @if (habit().leave_date) {
             <div class="habit-badge">

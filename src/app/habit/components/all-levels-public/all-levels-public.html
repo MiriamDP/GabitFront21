@@ -1,0 +1,22 @@
+<div class="levels-container">
+    
+  <div class="levels-header">
+    <h2 class="levels-title">Niveles</h2>
+    <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
+  </div>
+
+  <div class="levels-list">
+    @for (level of levels(); track level.idLevel) {
+        <div class="level-item" [ngClass]="{'selected':currentLevel()===level.idLevel}"
+             (click)="onLevelClick(level)">
+          
+          <div class="level-number">
+            {{ level.levelNumber }}
+          </div>
+          <div class="level-info">
+            <h3 class="level-name">{{ level.name || 'Nivel ' + level.levelNumber }}</h3>
+          </div>
+        </div>
+    }
+  </div>
+</div>

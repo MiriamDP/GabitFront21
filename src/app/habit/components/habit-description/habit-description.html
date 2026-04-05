@@ -1,15 +1,30 @@
 <div class="habit-header">
   <!-- Botón de volver -->
-  <button class="back-button" routerLink="my-gabit/dashboard">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-    Volver al Dashboard
-  </button>
+   <div class="actions">
+     <button class="back-button" [routerLink]="url">
+       <svg lucideChevronLeft></svg>
+       Volver {{btnLabel}}
+     </button>
+     @if (suscribeButton) {
+       <button class="suscribe-btn" (click)="suscribe.emit(habit().idHabit)">
+        <svg lucideCirclePlay></svg>
+        Empezar el habito</button>
+     }
+     @if (leaveButton) {
+       <button class="suscribe-btn" (click)="leave.emit(habit().idHabit)">
+        <svg lucidePause></svg>
+        Pausar el habito</button>
+     }
+     @if (habitDetail?.subscription?.leave_date!==null) {
+        <button class="suscribe-btn" (click)="restart.emit(habit().idHabit)">
+        <svg lucideCirclePlay></svg>
+        Reanudar el habito</button>
+     }
+   </div>
 
   <div class="habit-info">
     <div class="habit-icon" [style.background-color]="habit().color">
-      <!-- <lucide-icon [name]="habit()?.category?.icon || 'circle'"></lucide-icon> -->
+      <svg [lucideIcon]="categoryIcon()"></svg>
     </div>
     
     <div class="title-content">

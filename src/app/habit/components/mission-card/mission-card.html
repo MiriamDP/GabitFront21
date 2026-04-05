@@ -13,27 +13,29 @@
   <div class="mission-body">
     <p class="mission-description">{{ mission().description }}</p>
   </div>
-  <div class="mission-actions">
-    @if (!mission().completed) {
-
-        <button  
-          class="btn-complete"
-          (click)="onCompleteMission()">
-          <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
-          Marcar como completada
-        </button>
-    }
-
-    @if (mission().completed) {
-        <div class="completed-badge">
-          <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
-          <span>¡Completada!</span>
-          @if (mission().completed_at) {
-              <span class="completion-date">
-                {{ mission().completed_at | date:'long':'ES' }}
-              </span>
-          }
-        </div>
-    }
-  </div>
+  @if (showButton) {
+    <div class="mission-actions">
+      @if (!mission().completed) {
+  
+          <button  
+            class="btn-complete"
+            (click)="onCompleteMission()">
+            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            Marcar como completada
+          </button>
+      }
+  
+      @if (mission().completed) {
+          <div class="completed-badge">
+            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            <span>¡Completada!</span>
+            @if (mission().completed_at) {
+                <span class="completion-date">
+                  {{ mission().completed_at | date:'long':'ES' }}
+                </span>
+            }
+          </div>
+      }
+    </div>
+  }
 </div>

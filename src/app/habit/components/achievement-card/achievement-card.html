@@ -3,12 +3,13 @@
     <div class="achievement-content">
         <div class="front">
             <h1><span>{{ achievement.name }}</span></h1>
-            <div class="icon-achi"><img src="assets/checked_green.png"></div>
+            <div class="icon-achi">
+                <svg [lucideIcon]="achievement.icon" [size]="48"></svg>
+            </div>
             <div class="content">
                 <p><b>{{ achievement.pivot!.date | date:'dd/MM/yyyy' }}</b></p>
                 <p>Habito: {{ achievement.habit?.name || 'Gabit'}}</p>
                 <p>Completando: {{ getAchievementOrigin(achievement) }}</p>
-                <!-- <p>{{ getAchievementDetail(achievement) }}</p> -->
             </div>
         </div>
         <div class="back">

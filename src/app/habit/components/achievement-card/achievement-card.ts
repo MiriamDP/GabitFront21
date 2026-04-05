@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { Achievement } from '../../interfaces/achievement';
 import { DatePipe } from '@angular/common';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-achievement-card',
-  imports: [DatePipe],
+  imports: [DatePipe,LucideDynamicIcon],
   templateUrl: './achievement-card.html',
   styleUrl: './achievement-card.css',
 })
