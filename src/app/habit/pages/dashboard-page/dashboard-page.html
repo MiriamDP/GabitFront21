@@ -9,10 +9,10 @@
 
     <section class="stats-grid">
 
-        <app-stat-card statName="habits" title="Puntos conseguidos" [stat]="statsResource.value()?.total_points ?? 0"></app-stat-card>
-        <app-stat-card statName="levels" title="Niveles superados" [stat]="statsResource.value()?.total_completed_levels ?? 0"></app-stat-card>
-        <app-stat-card statName="missions" title="Misiones completadas" [stat]="statsResource.value()?.total_completed_missions ?? 0"></app-stat-card>
-        <app-stat-card statName="streak" title="Caminos completados" [stat]="statsResource.value()?.total_completed_habits ?? 0"></app-stat-card>
+        <app-stat-card statName="habits" title="Puntos conseguidos" [stat]="statsResource.value()?.total_points ?? 0" [icon]="icons[0]"></app-stat-card>
+        <app-stat-card statName="levels" title="Niveles superados" [stat]="statsResource.value()?.total_completed_levels ?? 0" [icon]="icons[1]"></app-stat-card>
+        <app-stat-card statName="missions" title="Misiones completadas" [stat]="statsResource.value()?.total_completed_missions ?? 0" [icon]="icons[2]"></app-stat-card>
+        <app-stat-card statName="streak" title="Caminos completados" [stat]="statsResource.value()?.total_completed_habits ?? 0" [icon]="icons[3]"></app-stat-card>
 
     </section>
 

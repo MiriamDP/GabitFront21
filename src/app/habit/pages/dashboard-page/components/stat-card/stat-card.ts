@@ -1,19 +1,19 @@
 import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { LucideDynamicIcon, LucideIcon, LucideIconInput } from '@lucide/angular';
+import { STATS_ICONS } from '@utils/lucide-icons-stats';
 import { LucideAngularModule } from 'lucide-angular';
-import { Target } from 'lucide-angular/src/icons';
-import { CircleCheckBig } from 'lucide-angular/src/icons';
 
 
 @Component({
   selector: 'app-stat-card',
-  imports: [LucideAngularModule, NgClass],
+  imports: [LucideAngularModule, NgClass, LucideDynamicIcon],
   templateUrl: './stat-card.html',
   styleUrl: './stat-card.css',
 })
 export class StatCard {
   title=input.required<string>();
   statName=input.required<string>();
-  icon=''; //r.data?.['icon'] ? ICONS_MAP[r.data['icon']] : undefined
+  icon=input.required<LucideIconInput>();
   stat=input.required<number>();
 }

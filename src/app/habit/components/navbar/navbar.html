@@ -9,7 +9,12 @@
   <!-- Navigation Menu -->
   <ul class="nav-menu">
     @for (route of routes; track $index) {
-        <li [routerLink]="route.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+        <li [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'ignored'
+          }">
             <svg [lucideIcon]="route.iconObj"></svg>
             <!-- <lucide-icon [img]="route.iconObj" [size]="20"></lucide-icon> -->
             <span>{{route.data?.['title']}}</span>

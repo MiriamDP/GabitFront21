@@ -8,6 +8,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { HabitProgressCard } from '../../components/habit-progress-card/habit-progress-card';
 import { HabitCounterPipe } from '@shared/pipes/habit-counter-pipe';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
+import { STATS_ICONS } from '@utils/lucide-icons-stats';
 
 
 @Component({
@@ -20,6 +21,7 @@ export class DashboardPage {
   private authSvc=inject(AuthService);
   private habitSvc=inject(HabitService);
   username=this.authSvc.user()?.username || 'usuario';
+  icons=STATS_ICONS;
   
   statsResource=rxResource({
     stream: ()=>this.habitSvc.getUserStats()
