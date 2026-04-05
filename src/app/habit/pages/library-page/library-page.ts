@@ -95,10 +95,6 @@ export class LibraryPage {
     this.showModal.set(show);
   }
 
-  datos(){
-    console.log(this.habitsResource.value());
-  }
-
   deleteConfirm(id: number|boolean){
     if(typeof id==="number"){
       const actionData={
