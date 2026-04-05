@@ -2,7 +2,6 @@
 
     <div class="habit-header">
         <div class="habit-category" [style.border-color]="habit().category?.color">
-            <!-- <lucide-icon [name]="habit.category_icon || 'circle'"></lucide-icon> -->
             <span class="category-name">{{ habit().category?.name || 'General' }}</span>
         </div>
         @if (habit().visibility) {
@@ -20,7 +19,7 @@
     <!-- Nivel actual -->
     <div class="habit-level-info">
         <div class="level-badge" [style.background-color]="habit().color + '22'" [style.color]="habit().color">
-            <!-- <lucide-icon name="Zap" size="14"></lucide-icon> -->
+            <svg lucideZap></svg>
             <span>Nivel {{ habit().current_level }} de {{ habit().total_levels }}</span>
         </div>
     </div>
@@ -55,6 +54,7 @@
 
     <div class="habit-footer">
         <div class="days-active">
+            <svg lucideCalendar1></svg>
             <!-- <lucide-icon name="Calendar1" size="14"></lucide-icon> -->
             <span>{{ habit().days_active | dayCounter}}</span>
         </div>

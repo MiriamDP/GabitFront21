@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   selector: 'comunity-habit-card',
   imports: [CategoryPipe,RouterLink],
   templateUrl: './comunity-habit-card.html',
-  styleUrl: './comunity-habit-card.css',
+  styleUrls: ['./comunity-habit-card.css','../../../shared/styles/habit-card.css'],
 })
 export class ComunityHabitCard {
   habit=input.required<Habit>();

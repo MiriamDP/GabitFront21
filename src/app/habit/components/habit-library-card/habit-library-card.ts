@@ -3,12 +3,14 @@ import { HabitLibrary } from '../../interfaces/habit';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
+import { LucideCalendar1, LucideAward, LucidePause } from '@lucide/angular';
 
 @Component({
   selector: 'app-habit-library-card',
-  imports: [RouterLink, DatePipe, PluralPipe],
+  imports: [RouterLink, DatePipe, PluralPipe, LucideCalendar1, LucideAward, LucidePause],
   templateUrl: './habit-library-card.html',
-  styleUrl: './habit-library-card.css',
+  styleUrls: ['./habit-library-card.css','../../../shared/styles/habit-card.css'],
+
 })
 export class HabitLibraryCard {
   habit=input.required<HabitLibrary>()

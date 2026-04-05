@@ -54,6 +54,7 @@ export class HabitDetailPage {
           }else{
             this.leaveBtn.set(true);
           }
+          console.log('Completado en: ',habit.subscription.completed_at);
         })
       );
     }

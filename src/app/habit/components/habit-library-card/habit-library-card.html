@@ -2,7 +2,6 @@
 
     <div class="habit-header">
         <div class="habit-category">
-            <!-- <lucide-icon [name]="habit.category_icon || 'circle'"></lucide-icon> -->
             <span class="category-name">{{ habit().category?.name || 'General' }}</span>
         </div>
         @if (habit().leave_date) {
@@ -40,31 +39,20 @@
         </div>
     </div>
 
-    <!-- <div class="habit-progress">
-                            <div class="progress-header">
-                                <span class="progress-label">Progreso</span>
-                                <span class="progress-percentage">0%</span>
-                            </div>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar-fill" [style.width.%]="0"
-                                    [style.background-color]="habit.color"></div>
-                            </div>
-                        </div> -->
-
     <div class="habit-footer">
         <span class="creation-date">
-            <!-- <lucide-icon name="calendar-1" size="14"></lucide-icon> -->
+            <svg lucideCalendar1></svg>
             Añadido el {{ habit().created_at | date: 'longDate':'es-ES' }}
         </span>
-        @if (habit().leave_date) {
+        @if (habit().leave_date && !habit().completed_at) {
             <span class="creation-date">
-                <!-- <lucide-icon name="calendar-1" size="14"></lucide-icon> -->
+                <svg lucidePause></svg>
                 Pausado el {{ habit().leave_date | date: 'longDate':'es-ES' }}
             </span>
         }
         @if (habit().completed_at) {
             <span class="creation-date">
-                <!-- <lucide-icon name="calendar-1" size="14"></lucide-icon> -->
+                <svg lucideAward></svg>
                 Completado el {{ habit().completed_at | date: 'longDate':'es-ES' }}
             </span>
         }
