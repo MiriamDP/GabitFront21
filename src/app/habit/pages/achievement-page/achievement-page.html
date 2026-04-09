@@ -1,1 +1,40 @@
-<p>achievement-page works!</p>
+<main class="main-content">
+    @if (achivementsResource.isLoading()) {
+        <app-load-spinner message="Cargando tus logros"></app-load-spinner>
+    }
+    @if (achivementsResource.error()) {
+        <div class="error-state">
+            <p class="error-message">{{ achivementsResource.error()?.message }}</p>
+            <button class="btn-retry" (click)="achivementsResource.reload()">Reintentar</button>
+        </div>
+    }
+    @if (achivementsResource.hasValue()) {
+        <section>
+            <h1>Logros conseguidos</h1>
+            <div class="grid">
+                @for (achievement of achivementsResource.value().completed; track achievement.idAchievement) {
+                    <app-achievement-card [achievement]="achievement"></app-achievement-card>
+                }
+            </div>
+
+            @if (achivementsResource.value().completed.length===0) {
+                <div class="empty-state">
+                    <p>Aún no has conseguido ningún logro. ¡Sigue completando misiones!</p>
+                </div>
+            }
+        </section>
+
+        <section>
+            <h1>Logros por conseguir</h1>
+            <div class="grid">
+                @for (achievement of achivementsResource.value().uncompleted; track $index) {
+                    <app-achievement-uncompleted-card [achievement]="achievement"></app-achievement-uncompleted-card>
+                }
+            </div>
+            @if (achivementsResource.value().uncompleted.length===0) {
+                <app-empty-state title="No hay logros por conseguir" subtitle="¡Enhorabuena! Has conseguido todos los logros." [showNewButton]="false"></app-empty-state>
+            }
+        </section>
+
+    }
+</main>

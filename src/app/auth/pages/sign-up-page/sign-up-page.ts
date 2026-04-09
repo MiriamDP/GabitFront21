@@ -31,12 +31,9 @@ export class SignUpPage {
       signUpRequest.photo=await fileToBase64(signUpRequest.photo as File);
     }
 
-    console.log(signUpRequest);
     this.authSvc.signUp(signUpRequest).subscribe((resp)=>{
-      console.log(resp);
       if(typeof resp!=='string'){
         this.errorMessage.set('');
-        console.log('Registro correcto');
         this.router.navigateByUrl('/my-gabit/dashboard');
         return
       }

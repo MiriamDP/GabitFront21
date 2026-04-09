@@ -1,0 +1,137 @@
+<div class="form-step">
+    <div class="step-content">
+        <h2 class="step-title">Logros especiales (opcional)</h2>
+        <p class="step-description">Crea hitos importantes que motiven a los usuarios. Puedes asociar cada logro al
+            hábito completo, a un nivel o a una misión específica.</p>
+
+        <button type="button" class="btn-add" (click)="addAchievement()">+ Añadir logro</button>
+
+        @if (achievementsForm.length===0) {
+        <app-empty-state title="No has añadido ningun logro todavia"
+            subtitle="Los logros son opcionales pero hacen el hábito más motivador."
+            [showNewButton]="false"></app-empty-state>
+        }
+
+        <div class="achievements-list" [formArray]="achievementsForm">
+            @for (achievement of getAchievementsFormGroup(); track $index) {
+            <div class="achievement-card" [formGroupName]="$index">
+                <div class="achievement-header">
+                        <button type="button" class="btn-remove-icon" (click)="removeAchievement($index)" title="Eliminar logro">
+                            <svg lucideSquareX class="danger" [size]="32"></svg>
+                        </button>
+                </div>
+                <div class="achievement-body">
+                    <div class="form-group">
+
+                        <label [for]="'achievementName' + $index" class="form-label-sm">Elegir icono</label>
+                        <div class="achievement-icon-input">
+
+                            @if (openIcons()===$index) {
+                                <div class="icon-grid">
+                                    @for (icon of icons; track icon.key) {
+                                        <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key">
+                                            <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            @if (achievement.get('icon')?.value) {
+                                <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set($index)"></svg>
+                            }
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+                    <div class="form-group">
+                        <label [for]="'achievementName' + $index" class="form-label-sm">Nombre del logro</label>
+                        <input [id]="'achievementName' + $index" type="text" formControlName="name"
+                            class="form-input-sm" placeholder="Ej: Racha de 30 días">
+                            <app-error-message-input [formGroup]="achievement" fieldName="name" ></app-error-message-input>
+                    </div>
+                    <div class="form-group">
+                        <label [for]="'achievementDesc' + $index" class="form-label-sm">Descripción</label>
+                        <textarea [id]="'achievementDesc' + $index" formControlName="description"
+                            class="form-textarea-sm" rows="2"
+                            placeholder="Describe qué significa conseguir este logro..."></textarea>
+                        <app-error-message-input [formGroup]="achievement" fieldName="description" ></app-error-message-input>
+
+                    </div>
+                    <!-- Asociación del logro -->
+                    <div class="form-group">
+                        <label [for]="'achievementAssociation' + $index" class="form-label-sm">Asociar a</label>
+                        <select [id]="'achievementAssociation' + $index" formControlName="associationType"
+                            class="form-select-sm">
+                            <option value="habit">Hábito completo</option>
+                            <option value="level">Un nivel específico</option>
+                            <option value="mission">Una misión específica</option>
+                        </select>
+                    </div>
+
+                    <!-- Selector de nivel (cuando se asocia a un nivel) -->
+                    @if (achievement.get('associationType')?.value==='level') {
+                    <div class="form-group">
+                        <label [for]="'achievementLevel' + $index" class="form-label-sm">Nivel</label>
+                        <select [id]="'achievementLevel' + $index" formControlName="idLevel"
+                            class="form-select-sm">
+                            <option [ngValue]="null" disabled>Selecciona un nivel</option>
+                            @for (level of levelFormGroups; track $index; let levelIndex=$index) {
+                            <option [ngValue]="levelIndex">
+                                {{ level.get('name')?.value || 'Nivel ' + (levelIndex + 1) }}
+                            </option>
+                            }
+                        </select>
+                    </div>
+                    }
+
+                    <!-- Selectores de nivel + misión (cuando se asocia a una misión) -->
+                    @if (achievement.get('associationType')?.value==='mission') {
+
+                    <div class="form-group-inline">
+
+                        <div class="form-group flex-1">
+                            <label [for]="'achievementMissionLevel' + $index" class="form-label-sm">Nivel</label>
+                            <select [id]="'achievementMissionLevel' + $index" formControlName="idLevelMission"
+                                class="form-select-sm">
+                                <option [ngValue]="null" disabled>Selecciona un nivel</option>
+                                @for (level of levelFormGroups; track $index; let levelIndex=$index) {
+                                    <option [ngValue]="levelIndex">
+                                        {{ level.get('name')?.value || 'Nivel ' + (levelIndex + 1) }}
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        @if (achievement.get('idLevelMission')?.value!==null) {
+                            <div class="form-group flex-1">
+                                <label [for]="'achievementMission' + $index" class="form-label-sm">Misión</label>
+                                <select [id]="'achievementMission' + $index" formControlName="idMission"
+                                    class="form-select-sm"
+                                    [attr.disabled]="achievement.get('associationLevelIndex')?.value === null ? true : null">
+                                    <option [ngValue]="null" disabled>Selecciona una misión</option>
+                                    @for (mission of getMissionsInALevel(achievement.get('idLevelMission')?.value).controls; track $index; let missionIndex=$index) {
+
+                                        <option
+                                            [ngValue]="missionIndex">
+                                            {{ mission.get('description')?.value || 'Misión ' + (missionIndex + 1) }}
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                        }
+
+                    </div>
+                    }
+
+                </div>
+            </div>
+
+            }
+        </div>
+    </div>
+    <button class="btn-submit" (click)="onSubmit()"> <svg lucideSave></svg><span>Guardar habito</span></button>
+</div>

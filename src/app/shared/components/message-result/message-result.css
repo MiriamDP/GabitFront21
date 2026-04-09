@@ -1,0 +1,17 @@
+:host {
+    display: flex;
+    /* Esto activa el modo "Lado a Lado" */
+    width: 100%;
+}
+
+.card-message {
+    width: 100%;
+    background-color: var(--bg-color-light);
+    border-radius: 2em;
+    height: fit-content;
+    padding: 2em;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    box-shadow: 5px 5px 5px var(--shadow-light-dark-side), -5px -5px 5px var(--shadow-light-light-side);
+}

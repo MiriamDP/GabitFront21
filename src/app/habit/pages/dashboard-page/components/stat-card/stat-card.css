@@ -1,0 +1,61 @@
+.stat-card {
+  background: var(--bg-color-light);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 8px 8px 16px var(--shadow-dark), 
+              -8px -8px 16px var(--shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+/*Muy sutil*/
+.stat-card:hover {
+  box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.6), 
+              -10px -10px 20px rgba(255, 255, 255, 0.9);
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.stat-icon.habits { 
+  background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%); 
+}
+
+.stat-icon.missions { 
+  background: linear-gradient(135deg, #059669 0%, #34D399 100%); 
+}
+
+.stat-icon.levels { 
+  background: linear-gradient(135deg, #D97706 0%, #FBBF24 100%); 
+}
+
+.stat-icon.streak { 
+  background: linear-gradient(135deg, #DC2626 0%, #F87171 100%); 
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 0;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin: 0.25rem 0 0 0;
+  font-weight: 500;
+}

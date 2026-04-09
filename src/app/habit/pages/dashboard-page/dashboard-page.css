@@ -1,0 +1,169 @@
+:host {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Epilogue', sans-serif;
+}
+
+/* ============================
+   LAYOUT
+   ============================ */
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ============================
+   HEADER
+   ============================ */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-create {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.btn-create:hover {
+  transform: translateY(-2px);
+  background-color: var(--button-hover);
+  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+}
+
+.btn-create:active {
+  transform: translateY(0);
+  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+}
+
+/* ============================
+   STATS
+   ============================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+/* ============================
+   ESTADOS (loading / error / empty)
+   ============================ */
+.loading-state,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  border-radius: 20px;
+  box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+  margin-top: 2rem;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1.5rem;
+  border: 4px solid rgba(5,87,107,0.1);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-state p { color: var(--text-light); font-size: 1rem; margin: 0; }
+.error-message { color: var(--error); font-size: 1.1rem; margin: 1.5rem 0; font-weight: 600; }
+.empty-state h3 { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); margin: 1.5rem 0 0.75rem; }
+.empty-state p  { font-size: 1rem; color: var(--text-light); max-width: 400px; margin: 0 auto 2rem; }
+
+.btn-retry,
+.btn-create-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+}
+
+.btn-retry { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+.btn-retry:hover { background: var(--primary-color); color: var(--text-white); transform: translateY(-2px); }
+.btn-create-empty { background-color: var(--primary-color); color: var(--text-white); border: none; }
+.btn-create-empty:hover { background-color: #0E3B47; transform: translateY(-2px); }
+
+/* ============================
+   HABITS SECTION
+   ============================ */
+.habits-section { margin-top: 2rem; }
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin: 0;
+  font-weight: 500;
+}
+
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+
+/* ============================
+   MEDIA QUERIES
+   ============================ */
+@media (max-width: 768px) {
+  .main-content { padding: 1.5rem; }
+  .greeting { font-size: 1.8rem; }
+  .dashboard-header { margin-bottom: 2rem; }
+  .stats-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .stat-card { padding: 1rem; }
+  .stat-icon { width: 40px; height: 40px; }
+  .stat-value { font-size: 1.5rem; }
+  .habits-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .section-title { font-size: 1.5rem; }
+  .habit-card { border-radius: 20px; padding: 1.5rem; }
+  .habit-name { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding: 1rem; }
+  .greeting { font-size: 1.5rem; }
+  .btn-create, .btn-create-empty { width: 100%; justify-content: center; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .dashboard-header { align-items: stretch; }
+  .habit-level-info { flex-wrap: wrap; gap: 0.5rem; }
+}

@@ -1,0 +1,8 @@
+<div class="header">
+    @for (item of buttons(); track $index) {
+        <div class="title" (click)="query.emit(item.query); querySelected.set(item.query)" [class.selected]="querySelected()===item.query">{{item.title}}</div>
+    }
+    @if (showNewButton()) {
+        <button class="btn-create" [routerLink]="['../habit/new']">Crear nuevo habito</button>
+    }
+</div>

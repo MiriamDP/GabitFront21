@@ -1,0 +1,20 @@
+    <div class="progress-indicator">
+      <div class="progress-steps">
+        @for (step of steps; track $index) {
+            <div class="progress-step" [class.active]="currentStep() === $index+1"
+              [class.completed]="currentStep() > $index+1" (click)="goToStep($index+1)"
+              [class.disabled]="!validSteps().includes($index + 1)">
+              <div class="step-circle">
+                <span>{{ $index+1 }}</span>
+                <!-- <lucide-icon *ngIf="currentStep > step" name="check" class="check-icon" [size]="20"></lucide-icon> -->
+              </div>
+              <span class="step-label">
+                {{step}} @if(!validSteps().includes($index+1)){ : Bloqueado }
+              </span>
+            </div>
+        }
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="(currentStep() / steps.length) * 100"></div>
+      </div>
+    </div>

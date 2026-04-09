@@ -4,27 +4,19 @@
     <img src="assets/logoAzulSinFondo.png" alt="Gabit Logo" class="logo">
   </div>
 
-  <!-- User Info -->
-  <!-- <div class="user-section">
-    <div class="user-avatar" *ngIf="userFoto">
-      <img [src]="userFoto" alt="Foto de perfil" class="avatar-image"> 
-    </div>
-    <div>
-      <div class="user-avatar" *ngIf="!userFoto">
-        {{ userName.charAt(0).toUpperCase() }}
-      </div>
-    </div>
-    <div class="user-info">
-      <p class="user-name">{{ userName }}</p>
-    </div>
-  </div> -->
   <app-user-navbar [user]="user()"></app-user-navbar>
 
   <!-- Navigation Menu -->
   <ul class="nav-menu">
     @for (route of routes; track $index) {
-        <li [routerLink]="route.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
-            <lucide-icon [img]="route.iconObj" [size]="20"></lucide-icon>
+        <li [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'ignored'
+          }">
+            <svg [lucideIcon]="route.iconObj"></svg>
+            <!-- <lucide-icon [img]="route.iconObj" [size]="20"></lucide-icon> -->
             <span>{{route.data?.['title']}}</span>
         </li>
     }
@@ -33,7 +25,8 @@
   <!-- Logout Button -->
   <div class="sidebar-footer">
     <button class="btn-logout" (click)="logout()">
-      <lucide-icon [img]="logOutIcon" [size]="20" class="my-icon"></lucide-icon>
+      <svg lucideLogOut></svg>
+      <!-- <lucide-icon [img]="logOutIcon" [size]="20" class="my-icon"></lucide-icon> -->
       <span>Cerrar sesión</span>
     </button>
   </div>

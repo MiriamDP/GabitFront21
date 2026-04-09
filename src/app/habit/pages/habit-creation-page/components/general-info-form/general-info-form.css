@@ -1,0 +1,85 @@
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  background: #F0F6F6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.category-card .category-icon {
+  font-size: 2rem;
+}
+
+.category-card .category-name {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #021D24;
+  text-align: center;
+}
+
+.category-card:hover {
+  background: #D4E6F2;
+  transform: translateY(-2px);
+}
+
+.category-card.selected {
+  background: white;
+  border-color: #05576B;
+  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.15);
+}
+
+.category-card.selected .category-name {
+  color: #05576B;
+}
+
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #F0F6F6;
+  border-radius: 12px;
+}
+
+.color-option {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.color-option .color-check {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-option.selected {
+  border-color: #05576B;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}

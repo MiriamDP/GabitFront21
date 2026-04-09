@@ -1,0 +1,26 @@
+<div class="habit-card" [style.border-left]="'4px solid ' + habit().color">
+
+    <div class="habit-header">
+        <div class="habit-category">
+            <span class="category-name">{{ habit().category?.name | category }}</span>
+        </div>
+    </div>
+
+    <div class="habit-body">
+        <h3 class="habit-name">{{ habit().name }}</h3>
+        <p class="habit-description">{{ habit().description }}</p>
+    </div>
+
+    <div class="habit-stats">
+        <div class="stat-item">
+            <span class="stat-text">{{ habit().total_levels }} niveles</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-text">{{ habit().total_missions }} misiones</span>
+        </div>
+    </div>
+
+    <div class="habit-actions">
+        <button class="delete" [routerLink]="['/my-gabit/community',habit().idHabit]">Ver mas</button>
+    </div>
+</div>

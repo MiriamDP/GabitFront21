@@ -10,12 +10,19 @@
     --primary-color-300: #6b9fb0;
     --primary-color-700: #043e4e;
     --primary-color-900: #021c24;
-    --white-text: white;
+    --text-white: white;
     --font-accent: "Caprasimo", serif;
-    --bg-color-light: #f5f5f5;
+    --bg-color-light: #e8efef;
     --shadow-light-light-side: #fff;
     --shadow-light-dark-side: slategray;
-    --error: red;
+    --text-light: #64748B;
+    --text-dark: var(var(--primary-color-900));
+    --error: #DC2626;
+    --shadow-dark: rgba(163, 177, 198, 0.5);
+    --shadow-light: rgba(255, 255, 255, 0.8);
+    --button-hover: #0E3B47;
+     --font-body: 'Epilogue', sans-serif;
+
 
 }
 

@@ -1,1 +1,33 @@
-<p>library-page works!</p>
+<main class="main-content">
+    <h1>Tus habitos</h1>
+    <app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true"></app-filter-buttons>
+    <section class="content">
+        <div class="full">
+            @if(habitsResource.isLoading()){
+                <app-load-spinner message="Cargando habitos..."></app-load-spinner>
+            }
+            @if(habitsResource.error()){
+                <p>Ha ocurrido un error</p>
+                <button (click)="habitsResource.reload()">Reintentar</button>
+            }
+            @if (message()) {
+                <app-message-result [submitMessage]="message()"></app-message-result>
+            }
+            @if(habitsResource.value()?.length===0){
+                @if (searchHabit()==='completed') {
+                    <app-empty-state title="No has completado ningun habito todavia" subtitle="No te desanimes, tu puedes lograrlo" [showNewButton]="false"></app-empty-state>
+                }@else if (searchHabit()==='created') {
+                    <app-empty-state title="Parece que todavias no has creado un habito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
+                }
+            }
+        </div>
+        @if(habitsResource.hasValue()){
+            @for (habit of habitsResource.value(); track habit.idHabit) {
+                <app-habit-library-card [habit]="habit" (action)="changeHabit($event)" [origin]="searchHabit()"></app-habit-library-card>
+            }
+        }
+    </section>
+</main>
+@if (showModal()) {
+    <app-modal-delete-confirmation (close)="closeModal($event)" (deleteItem)="deleteConfirm($event)" [title]="habitTitle()" [id]="idHabitToDelete()"></app-modal-delete-confirmation>
+}

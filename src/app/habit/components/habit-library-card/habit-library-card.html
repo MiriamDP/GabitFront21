@@ -1,0 +1,72 @@
+<div class="habit-card" [style.border-left]="'4px solid ' + habit().color">
+
+    <div class="habit-header">
+        <div class="habit-category">
+            <span class="category-name">{{ habit().category?.name || 'General' }}</span>
+        </div>
+        @if (habit().leave_date) {
+            <div class="habit-badge">
+                Pausado
+            </div>
+        }
+        @if (habit().completed_at) {
+            <div class="habit-badge">
+                Completado
+            </div>
+        }
+        <div class="habit-badge">
+                @if (habit().visibility) {
+                    Público
+                }@else{
+                    Privado
+                }
+        </div>
+    </div>
+
+    <div class="habit-body">
+        <h3 class="habit-name" [routerLink]="['/my-gabit/habit',habit().idHabit]">{{ habit().name }}</h3>
+        <p class="habit-description">{{ habit().description }}</p>
+    </div>
+
+    <div class="habit-stats">
+        <div class="stat-item">
+            <!-- <lucide-icon name="chart-column-big" size="16"></lucide-icon> -->
+            <span class="stat-text">{{ habit().total_levels  || 0 | plural:'nivel':'niveles'}}</span>
+        </div>
+        <div class="stat-item">
+            <!-- <lucide-icon name="circle-check-big" size="16"></lucide-icon> -->
+            <span class="stat-text">{{ habit().total_missions || 0 | plural:'mision':'misiones'}}</span>
+        </div>
+    </div>
+
+    <div class="habit-footer">
+        <span class="creation-date">
+            <svg lucideCalendar1></svg>
+            Añadido el {{ habit().created_at | date: 'longDate':'es-ES' }}
+        </span>
+        @if (habit().leave_date && !habit().completed_at) {
+            <span class="creation-date">
+                <svg lucidePause></svg>
+                Pausado el {{ habit().leave_date | date: 'longDate':'es-ES' }}
+            </span>
+        }
+        @if (habit().completed_at) {
+            <span class="creation-date">
+                <svg lucideAward></svg>
+                Completado el {{ habit().completed_at | date: 'longDate':'es-ES' }}
+            </span>
+        }
+    </div>
+    @if (origin()!=='completed') {
+        <div class="habit-actions">
+            <button class="delete" (click)="deleteHabit()">Borrar</button>
+            @if (!habit().completed_at) {
+                @if (habit().leave_date) {
+                    <button class="restart" (click)="restartHabit()">Reanudar</button>
+                }@else{
+                    <button class="paused" (click)="pauseHabit()">Pausar</button>
+                }
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,23 @@
+<div class="habit-creation-container">
+  <div class="creation-header">
+    <div class="header-content">
+      <h1 class="page-title">Crear nuevo hábito</h1>
+      <button class="btn-cancel" routerLink="/my-gabit/dashboard">Cancelar</button>
+    </div>
+
+  <app-form-steps [steps]="steps" [validSteps]="validSteps()" [currentStep]="currentStep()" (nextStep)="moveToStep($event)" ></app-form-steps>
+
+  @if (currentStep()===1) {
+    <general-info-form (submit)="nextStep($event)" [availableColors]="availableColors" [generalInfoForm]="generalForm"></general-info-form>
+  }@else if (currentStep()===2) {
+    <app-levels-form [levelsForm]="levelsForm" [missionForm]="missionsForm" (submit)="nextStep($event)"></app-levels-form>
+  }@else if (currentStep()===3) {
+    <app-missions-form [missionTypes]="missionTypes" [levelDetails]="levelDetails" [missionsForm]="missionsForm" (submit)="nextStep($event)"></app-missions-form>
+  }@else if (currentStep()===4) {
+    <app-achievement-form [achievementsForm]="achievementsForm" [levelDetails]="levelDetails" [missionsForm]="missionsForm" (submit)="nextStep($event)"></app-achievement-form>
+  }
+</div>
+
+
+
+

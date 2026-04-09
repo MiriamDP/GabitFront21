@@ -1,0 +1,140 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { ApiResponse } from '@shared/interfaces/api-response';
+import { map, Observable, of, tap } from 'rxjs';
+import { environment } from 'src/environments/environment.development';
+import { Habit, HabitDetail, HabitLibrary, HabitPublic } from '../interfaces/habit';
+import { HabitSuscribed } from '../interfaces/habit-suscribed';
+import { UserStats } from '../interfaces/user-stats';
+import { User } from '@auth/interfaces/user';
+import { Category, CategoryResponse } from '../interfaces/category';
+import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
+import { HabitCreationRequest } from '../interfaces/habit-creation-request';
+
+const baseUrl=`${environment.baseUrl}/habits`;
+const baseUrl2=`${environment.baseUrl}`;
+
+@Injectable({
+  providedIn: 'root',
+})
+export class HabitService {
+  private http=inject(HttpClient);
+
+  publicHabitsCache=signal([]);
+  suscribedHabitsCache=signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
+  categoriesCache=signal<Category[]>([]);
+  
+  getUserHabits(): Observable<HabitSuscribed[]> {
+    if(this.suscribedHabitsCache().length>0){
+      return of(this.suscribedHabitsCache()); //devolvemos un observable con la cache
+    }
+    return this.http.get<ApiResponse<HabitSuscribed[]>>(`${baseUrl}`).pipe(
+      map(resp=>resp.data),
+      tap(resp=>{
+        this.suscribedHabitsCache.set(resp); //tras obtener los datos seteamos la cache
+      })
+    );
+  }
+
+  getUserStats():Observable<UserStats>{
+    return this.http.get<ApiResponse<UserStats>>(`${baseUrl}/stats`).pipe(
+      map(resp=>resp.data)
+    )
+  }
+
+  getHabitById(id: string):Observable<HabitDetail>
+  {
+    return this.http.get<ApiResponse<HabitDetail>>(`${baseUrl}/${id}/detail`).pipe(
+      map(resp=>resp.data)
+    );
+  }
+
+  getAllPublicHabits()
+  {
+    return this.http.get<ApiResponse<Habit[]>>(`${baseUrl}/public`).pipe(
+      map(resp=>resp.data),
+      tap(resp=>{
+        console.log(resp);
+      }
+      ),
+      
+    )
+  }
+
+  //esta quizas deberia ser una peticion put
+  completeMission(misionId: number): Observable<any> {
+    return this.http.post(`${baseUrl2}/missions/${misionId}/complete`, {}).pipe(
+      //actualizamos la cache
+      tap(()=>{this.suscribedHabitsCache.set([])
+                this.getUserHabits().subscribe();
+      })
+    );
+  }
+
+  getHabitsByFilter(filter:string){
+    console.log('Filtro: ', filter);
+    switch(filter){
+      case 'created': return this.getUserCreatedHabits();break;
+      default: return this.getCompletedHabits();
+    }
+  }
+
+  getUserCreatedHabits(): Observable<HabitLibrary[]> {
+    return this.http.get<HabitLibrary[]>(`${baseUrl}/created-by-user`);
+  }
+
+  getCompletedHabits():Observable<HabitLibrary[]>{
+    return this.http.get<HabitLibrary[]>(`${baseUrl}/completed`);
+
+  }
+
+  deleteHabit(habitId: number) {
+    return this.http.delete(`${baseUrl}/${habitId}/delete`);
+  }
+
+  leaveHabit(habitId: number) {
+    return this.http.put(`${baseUrl}/${habitId}/leave`, {}).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
+  }
+
+  restartHabit(habitId: number) {
+    return this.http.put(`${baseUrl}/${habitId}/restart`, {}).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
+  }
+
+  getCategories():Observable<Category[]>{
+    return this.http.get<CategoryResponse>(`${baseUrl2}/categories`).pipe(
+      map(resp=>resp.data),
+      tap(categories=>{this.categoriesCache.set(categories)
+        categories.forEach(cat=>{
+          const iconName=cat.icon as string;
+          const iconComponent=ICONS_AVAILABLE[iconName];
+          cat.icon=iconComponent;
+        })
+      })
+    );
+  }
+
+  createHabit(habit: HabitCreationRequest):Observable<ApiResponse<any>>{
+    return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit);
+  }
+
+  getPublicDetail(id: string):Observable<HabitPublic>
+  {
+    return this.http.get<ApiResponse<HabitPublic>>(`${baseUrl}/public/${id}/detail`).pipe(
+      map(resp=>resp.data)
+    );
+  }
+
+  suscribeTo(id: number){
+    return this.http.get(`${baseUrl}/suscribe/${id}`);
+  }
+}

@@ -1,0 +1,41 @@
+<div class="mission-card" [class.completed]="mission().completed">
+  <div class="mission-header">
+    <span class="mission-type">
+      <!-- <lucide-icon [name]="missionTypeIcon" [size]="16" class="type-icon"></lucide-icon> -->
+      <span class="type-text">{{ mission().type }}</span>
+    </span>
+    
+    <span class="mission-points">
+      <!-- <lucide-icon name="Star" [size]="16"></lucide-icon> -->
+      {{ mission().points }} XP
+    </span>
+  </div>
+  <div class="mission-body">
+    <p class="mission-description">{{ mission().description }}</p>
+  </div>
+  @if (showButton) {
+    <div class="mission-actions">
+      @if (!mission().completed) {
+  
+          <button  
+            class="btn-complete"
+            (click)="onCompleteMission()">
+            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            Marcar como completada
+          </button>
+      }
+  
+      @if (mission().completed) {
+          <div class="completed-badge">
+            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            <span>¡Completada!</span>
+            @if (mission().completed_at) {
+                <span class="completion-date">
+                  {{ mission().completed_at | date:'long':'ES' }}
+                </span>
+            }
+          </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,46 @@
+<div class="habit-header">
+  <!-- Botón de volver -->
+   <div class="actions">
+     <button class="back-button" [routerLink]="url">
+       <svg lucideChevronLeft></svg>
+       Volver {{btnLabel}}
+     </button>
+     @if (suscribeButton) {
+       <button class="suscribe-btn" (click)="suscribe.emit(habit().idHabit)">
+        <svg lucideCirclePlay></svg>
+        Empezar el habito</button>
+     }
+     @if (habitDetail?.subscription?.completed_at===null) {
+       @if (leaveButton) {
+         <button class="suscribe-btn" (click)="leave.emit(habit().idHabit)">
+          <svg lucidePause></svg>
+          Pausar el habito</button>
+       }
+       @if (habitDetail?.subscription?.leave_date!==null) {
+          <button class="suscribe-btn" (click)="restart.emit(habit().idHabit)">
+          <svg lucideCirclePlay></svg>
+          Reanudar el habito</button>
+       }
+     }
+   </div>
+
+  <div class="habit-info">
+    <div class="habit-icon" [style.background-color]="habit().color">
+      <svg [lucideIcon]="categoryIcon()"></svg>
+    </div>
+    
+    <div class="title-content">
+      <h1 class="habit-name">{{ habit().name }}</h1>
+      @if (habit().description) {
+          <p class="habit-description" >
+            {{habit().description }}
+          </p>
+      }
+      @if (habit().category) {
+          <span class="habit-category">
+            {{habit().category?.name }}
+          </span>
+      }
+    </div>
+  </div>
+</div>

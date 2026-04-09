@@ -1,1 +1,13 @@
-<p>edit-profile-page works!</p>
+<main class="main-content">
+    <app-edit-user-form (submitForm)="onSignUp($event)" [isLoading]="isLoading()" [user]="user()" [reset]="resetForm()"></app-edit-user-form>
+
+    <app-message-result [submitMessage]="submitMessage()"></app-message-result>
+
+    <button class="btn-delete" (click)="showDeleteModal()">Eliminar cuenta</button>
+
+    @if (showModal()) {
+        <app-modal-delete-confirmation title="¿Eliminar tu cuenta?"
+            message="Esta acción no se puede deshacer y se borrarán todos tus datos." confirmText="Sí, eliminar"
+            cancelText="Cancelar" (close)="closeModal($event)" (deleteItem)="deleteAccount()"/>
+    }
+</main>
