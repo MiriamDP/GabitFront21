@@ -1,4 +1,3 @@
 export const environment = {
-  production: true,
-  apiUrl: 'https://gabit.es/api'
+    baseUrl: 'http://api.gabit.es/api'
 };
