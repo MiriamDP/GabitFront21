@@ -21,16 +21,14 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: GabitFront21   
 
       - name: Build Angular
         run: npm run build -- --configuration production
-        working-directory: GabitFront21   
 
       - name: Preparar zip para CodeDeploy
         run: |
           mkdir -p deploy-package
-          cp -r GabitFront21/dist/gabit21/browser/* deploy-package/
+          cp -r dist/gabit21/browser/* deploy-package/
           cp appspec.yml deploy-package/
           cp -r scripts deploy-package/
           cd deploy-package && zip -r ../frontend-deploy.zip .
