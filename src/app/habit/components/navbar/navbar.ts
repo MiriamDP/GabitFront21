@@ -1,11 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import habitRoutes from '../../habit.routes';
 import { AuthService } from '@auth/services/auth-service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LogOut } from 'lucide-angular/src/icons';
 import { ICONS_MAP } from '@utils/lucide-icons-navbar';
 import { UserNavbar } from '../user-navbar/user-navbar';
 import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
+import { LogOut } from 'lucide';
+
 
 @Component({
   selector: 'app-navbar',
