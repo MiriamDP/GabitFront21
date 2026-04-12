@@ -43,15 +43,76 @@ img {
 }
 
 
+/*Equivale a parallax*/
 .hero__content {
 
-    background-image: url('/assets/fondo.jpg');
+    /* background-image: url('/assets/fondo.jpg');
     background-size: cover;
     background-position: center;
     height: 100%;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: 10% 45% 45%;
+    grid-template-rows: 10% 45% 45%; */
+    position: relative;
+    z-index: 0;
+    min-height: 75vh;
+    display: grid;
+    grid-template-areas: "stack";
+}
+
+.hero__content > * {
+  grid-area: stack;
+  animation: parallax linear;
+  animation-timeline: scroll();
+}
+
+.hero__content > img {
+  width: 100%;
+}
+
+
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: fit-content;
+
+}
+
+
+.hero {
+  /* margin-block-start: max(20vh, 8rem); */
+  margin-left: 10vw;
+  position: relative;
+  top: -15vh;
+}
+
+.hero__title {
+  /* font-size: 6rem; */
+  max-width: 25ch;
+  font-weight: 900;
+  position: relative;
+
+  > h1 {
+    display: block;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: black;
+    z-index: -1;
+    scale: 2;
+    opacity: 0.5;
+    filter: blur(5rem);
+    translate: -50%;
+  }
+}
+
+.hero_cta{
+    z-index: 2;
 }
 
 
