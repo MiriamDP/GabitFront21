@@ -11,17 +11,14 @@
                         <button type="button" class="btn-add-small" (click)="addMission(levelIndex)">+ Añadir
                             misión</button>
                     </div>
-
                     @if (getMissionsInALevel(levelIndex)===0) {
-                        No hay misiones. Debes añadir al menos un mision
+                        No hay misiones. Debes añadir al menos un misión
                     }
-
-    
                     @if (getMissionsInALevel(levelIndex)!==0) {
                         <details [open]="expandedLevels[levelIndex]">
                                 <summary>
                                     <span>
-                                        Mostrar {{ getMissionsInALevel(levelIndex) |plural:'mision':'misiones' }} añadidas
+                                        Mostrar {{ getMissionsInALevel(levelIndex) |plural:'misión':'misiones' }} añadidas
                                     </span>
                                 </summary>
                             @for (mission of getMissionsLevelArrayFormGroup(levelIndex); track $index; let missionIndex=$index) {
@@ -31,7 +28,7 @@
                                         <div class="mission-header">
                                             <span class="mission-number">Misión {{ missionIndex + 1 }}</span>
                                             <button type="button" class="btn-remove-icon"
-                                                (click)="removeMission(levelIndex, missionIndex)" title="Eliminar mision">
+                                                (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión">
                                                 <svg lucideSquareX></svg>
                                             </button>
                                         </div>
@@ -84,7 +81,7 @@
             @if (missionsForm.invalid && missionsForm.touched) {
                 @if (missionsForm.hasError('missingMission')) {
                     <div>
-                        <p [style.color]="'red'">Todos los niveles deben tener al menos una mision</p>
+                        <p [style.color]="'red'">Todos los niveles deben tener al menos una misión</p>
                     </div>
                 }
             }

@@ -1,11 +1,42 @@
 <main>
-    <div class="image-container">
-        <img src="assets/2647626.jpg">
-    </div>
+
+    <!-- Sendero animado de fondo -->
+    <svg class="path-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Sendero izquierdo: sube desde abajo izquierda -->
+        <path class="path-line path-line--left"
+            d="M 80 900
+               C 100 780, 260 740, 240 620
+               C 220 500, 60 470, 100 350
+               C 140 230, 320 200, 300 80" />
+
+        <!-- Sendero derecho: sube desde abajo derecha -->
+        <path class="path-line path-line--right"
+            d="M 1360 900
+               C 1340 780, 1180 740, 1200 620
+               C 1220 500, 1380 470, 1340 350
+               C 1300 230, 1120 200, 1140 80" />
+
+        <!-- Puntos sendero izquierdo -->
+        <circle class="path-dot" cx="80"  cy="900" r="5" />
+        <circle class="path-dot" cx="240" cy="620" r="7" />
+        <circle class="path-dot" cx="100" cy="350" r="6" />
+        <circle class="path-dot" cx="300" cy="80"  r="5" />
+
+        <!-- Puntos sendero derecho -->
+        <circle class="path-dot path-dot--right" cx="1360" cy="900" r="5" />
+        <circle class="path-dot path-dot--right" cx="1200" cy="620" r="7" />
+        <circle class="path-dot path-dot--right" cx="1340" cy="350" r="6" />
+        <circle class="path-dot path-dot--right" cx="1140" cy="80"  r="5" />
+
+    </svg>
+
     <sign-up-form class="card" (submitForm)="onSignUp($event)" [isLoading]="isLoading()"></sign-up-form>
+
     @if(errorMessage()){
-        <div>
-            <p>{{errorMessage()}}</p>
+        <div class="error-banner">
+            <p>{{ errorMessage() }}</p>
         </div>
     }
+
 </main>

@@ -22,7 +22,7 @@
         <div class="form-group">
             <label for="habitCategory" class="form-label">Categoría <span class="required">*</span></label>
             @if (categoriesResource.isLoading()) {
-            <app-load-spinner message="Cargando categorias..."></app-load-spinner>
+            <app-load-spinner message="Cargando categorías..."></app-load-spinner>
             }
             @if (categoriesResource.hasValue()) {
             <div class="category-grid">
@@ -37,7 +37,6 @@
                 }
             </div>
             <app-error-message-input [formGroup]="generalInfoForm" fieldName="category"></app-error-message-input>
-
             }
         </div>
 
