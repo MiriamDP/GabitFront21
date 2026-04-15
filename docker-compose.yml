@@ -1,0 +1,11 @@
+services:
+  angular:
+    build: .
+    container_name: gabit21
+    ports:
+      - "4200:4200"
+    volumes:
+      - .:/app 
+      - /app/node_modules
+    stdin_open: true
+    tty: true
