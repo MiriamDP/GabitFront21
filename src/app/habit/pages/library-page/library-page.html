@@ -13,7 +13,7 @@
             @if (message()) {
                 <app-message-result [submitMessage]="message()"></app-message-result>
             }
-            @if(habitsResource.value()?.length===0){
+            @if(habitsResource.hasValue() && habitsResource.value().length===0){
                 @if (searchHabit()==='completed') {
                     <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
                 }@else if (searchHabit()==='created') {
