@@ -20,6 +20,7 @@ import { PublicMissionsLevel } from '../../components/public-missions-level/publ
 export class CommunityDetailPage {
   private habitSvc = inject(HabitService);
   private activatedRoute = inject(ActivatedRoute);
+  private router = inject(Router);
   levelSelected=signal(0);
   showSuscriptionBtn=signal(true);
   showLeaveBtn=signal(false);
@@ -40,6 +41,7 @@ export class CommunityDetailPage {
       next:()=>{
         this.showSuscriptionBtn.set(false);
         this.showLeaveBtn.set(true);
+        this.router.navigate(['/my-gabit/habit', idHabit]);
       }
     })
   }
