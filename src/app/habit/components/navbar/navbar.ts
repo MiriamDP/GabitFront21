@@ -2,7 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import habitRoutes from '../../habit.routes';
 import { AuthService } from '@auth/services/auth-service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LogOut } from 'lucide-angular/src/icons';
 import { ICONS_MAP } from '@utils/lucide-icons-navbar';
 import { UserNavbar } from '../user-navbar/user-navbar';
 import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
@@ -18,7 +17,6 @@ export class Navbar {
     ...r,
     iconObj: r.data?.['icon'] ? ICONS_MAP[r.data['icon']]: null
   }));
-  logOutIcon=LogOut;
   private authSvc=inject(AuthService);
   private router=inject(Router);
   user=this.authSvc.user;

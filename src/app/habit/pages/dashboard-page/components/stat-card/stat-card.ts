@@ -2,12 +2,11 @@ import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LucideDynamicIcon, LucideIcon, LucideIconInput } from '@lucide/angular';
 import { STATS_ICONS } from '@utils/lucide-icons-stats';
-import { LucideAngularModule } from 'lucide-angular';
 
 
 @Component({
   selector: 'app-stat-card',
-  imports: [LucideAngularModule, NgClass, LucideDynamicIcon],
+  imports: [NgClass, LucideDynamicIcon],
   templateUrl: './stat-card.html',
   styleUrl: './stat-card.css',
 })
