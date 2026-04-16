@@ -24,8 +24,6 @@ export class HabitCreationMapper{
             levels.push(level);
         }
 
-        console.log(missionsForm);
-
         for(let l=0;l<missionsForm.length;l++){
             const missionsLevel=missionsForm.at(l) as FormArray; //formarray con las misiones de un nivel
 

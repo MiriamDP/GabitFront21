@@ -72,7 +72,6 @@ export class HabitService {
   }
 
   getHabitsByFilter(filter:string){
-    console.log('Filtro: ', filter);
     switch(filter){
       case 'created': return this.getUserCreatedHabits();break;
       default: return this.getCompletedHabits();

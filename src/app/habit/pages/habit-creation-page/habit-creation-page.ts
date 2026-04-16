@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormSteps } from '@shared/components/form-steps/form-steps';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GeneralInfoForm } from './components/general-info-form/general-info-form';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
@@ -23,6 +23,7 @@ export class HabitCreationPage {
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);
   validSteps=signal([1]);
+  private router=inject(Router);
 
   availableColors = [
     '#3B82F6', '#1D4ED8', '#6366F1', '#A855F7',
@@ -88,12 +89,10 @@ export class HabitCreationPage {
   onSubmit(){
     this.habitForm.markAllAsTouched();
     if(this.habitForm.valid){
-      console.log(this.habitForm.value);
       let habit=HabitCreationMapper.habitFormToHabitCreationRequest(this.habitForm);
-      console.log('HabitMap', habit);
       this.habitSvc.createHabit(habit).subscribe({
         next:(resp)=>{
-          console.log(resp.message);
+          this.router.navigateByUrl('/my-gabit/dashboard');
         },
         error:(resp)=>{
           console.error(resp.message);

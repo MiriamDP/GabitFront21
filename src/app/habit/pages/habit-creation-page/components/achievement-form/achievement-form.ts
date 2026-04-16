@@ -53,10 +53,7 @@ export class AchievementForm {
 
   onSubmit(){
     this.achievementsForm.markAllAsTouched();
-    if(this.achievementsForm.length===0){
-      this.submit.emit(true);
-    }
-    if(this.achievementsForm.valid){
+    if(this.achievementsForm.length===0 || this.achievementsForm.valid){
       this.submit.emit(true);
     }
   }
