@@ -1,3 +1,7 @@
+/* ============================================
+   PASO 3: MISIONES
+   Secciones por nivel y tarjetas de misión
+   ============================================ */
 
 .missions-container {
   display: flex;
@@ -20,16 +24,6 @@
   font-weight: 700;
   color: #05576B;
   margin: 0;
-}
-
-.mission-level-section .empty-missions {
-  padding: 2rem;
-  text-align: center;
-  background: #F0F6F6;
-  border-radius: 12px;
-  color: #64748B;
-  font-family: 'Epilogue', sans-serif;
-  font-size: 0.95rem;
 }
 
 .mission-level-section .missions-list {
@@ -72,25 +66,60 @@
   padding: 1rem;
 }
 
-details{
-  color: var(--primary-color);
-  font-size: 1.25rem;
-  font-family: var(--bodycopy);
+/* --- <details>/<summary> para expandir misiones --- */
+details {
+  color: #05576B;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 1rem;
   position: relative;
-  padding-left: 1.5rem;
   cursor: pointer;
-  
-  summary{
-    list-style: url('../../../../../../assets/svg-icons/list-todo.svg');
-  }
-  
-  
-  span{
-    color: black;
-  }
+  margin-top: 1rem;
 }
-details[open]>summary{
-  list-style: url('../../../../../../assets/svg-icons/chevron-right.svg');
-  margin-bottom: 1.5rem;
 
+details summary {
+  padding: 0.75rem 1rem;
+  background: #F0F6F6;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+details summary:hover {
+  background: #D4E6F2;
+}
+
+details summary span {
+  color: #05576B;
+}
+
+details[open] summary {
+  margin-bottom: 1rem;
+}
+
+/* --- Mensaje de error del FormArray --- */
+.mission-level-section > p,
+p[style*="red"] {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.9rem;
+  color: #9B1426 !important;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(155, 20, 38, 0.08);
+  border-radius: 8px;
 }

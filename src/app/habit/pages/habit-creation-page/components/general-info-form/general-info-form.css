@@ -1,3 +1,8 @@
+/* ============================================
+   PASO 1: INFORMACIÓN GENERAL
+   Estilos específicos del picker de categorías y colores
+   ============================================ */
+
 .category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -17,8 +22,10 @@
   transition: all 0.3s ease;
 }
 
-.category-card .category-icon {
-  font-size: 2rem;
+.category-card svg {
+  width: 28px;
+  height: 28px;
+  color: #05576B;
 }
 
 .category-card .category-name {
@@ -44,6 +51,7 @@
   color: #05576B;
 }
 
+/* --- Color picker --- */
 .color-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
@@ -66,11 +74,11 @@
   position: relative;
 }
 
-.color-option .color-check {
+.color-option svg {
+  width: 20px;
+  height: 20px;
   color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .color-option:hover {
@@ -82,4 +90,17 @@
   border-color: #05576B;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transform: scale(1.05);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .color-picker {
+    grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+    gap: 0.5rem;
+  }
 }
