@@ -89,7 +89,12 @@ export class HabitService {
   }
 
   deleteHabit(habitId: number) {
-    return this.http.delete(`${baseUrl}/${habitId}/delete`);
+    return this.http.delete(`${baseUrl}/${habitId}/delete`).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
   }
 
   leaveHabit(habitId: number) {
@@ -124,7 +129,12 @@ export class HabitService {
   }
 
   createHabit(habit: HabitCreationRequest):Observable<ApiResponse<any>>{
-    return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit);
+    return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
   }
 
   getPublicDetail(id: string):Observable<HabitPublic>
