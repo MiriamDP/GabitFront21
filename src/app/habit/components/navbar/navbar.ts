@@ -19,7 +19,6 @@ export class Navbar {
     ...r,
     iconObj: r.data?.['icon'] ? ICONS_MAP[r.data['icon']]: null
   }));
-  logOutIcon=LogOut;
   private authSvc=inject(AuthService);
   private router=inject(Router);
   user=this.authSvc.user;
