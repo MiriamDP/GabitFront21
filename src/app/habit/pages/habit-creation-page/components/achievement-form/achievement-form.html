@@ -7,11 +7,10 @@
         <button type="button" class="btn-add" (click)="addAchievement()">+ Añadir logro</button>
 
         @if (achievementsForm.length===0) {
-        <app-empty-state title="No has añadido ningun logro todavia"
+        <app-empty-state title="No has añadido ningún logro todavía"
             subtitle="Los logros son opcionales pero hacen el hábito más motivador."
             [showNewButton]="false"></app-empty-state>
         }
-
         <div class="achievements-list" [formArray]="achievementsForm">
             @for (achievement of getAchievementsFormGroup(); track $index) {
             <div class="achievement-card" [formGroupName]="$index">
@@ -42,11 +41,6 @@
 
                     </div>
 
-
-
-
-
-
                     <div class="form-group">
                         <label [for]="'achievementName' + $index" class="form-label-sm">Nombre del logro</label>
                         <input [id]="'achievementName' + $index" type="text" formControlName="name"
@@ -61,7 +55,6 @@
                         <app-error-message-input [formGroup]="achievement" fieldName="description" ></app-error-message-input>
 
                     </div>
-                    <!-- Asociación del logro -->
                     <div class="form-group">
                         <label [for]="'achievementAssociation' + $index" class="form-label-sm">Asociar a</label>
                         <select [id]="'achievementAssociation' + $index" formControlName="associationType"
@@ -71,8 +64,6 @@
                             <option value="mission">Una misión específica</option>
                         </select>
                     </div>
-
-                    <!-- Selector de nivel (cuando se asocia a un nivel) -->
                     @if (achievement.get('associationType')?.value==='level') {
                     <div class="form-group">
                         <label [for]="'achievementLevel' + $index" class="form-label-sm">Nivel</label>
@@ -87,12 +78,8 @@
                         </select>
                     </div>
                     }
-
-                    <!-- Selectores de nivel + misión (cuando se asocia a una misión) -->
                     @if (achievement.get('associationType')?.value==='mission') {
-
                     <div class="form-group-inline">
-
                         <div class="form-group flex-1">
                             <label [for]="'achievementMissionLevel' + $index" class="form-label-sm">Nivel</label>
                             <select [id]="'achievementMissionLevel' + $index" formControlName="idLevelMission"
@@ -105,7 +92,6 @@
                                 }
                             </select>
                         </div>
-
                         @if (achievement.get('idLevelMission')?.value!==null) {
                             <div class="form-group flex-1">
                                 <label [for]="'achievementMission' + $index" class="form-label-sm">Misión</label>
@@ -114,7 +100,6 @@
                                     [attr.disabled]="achievement.get('associationLevelIndex')?.value === null ? true : null">
                                     <option [ngValue]="null" disabled>Selecciona una misión</option>
                                     @for (mission of getMissionsInALevel(achievement.get('idLevelMission')?.value).controls; track $index; let missionIndex=$index) {
-
                                         <option
                                             [ngValue]="missionIndex">
                                             {{ mission.get('description')?.value || 'Misión ' + (missionIndex + 1) }}

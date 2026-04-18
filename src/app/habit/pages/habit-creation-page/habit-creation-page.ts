@@ -19,6 +19,7 @@ import { HabitService } from '../../services/habit-service';
 })
 export class HabitCreationPage {
   private habitSvc=inject(HabitService);
+  private router=inject(Router);
   fb=inject(FormBuilder);
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);

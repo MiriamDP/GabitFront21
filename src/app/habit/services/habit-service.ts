@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
-import { environment } from 'src/environments/environment.development';
+import { environment } from 'src/environments/environment';
 import { Habit, HabitDetail, HabitLibrary, HabitPublic } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';

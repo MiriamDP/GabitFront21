@@ -1,3 +1,7 @@
+/* ============================================
+   PASO 4: LOGROS
+   Tarjetas de logro con icon picker
+   ============================================ */
 
 .achievements-list {
   display: grid;
@@ -10,6 +14,7 @@
   background: white;
   border: 2px solid #D4E6F2;
   border-radius: 12px;
+  overflow: hidden;
   transition: all 0.3s ease;
   position: relative;
 }
@@ -22,37 +27,59 @@
 
 .achievement-card .achievement-header {
   background: linear-gradient(135deg, #F2D639 0%, #FA914F 100%);
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: 4rem;
+  min-height: 4rem;
 }
 
-.achievement-icon-input{
-  position: relative;
-  z-index: 5;
+.achievement-card .achievement-header .btn-remove-icon {
+  background: rgba(255, 255, 255, 0.2);
 }
 
-.achievement-card .achievement-header .achievement-icon-display {
-  font-size: 3rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-  position: relative;
-  z-index: 5;
+.achievement-card .achievement-header .btn-remove-icon:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.achievement-card .achievement-header .btn-remove-icon .danger {
+  color: #9B1426;
 }
 
 .achievement-card .achievement-body {
   padding: 1.25rem;
 }
 
+/* --- Selector de icono --- */
+.achievement-icon-input {
+  position: relative;
+  z-index: 5;
+}
+
+.iconSelected {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: #05576B;
+  padding: 0.5rem;
+  background: #F0F6F6;
+  border-radius: 8px;
+  box-sizing: content-box;
+  transition: all 0.3s ease;
+}
+
+.iconSelected:hover {
+  background: #D4E6F2;
+  transform: scale(1.05);
+}
 
 .icon-grid {
   padding: 1rem;
-  border-radius: 5px;
+  border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
-  width: 350px;
-  gap: 3px;
+  width: 300px;
+  gap: 4px;
   background-color: white;
   max-height: 220px;
   overflow-y: auto;
@@ -60,7 +87,8 @@
   z-index: 999;
   top: 100%;
   left: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #D4E6F2;
 }
 
 .icon-item {
@@ -74,24 +102,29 @@
   transition: all 0.2s ease;
 }
 
+.icon-item svg {
+  width: 20px;
+  height: 20px;
+  color: #05576B;
+}
+
 .icon-item:hover {
-  background: #f1f5f9;
+  background: #F0F6F6;
 }
 
 .icon-item.selected {
   border-color: #05576B;
-  background: #e6f4f7;
+  background: #D4E6F2;
 }
 
-.iconSelected{
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-  stroke: var(--primary-color);
-}
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .achievements-list {
+    grid-template-columns: 1fr;
+  }
 
-.form-step{
-  button{
-    margin-top:1rem;
+  .icon-grid {
+    width: 100%;
+    max-width: 280px;
   }
 }
