@@ -6,6 +6,7 @@ import { SignUpRequest } from '@auth/interfaces/sign-up-request';
 import { fileToBase64 } from '@utils/file-convert-utils';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ERROR_MESSAGES } from '@utils/errorMessageBackendTranslator';
 
 @Component({
   selector: 'app-sign-up-page',
@@ -37,11 +38,11 @@ export class SignUpPage {
         this.router.navigateByUrl('/my-gabit/dashboard');
         return
       }
-      this.errorMessage.set(resp);
+      this.errorMessage.set(ERROR_MESSAGES[resp]??'Ha ocurrido un error inesperado.');
       setTimeout(()=>{
         this.errorMessage.set('');
         this.isLoading.set(false);
-      },10000);
+      },5000);
     });
 
   }

@@ -9,6 +9,7 @@
 
 main {
     display: flex;
+    flex-direction: column;
     flex: 1;
     align-items: center;
     justify-content: center;
@@ -103,10 +104,12 @@ main {
     .path-line--right {
         display: none;
     }
+
 }
 
 @media (max-width: 480px) {
     main {
         padding: 1.5rem;
     }
+    
 }
