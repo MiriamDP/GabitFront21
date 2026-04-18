@@ -8,6 +8,7 @@ import { User } from '@auth/interfaces/user';
 import { UserRequest } from '@auth/interfaces/user-request';
 import { UserResponse } from '@auth/interfaces/user-response';
 import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { HabitService } from 'src/app/habit/services/habit-service';
 import { environment } from 'src/environments/environment';
 
 const baseUrl = environment.baseUrl;
@@ -19,6 +20,7 @@ type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
 })
 export class AuthService {
   private http = inject(HttpClient);
+  private habitSvc=inject(HabitService);
   private _user = signal<User | null>(JSON.parse(localStorage.getItem('user')??'null'));
   private _token = signal<string | null>(localStorage.getItem('token'));
 
@@ -106,7 +108,10 @@ export class AuthService {
 
         localStorage.removeItem('token');
         localStorage.removeItem('user');
-        //borramos cookie
+
+        this.habitSvc.publicHabitsCache.set([]);
+        this.habitSvc.suscribedHabitsCache.set([]);
+
       })
     )
   }
@@ -146,6 +151,8 @@ export class AuthService {
         this._user.set(null);
         this._token.set(null);
         this._authStatus.set('not-authenticated');
+        this.habitSvc.publicHabitsCache.set([]);
+        this.habitSvc.suscribedHabitsCache.set([]);
       })
     );
   }

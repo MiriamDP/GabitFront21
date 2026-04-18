@@ -24,7 +24,6 @@ export class HabitCreationPage {
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);
   validSteps=signal([1]);
-  private router=inject(Router);
 
   availableColors = [
     '#3B82F6', '#1D4ED8', '#6366F1', '#A855F7',
