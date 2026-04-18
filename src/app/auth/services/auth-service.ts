@@ -8,7 +8,7 @@ import { User } from '@auth/interfaces/user';
 import { UserRequest } from '@auth/interfaces/user-request';
 import { UserResponse } from '@auth/interfaces/user-response';
 import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
-import { environment } from 'src/environments/environment.development';
+import { environment } from 'src/environments/environment';
 
 const baseUrl = environment.baseUrl;
 type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';

@@ -1,10 +1,10 @@
 
 <section class="main-content">
-    <h1>Encuentra tu proximo habito</h1>
+    <h1>Encuentra tu próximo hábito</h1>
     <h3>Sube de nivel</h3>
 
     @if (habitsResource.isLoading()) {
-        <app-load-spinner message="Buscando habitos publicos"></app-load-spinner>
+        <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
     }
 
     @if (habitsResource.error()) {
@@ -16,7 +16,7 @@
 
     @if (habitsResource.hasValue()) {
         @if (habitsResource.value().length===0) {
-            <app-empty-state title="No hay habitos publicos" subtitle="No hay nuevos habitos publicos disponibles para ti" [showNewButton]="false"></app-empty-state>
+            <app-empty-state title="No hay hábitos públicos" subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
         }@else {
             <div class="habits-grid">
                 @for (habit of habitsResource.value(); track habit.idHabit) {
