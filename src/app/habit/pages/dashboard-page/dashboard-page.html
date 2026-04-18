@@ -2,7 +2,6 @@
     <header class="dashboard-header">
         <app-greeting [username]="username"></app-greeting>
         <button class="btn-create" [routerLink]="['../habit/new']">
-            <!-- <lucide-icon name="plus" size="18" style="margin-right: 8px;"></lucide-icon> -->
             Crear hábito
         </button>
     </header>
@@ -12,12 +11,12 @@
         <app-stat-card statName="habits" title="Puntos conseguidos" [stat]="statsResource.value()?.total_points ?? 0" [icon]="icons[0]"></app-stat-card>
         <app-stat-card statName="levels" title="Niveles superados" [stat]="statsResource.value()?.total_completed_levels ?? 0" [icon]="icons[1]"></app-stat-card>
         <app-stat-card statName="missions" title="Misiones completadas" [stat]="statsResource.value()?.total_completed_missions ?? 0" [icon]="icons[2]"></app-stat-card>
-        <app-stat-card statName="streak" title="Caminos completados" [stat]="statsResource.value()?.total_completed_habits ?? 0" [icon]="icons[3]"></app-stat-card>
+        <app-stat-card statName="streak" title="Hábitos completados" [stat]="statsResource.value()?.total_completed_habits ?? 0" [icon]="icons[3]"></app-stat-card>
 
     </section>
 
     @if (habitsResource.isLoading()) {
-        <app-load-spinner message="Cargando tus habitos"></app-load-spinner>
+        <app-load-spinner message="Cargando tus hábitos"></app-load-spinner>
     }
 
     @if (habitsResource.error()) {
@@ -32,16 +31,16 @@
 
         @if (habitsResource.value().length===0) {
         <div class="empty-state">
-            <h3>No tienes caminos aun</h3>
-            <p>Crea tu primer camino y comienza tu viaje de crecimiento personal</p>
+            <h3>No tienes hábitos aún</h3>
+            <p>Crea tu primer hábito y comienza tu viaje de crecimiento personal</p>
             <button class="btn-create-empty" [routerLink]="['../habit/new']">
-                Crear mi primer camino
+                Crear mi primer hábito
             </button>
         </div>
         }@else {
         <div class="habits-content">
             <div class="section-header">
-                <h2 class="section-title">Mis Caminos</h2>
+                <h2 class="section-title">Mis Hábitos</h2>
                 <p class="section-subtitle">{{habitsResource.value().length | habitCounter}}</p>
             </div>
             <div class="habits-grid">

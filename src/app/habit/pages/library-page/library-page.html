@@ -1,10 +1,10 @@
 <main class="main-content">
-    <h1>Tus habitos</h1>
+    <h1>Tus hábitos</h1>
     <app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true"></app-filter-buttons>
     <section class="content">
         <div class="full">
             @if(habitsResource.isLoading()){
-                <app-load-spinner message="Cargando habitos..."></app-load-spinner>
+                <app-load-spinner message="Cargando hábitos..."></app-load-spinner>
             }
             @if(habitsResource.error()){
                 <p>Ha ocurrido un error</p>
@@ -13,11 +13,11 @@
             @if (message()) {
                 <app-message-result [submitMessage]="message()"></app-message-result>
             }
-            @if(habitsResource.value()?.length===0){
+            @if(habitsResource.hasValue() && habitsResource.value().length===0){
                 @if (searchHabit()==='completed') {
-                    <app-empty-state title="No has completado ningun habito todavia" subtitle="No te desanimes, tu puedes lograrlo" [showNewButton]="false"></app-empty-state>
+                    <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
                 }@else if (searchHabit()==='created') {
-                    <app-empty-state title="Parece que todavias no has creado un habito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
+                    <app-empty-state title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
                 }
             }
         </div>

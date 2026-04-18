@@ -8,18 +8,18 @@
      @if (suscribeButton) {
        <button class="suscribe-btn" (click)="suscribe.emit(habit().idHabit)">
         <svg lucideCirclePlay></svg>
-        Empezar el habito</button>
+        Empezar el hábito</button>
      }
      @if (habitDetail?.subscription?.completed_at===null) {
        @if (leaveButton) {
          <button class="suscribe-btn" (click)="leave.emit(habit().idHabit)">
           <svg lucidePause></svg>
-          Pausar el habito</button>
+          Pausar el hábito</button>
        }
        @if (habitDetail?.subscription?.leave_date!==null) {
           <button class="suscribe-btn" (click)="restart.emit(habit().idHabit)">
           <svg lucideCirclePlay></svg>
-          Reanudar el habito</button>
+          Reanudar el hábito</button>
        }
      }
    </div>

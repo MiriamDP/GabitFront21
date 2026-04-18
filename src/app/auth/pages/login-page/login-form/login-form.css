@@ -1,95 +1,184 @@
-.card{
-    display: flex;
-    gap: 3em;
-    flex-direction: column;
+:host {
+    display: block;
+    background-color: var(--bg-color-light);
+    border-radius: 2rem;
+    padding: 2.5rem;
+    box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+    width: 100%;
+    max-width: 480px;
 }
 
-input{
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Título ── */
+legend {
+    font-family: var(--font-accent);
+    font-size: 2rem;
     color: var(--primary-color);
-    outline: none;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+/* ── Grupos de campo ── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* ── Inputs ── */
+input {
     background-color: var(--bg-color-light);
     width: 100%;
     height: 3rem;
     border: none;
-    border-radius: 2em;
-    padding: 0 2em;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side) inset,-5px -5px 5px var(--shadow-light-light-side) inset;
-}
-
-input::placeholder{
+    border-radius: 2rem;
+    padding: 0 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
     color: var(--primary-color);
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+    transition: box-shadow 0.25s ease;
+    outline: none;
 }
 
-button{
-    width: 50%;
-    background-color: var(--primary-color);
-    padding: 1em;
-    color: var(--white-text);
-    border-radius: 2em;
-    font-weight: bold;
-    font-size: 1.2rem;
-    align-self: center;
-    border: none;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side),-10px -10px 10px var(--shadow-light-light-side);
-    cursor: pointer;
-    transition: box-shadow 0.35s, background-color 0.35s;
-    font-family: var(--bodycopy);
+input::placeholder {
+    color: var(--text-light);
 }
 
-button:hover{
-    background-color: var(--primary-color-700);
-    box-shadow: 5px 5px 5px var(--primary-color-900) inset,-5px -5px 5px var(--primary-color) inset;
-    
-}
-
-legend{
-    font-family: var(--font-accent);
-    font-size: 3rem;
-    color: var(--primary-color);
-}
-
-input:focus{
+input:focus {
     outline: 2px solid var(--primary-color);
+    outline-offset: 0;
 }
 
-.error-text{
-    margin-top: 1rem;
-    display: none;
+/* ── Validación ── */
+input:required:user-invalid:not(:focus) {
+    box-shadow: inset 5px 5px 10px rgba(211, 47, 47, 0.15),
+                inset -5px -5px 10px var(--shadow-light),
+                0 0 0 1.5px var(--error);
+    background-image: none;
+    outline: none;
 }
 
-input[type="email"]:user-invalid+span{
-    display: block;
-    color: var(--error);
+input:user-valid {
+    box-shadow: inset 5px 5px 10px var(--shadow-dark),
+                inset -5px -5px 10px var(--shadow-light),
+                0 0 0 1.5px var(--primary-color);
+    background-image: none;
+    outline: none;
 }
 
-input[type="password"]:user-invalid+span{
-    display: block;
-    color: var(--error);
+/* ── Botón submit ── */
+button {
+    margin-top: 0.5rem;
+    width: 60%;
+    align-self: center;
+    padding: 0.9rem;
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    border-radius: 2rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
 }
 
-input:required:user-invalid:not(:focus){
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: calc(100% - 20px);
-    background-image: url('/assets/checked_red.png');
+button:hover:not(:disabled) {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
 }
 
-input:user-valid{
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: calc(100% - 20px);
-    border-color: var(--color-error);
-    background-image: url('/assets/checked_green.png');
+button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
 }
 
-.dis{
-    background-color: grey;
+button:disabled,
+button.dis {
+    background-color: var(--text-light);
     box-shadow: none;
     cursor: not-allowed;
+    transform: none;
 }
 
-button:disabled:hover{
-    background-color: grey;
-    box-shadow: none;
+/* ── Link registro ── */
+.signup-link {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
 
+.signup-link a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    :host {
+        padding: 1.75rem;
+    }
+
+    legend {
+        font-size: 1.6rem;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* ── Toggle contraseña ── */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    align-self: center;
+    margin: 0;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.toggle-password svg {
+    width: 18px;
+    height: 18px;
 }

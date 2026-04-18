@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormSteps } from '@shared/components/form-steps/form-steps';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GeneralInfoForm } from './components/general-info-form/general-info-form';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
@@ -19,6 +19,7 @@ import { HabitService } from '../../services/habit-service';
 })
 export class HabitCreationPage {
   private habitSvc=inject(HabitService);
+  private router=inject(Router);
   fb=inject(FormBuilder);
   steps=["General","Niveles","Misiones","Logros"]
   currentStep=signal(1);
@@ -94,6 +95,7 @@ export class HabitCreationPage {
       this.habitSvc.createHabit(habit).subscribe({
         next:(resp)=>{
           console.log(resp.message);
+          this.router.navigate(['/my-gabit/dashboard']);
         },
         error:(resp)=>{
           console.error(resp.message);
