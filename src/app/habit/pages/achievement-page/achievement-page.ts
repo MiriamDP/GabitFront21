@@ -21,10 +21,8 @@ export class AchievementPage {
       const completed=this.achievementSvc.completedAchievements();
       const uncompleted=this.achievementSvc.uncompletedAchievements();
       if(completed.length!==0 ||uncompleted.length!==0){
-        console.log('No hacemos peticion al backend');
         return of({completed: completed, uncompleted: uncompleted});
       }
-      console.log('Hacemos peticion al backend');
       return this.achievementSvc.getAchievements()
     }
   });

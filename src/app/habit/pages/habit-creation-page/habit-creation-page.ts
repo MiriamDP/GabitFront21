@@ -89,13 +89,10 @@ export class HabitCreationPage {
   onSubmit(){
     this.habitForm.markAllAsTouched();
     if(this.habitForm.valid){
-      console.log(this.habitForm.value);
       let habit=HabitCreationMapper.habitFormToHabitCreationRequest(this.habitForm);
-      console.log('HabitMap', habit);
       this.habitSvc.createHabit(habit).subscribe({
         next:(resp)=>{
-          console.log(resp.message);
-          this.router.navigate(['/my-gabit/dashboard']);
+          this.router.navigateByUrl('/my-gabit/dashboard');
         },
         error:(resp)=>{
           console.error(resp.message);

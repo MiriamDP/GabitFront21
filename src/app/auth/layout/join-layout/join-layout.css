@@ -2,6 +2,20 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    min-height: 100vh;
+    height: 100vh;
     overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    :host{
+        min-height: fit-content;
+        overflow-y: scroll;
+    }
+}
+
+@media (max-width: 480px) {
+    :host{
+        min-height: fit-content;
+        overflow-y: scroll;
+    }
 }

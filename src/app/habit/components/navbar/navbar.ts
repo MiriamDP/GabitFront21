@@ -5,7 +5,6 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ICONS_MAP } from '@utils/lucide-icons-navbar';
 import { UserNavbar } from '../user-navbar/user-navbar';
 import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
-import { LogOut } from 'lucide';
 
 
 @Component({

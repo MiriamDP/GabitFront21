@@ -15,7 +15,7 @@ header {
     text-align: center;
     justify-content: space-between;
     gap: 20px;
-    z-index: 1;
+    z-index: 20;
     grid-row: 1 / 2;
 }
 
@@ -87,6 +87,7 @@ img {
     animation-range: 0% 60%;
     animation-timeline: scroll(root);
     animation-fill-mode: forwards;
+    z-index: 10;
 }
 
 .wrapper {
@@ -118,18 +119,20 @@ img {
         scale: 1;
         background-color: #074d69;
         color: white;
-        translate: 0;
+        transform: translateX(0);
     }
     50% {
         background-color: #f19191;
         color: white;
-        translate: 250px 0px;
+        transform: translateX(250px);
+
     }
     100% {
         scale: 1.25;
         background-color: #f19191;
         color: white;
-        translate: 250px 0px;
+        transform: translateX(250px);
+
     }
 }
 
@@ -145,16 +148,23 @@ img {
 header {
     --parallax-speed: 10;
     z-index: 20;
+    height: fit-content;
+}
+
+.hero_layer{
+    z-index: 1;
+    pointer-events: none;
 }
 
 .hero {
     --parallax-speed: 10;
     z-index: 10;
-    pointer-events: none;
 }
 
 .hero_cta button {
-    pointer-events: all;
+    position: relative;
+    cursor: pointer;
+    z-index: 20;
 }
 
 .parallax_bg {
