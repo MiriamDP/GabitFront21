@@ -18,3 +18,71 @@
   overflow-y: auto;
   max-height: 100vh;
 }
+
+
+.burger-btn {
+  position: fixed;
+  background-color: var(--bg-color-light);
+  top: 1rem;
+  left: 1rem;
+  z-index: 210;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 5px 5px 5px var(--shadow-dark),-5px -5px 5px var(--shadow-light);
+  svg{
+    color: var(--primary);
+  }
+}
+
+.burger-btn {
+  display: none; /* oculto por defecto (desktop) */
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0.4;
+  z-index: 150;
+}
+
+@media (max-width: 768px) {
+  .burger-btn {
+    display: block;
+  }
+
+  .main-content {
+    padding-top: 4rem; /* 👈 espacio para el botón */
+  }
+}
+
+.mobile-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    /* background: #e8efef; */
+  }
+
+  .burger-btn {
+    position: static; /* 👈 YA NO fixed */
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+}

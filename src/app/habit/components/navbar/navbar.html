@@ -1,3 +1,6 @@
+@if(isOpen){
+  <div class="backdrop" (click)="closeMenu()"></div>
+}
 <nav class="sidebar">
   <!-- Logo -->
   <div class="sidebar-header">
@@ -9,7 +12,7 @@
   <!-- Navigation Menu -->
   <ul class="nav-menu">
     @for (route of routes; track $index) {
-        <li [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
+        <li (click)="closeMenu()" [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
             paths: 'exact',
             queryParams: 'ignored',
             matrixParams: 'ignored',
