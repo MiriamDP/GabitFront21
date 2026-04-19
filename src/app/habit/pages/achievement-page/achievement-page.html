@@ -1,14 +1,35 @@
 <main class="main-content">
-    @if (achivementsResource.isLoading()) {
-        <app-load-spinner message="Cargando tus logros"></app-load-spinner>
-    }
-    @if (achivementsResource.error()) {
-        <div class="error-state">
-            <p class="error-message">{{ achivementsResource.error()?.message }}</p>
-            <button class="btn-retry" (click)="achivementsResource.reload()">Reintentar</button>
+    <h1>Logros</h1>
+    <app-filter-buttons [buttons]="buttons" (query)="filterAchievement.set($event)" [showNewButton]="false" [querySelected]="filterAchievement()"></app-filter-buttons>
+    <section class="content">
+        <div class="full">
+            @if (achivementsResource.isLoading()) {
+                <app-load-spinner message="Cargando tus logros"></app-load-spinner>
+            }
+            @if (achivementsResource.error()) {
+                <div class="error-state">
+                    <p class="error-message">{{ achivementsResource.error()?.message }}</p>
+                    <button class="btn-retry" (click)="achivementsResource.reload()">Reintentar</button>
+                </div>
+            }
+            @if(achivementsResource.hasValue() && achivementsResource.value().completed.length===0){
+                <app-empty-state title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+            }
+            
         </div>
-    }
-    @if (achivementsResource.hasValue()) {
+        @if (achivementsResource.hasValue()) {
+            @if (filterAchievement()=="achieved") {
+                @for (achievement of achivementsResource.value().completed; track achievement.idAchievement) {
+                    <app-achievement-card [achievement]="achievement"></app-achievement-card>
+                }
+            }@else {
+                @for (achievement of achivementsResource.value().uncompleted; track $index) {
+                    <app-achievement-uncompleted-card [achievement]="achievement"></app-achievement-uncompleted-card>
+                }
+            }
+        }
+    </section>
+    <!-- @if (achivementsResource.hasValue()) {
         <section>
             <h1>Logros conseguidos</h1>
             <div class="grid">
@@ -36,5 +57,5 @@
             }
         </section>
 
-    }
+    } -->
 </main>

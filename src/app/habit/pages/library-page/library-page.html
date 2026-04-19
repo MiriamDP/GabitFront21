@@ -1,6 +1,6 @@
 <main class="main-content">
     <h1>Tus hábitos</h1>
-    <app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true"></app-filter-buttons>
+    <app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true" [querySelected]="searchHabit()"></app-filter-buttons>
     <section class="content">
         <div class="full">
             @if(habitsResource.isLoading()){
