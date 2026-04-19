@@ -59,7 +59,9 @@
     </div>
     @if (origin()!=='completed') {
         <div class="habit-actions">
-            <button class="delete" (click)="deleteHabit()">Borrar</button>
+            @if (habit().is_owner) {
+                <button class="delete" (click)="deleteHabit()">Borrar</button>
+            }
             @if (!habit().completed_at) {
                 @if (habit().leave_date) {
                     <button class="restart" (click)="restartHabit()">Reanudar</button>

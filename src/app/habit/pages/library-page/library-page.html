@@ -7,8 +7,10 @@
                 <app-load-spinner message="Cargando hábitos..."></app-load-spinner>
             }
             @if(habitsResource.error()){
-                <p>Ha ocurrido un error</p>
-                <button (click)="habitsResource.reload()">Reintentar</button>
+                <div class="error-state">
+                    <p class="error-message">Ha ocurrido un error, inténtelo de nuevo</p>
+                    <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
+                </div>
             }
             @if (message()) {
                 <app-message-result [submitMessage]="message()"></app-message-result>
