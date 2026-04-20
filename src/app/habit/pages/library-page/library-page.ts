@@ -37,11 +37,15 @@ export class LibraryPage {
   buttons=[
     {
       query: "created",
-      title: "Habitos creados"
+      title: "Hábitos creados"
     },
     {
       query: "completed",
-      title: "Habitos completados"
+      title: "Hábitos completados"
+    },
+    {
+      query: "paused",
+      title: "Hábitos pausados"
     },
   ]
 

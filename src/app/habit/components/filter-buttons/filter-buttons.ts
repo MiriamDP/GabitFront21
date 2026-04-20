@@ -10,6 +10,6 @@ import { RouterLink } from '@angular/router';
 export class FilterButtons {
   buttons=input.required<any[]>();
   query=output<string>();
-  querySelected=signal('created');
+  querySelected=input.required<string>();
   showNewButton=input(false);
 }

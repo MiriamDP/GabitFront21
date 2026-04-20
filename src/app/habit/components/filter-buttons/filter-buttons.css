@@ -15,7 +15,7 @@
   padding-inline: 0.5rem;
 }
 
-button{
+button, .spacer{
   margin-left: auto;
   position: relative;
   margin-bottom: 0.5rem;
@@ -38,6 +38,10 @@ button{
   font-family: var(--font-body);
   box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
   transition: all 0.2s ease;
+}
+
+.spacer{
+  height: 2.5rem;
 }
 
 .btn-create:hover {

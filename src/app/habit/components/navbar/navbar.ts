@@ -12,6 +12,9 @@ import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
   imports: [RouterLink, RouterLinkActive, UserNavbar, LucideDynamicIcon, LucideLogOut],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
+  host:{
+    '[class.open]':'isOpen'
+  }
 })
 export class Navbar {
   routes=habitRoutes[0].children?.filter(r=>r.path!=='**').map(r=>({
@@ -21,6 +24,16 @@ export class Navbar {
   private authSvc=inject(AuthService);
   private router=inject(Router);
   user=this.authSvc.user;
+
+  isOpen=false;
+
+  toggleMenu(){
+    this.isOpen=!this.isOpen;
+  }
+
+  closeMenu(){
+    this.isOpen=false;
+  }
 
   logout(){
     this.authSvc.logout().subscribe({

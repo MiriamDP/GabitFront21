@@ -74,12 +74,18 @@ export class HabitService {
   getHabitsByFilter(filter:string){
     switch(filter){
       case 'created': return this.getUserCreatedHabits();break;
+      case 'paused': return this.getUserPausedHabits();break;
       default: return this.getCompletedHabits();
     }
   }
 
   getUserCreatedHabits(): Observable<HabitLibrary[]> {
     return this.http.get<HabitLibrary[]>(`${baseUrl}/created-by-user`);
+  }
+  getUserPausedHabits(): Observable<HabitLibrary[]> {
+    return this.http.get<HabitLibrary[]>(`${baseUrl}/paused`).pipe(
+      tap(resp=>console.log(resp))
+    );
   }
 
   getCompletedHabits():Observable<HabitLibrary[]>{

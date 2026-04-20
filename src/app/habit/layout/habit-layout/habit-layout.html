@@ -1,5 +1,16 @@
-<app-navbar></app-navbar>
-<!-- <button (click)="logout()">Logout</button> -->
+<div class="mobile-header">
+    <button class="burger-btn" (click)="navbar.toggleMenu()">
+        @if(navbar.isOpen){
+            <svg lucideX></svg>
+        }@else{
+            <svg lucideMenu></svg>
+        }
+    </button>
+</div>
+<app-navbar #navbar></app-navbar>
+@if(navbar.isOpen){
+  <div class="backdrop" (click)="navbar.closeMenu()"></div>
+}
  <main class="main-content">
      <router-outlet></router-outlet>
  </main>
