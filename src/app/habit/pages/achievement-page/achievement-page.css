@@ -1,39 +1,18 @@
-
-
 h1{
     margin-bottom: 1rem;
     color: var(--primary-color);
 }
 
-.grid{
-    /* background-color: var(--bg-color-light); */
-    border-radius: 2em;
-    padding: 2em;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 2em;
-}
-/* 
-section>h1{
-    text-align: center;
-}
-
-section{
-    margin-bottom: 2rem;
-} */
-
 .content{
-    display: grid;
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
-  
 }
 
 .full{
   grid-column:1/-1;
 }
-
 
 .error-state{
   text-align: center;
@@ -61,3 +40,6 @@ section{
 
 .btn-retry { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
 .btn-retry:hover { background: var(--primary-color); color: var(--text-white); transform: translateY(-2px); }
+
+
+

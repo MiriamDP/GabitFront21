@@ -4,17 +4,15 @@ h1{
 }
 
 .content{
-    display: grid;
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
-  
 }
 
 .full{
   grid-column:1/-1;
 }
-
 
 .error-state{
   text-align: center;
@@ -42,3 +40,6 @@ h1{
 
 .btn-retry { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
 .btn-retry:hover { background: var(--primary-color); color: var(--text-white); transform: translateY(-2px); }
+
+@media (max-width: 768px){
+}
