@@ -46,4 +46,9 @@ h1{
     margin-top: 0.5rem;
     margin-left: 3rem
   }
+
+  .content{
+    display: flex;
+    flex-direction: column;
+  }
 }

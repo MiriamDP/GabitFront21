@@ -20,9 +20,7 @@
     --shadow-dark: rgba(163, 177, 198, 0.5);
     --shadow-light: rgba(255, 255, 255, 0.8);
     --button-hover: #0E3B47;
-     --font-body: 'Epilogue', sans-serif;
-
-
+    --font-body: 'Epilogue', sans-serif;
 }
 
 *{
@@ -31,9 +29,6 @@
     box-sizing: border-box;
 }
 
-html{
-    scrollbar-gutter: stable;
-}
 
 h1,h2,h3,h4,h5,h6{
     font-family: var(--titles);

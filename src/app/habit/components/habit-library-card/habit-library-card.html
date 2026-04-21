@@ -4,22 +4,25 @@
         <div class="habit-category">
             <span class="category-name">{{ habit().category?.name || 'General' }}</span>
         </div>
-        @if (habit().leave_date) {
+        <div class="badges">
+
+            @if (habit().leave_date) {
+                <div class="habit-badge">
+                    Pausado
+                </div>
+            }
+            @if (habit().completed_at) {
+                <div class="habit-badge">
+                    Completado
+                </div>
+            }
             <div class="habit-badge">
-                Pausado
-            </div>
-        }
-        @if (habit().completed_at) {
-            <div class="habit-badge">
-                Completado
-            </div>
-        }
-        <div class="habit-badge">
                 @if (habit().visibility) {
                     Público
                 }@else{
                     Privado
                 }
+            </div>
         </div>
     </div>
 
