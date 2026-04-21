@@ -5,7 +5,6 @@
   background-color: #e8efef;
   font-family: 'Epilogue', sans-serif;
   overflow: hidden;
-  
 }
 
 .main-content {
@@ -56,13 +55,12 @@
     flex-direction: column;
   }
 
-  .main-content{
-    width: 100%;
-    margin-inline: 1rem;
-  }
-
   .burger-btn {
     display: block;
+  }
+
+  .main-content{
+    padding: 1rem 2rem;
   }
 
 }
@@ -75,25 +73,11 @@
   }
 
   .main-content{
-    width: 100%;
-    margin-inline: 1rem;
+    padding: 1rem 2rem;
   }
-
-  /* .mobile-header {
-    display: flex;
-    align-items: center;
-    height: 60px;
-    padding: 0 1rem;
-    position: sticky;
-    top: 0;
-    z-index: 300;
-  } */
 
   .burger-btn {
     display: block;
   }
 
-  .main-content {
-    padding: 1rem;
-  }
 }
