@@ -1,9 +1,7 @@
 <main class="main-content">
     <header class="dashboard-header">
         <app-greeting [username]="username"></app-greeting>
-        <button class="btn-create" [routerLink]="['../habit/new']">
-            Crear hábito
-        </button>
+        <create-habit-button></create-habit-button>
     </header>
 
     <section class="stats-grid">

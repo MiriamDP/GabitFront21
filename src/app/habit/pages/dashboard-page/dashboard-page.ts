@@ -9,11 +9,12 @@ import { HabitProgressCard } from '../../components/habit-progress-card/habit-pr
 import { HabitCounterPipe } from '@shared/pipes/habit-counter-pipe';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { STATS_ICONS } from '@utils/lucide-icons-stats';
+import { CreateHabitButton } from "../../components/create-habit-button/create-habit-button";
 
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [Greeting, RouterLink, StatCard, HabitProgressCard, HabitCounterPipe, LoadSpinner],
+  imports: [Greeting, RouterLink, StatCard, HabitProgressCard, HabitCounterPipe, LoadSpinner, CreateHabitButton],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.css',
 })

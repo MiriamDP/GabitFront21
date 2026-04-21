@@ -15,10 +15,11 @@
   padding-inline: 0.5rem;
 }
 
-button, .spacer{
+.spacer{
   margin-left: auto;
   position: relative;
   margin-bottom: 0.5rem;
+  height: 2.5rem;
 }
 
 .selected{
@@ -26,31 +27,7 @@ button, .spacer{
   color: var(--primary-color);
 }
 
-.btn-create {
-  padding: 0.8rem 1.5rem;
-  background-color: var(--primary-color);
-  color: var(--text-white);
-  border: none;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  font-family: var(--font-body);
-  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-  transition: all 0.2s ease;
-}
-
-.spacer{
-  height: 2.5rem;
-}
-
-.btn-create:hover {
-  transform: translateY(-2px);
-  background-color: var(--button-hover);
-  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
-}
-
-.btn-create:active {
-  transform: translateY(0);
-  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+span{
+  position: relative;
+  top: 0.45rem;
 }
