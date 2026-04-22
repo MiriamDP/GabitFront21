@@ -12,10 +12,11 @@ import { MissionsLevel } from '../../components/missions-level/missions-level';
 import { LevelUpModal } from '../../components/modal/level-up-modal/level-up-modal';
 import { AchievementModal } from '../../components/modal/achievement-modal/achievement-modal';
 import { Level } from '../../interfaces/habit';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-habit-detail-page',
-  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel, LevelUpModal, AchievementModal],
+  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel, LevelUpModal, AchievementModal, ErrorState],
   templateUrl: './habit-detail-page.html',
   styleUrl: './habit-detail-page.css',
 })

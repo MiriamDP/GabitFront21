@@ -28,7 +28,14 @@ svg{
   display: none;
 }
 
-@media(max-width: 768px){
+@media(min-width: 1001px) and (max-width:1300px){
+
+  .btn-create{
+    padding: 0.5rem 0.75rem;
+  }
+}
+@media(max-width: 1000px){
+  
   svg{
     display: block;
   }

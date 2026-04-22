@@ -45,28 +45,9 @@
   z-index: 150;
 }
 
-/* .mobile-header {
-  display: none;
-  position: sticky;
-} */
 
-@media (max-width: 768px) {
-  :host{
-    flex-direction: column;
-  }
-
-  .burger-btn {
-    display: block;
-  }
-
-  .main-content{
-    padding: 1rem 2rem;
-  }
-
-}
-
-
-@media (max-width: 480px) {
+/*Moviles y tablets en vertical*/
+@media (max-width: 1000px) {
 
   :host{
     flex-direction: column;

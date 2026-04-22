@@ -1,18 +1,8 @@
-:host {
-    display: flex;
-    /* Esto activa el modo "Lado a Lado" */
-    width: 100%;
-}
-
-/* Contenedor del contenido derecho */
-.main-content {
-    flex: 1;
+:host{
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 3rem;
+    gap: 2rem;
 }
-
 h1 {
     color: var(--primary-color);
 }

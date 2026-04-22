@@ -9,12 +9,13 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FilterButtons } from '../../components/filter-buttons/filter-buttons';
 import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
 import {LucideMedal, LucideWaypoints } from '@lucide/angular';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-achievement-page',
-  imports: [LoadSpinner,AchievementCard,AchievementUncompletedCard,EmptyState,FilterButtons],
+  imports: [LoadSpinner, AchievementCard, AchievementUncompletedCard, EmptyState, FilterButtons, ErrorState],
   templateUrl: './achievement-page.html',
-  styleUrl: './achievement-page.css',
+  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 })
 export class AchievementPage {
   private achievementSvc=inject(AchievementService);

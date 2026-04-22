@@ -11,12 +11,13 @@ import { EmptyState } from "@shared/components/empty-state/empty-state";
 import { MessageResult } from '@shared/components/message-result/message-result';
 import { LucideBookmarkCheck, LucideBookUser, LucidePause } from '@lucide/angular';
 import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-library-page',
-  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult],
+  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult, ErrorState],
   templateUrl: './library-page.html',
-  styleUrl: './library-page.css',
+  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 })
 export class LibraryPage {
   private habitSvc=inject(HabitService);
