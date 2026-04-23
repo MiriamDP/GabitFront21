@@ -1,35 +1,31 @@
-<main class="main-content">
-    <h1>Tus hábitos</h1>
-    <app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true" [querySelected]="searchHabit()"></app-filter-buttons>
-    <section class="content">
-        <div class="full">
-            @if(habitsResource.isLoading()){
-                <app-load-spinner message="Cargando hábitos..."></app-load-spinner>
-            }
-            @if(habitsResource.error()){
-                <div class="error-state">
-                    <p class="error-message">Ha ocurrido un error, inténtelo de nuevo</p>
-                    <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
-                </div>
-            }
-            @if (message()) {
-                <app-message-result [submitMessage]="message()"></app-message-result>
-            }
-            @if(habitsResource.hasValue() && habitsResource.value().length===0){
-                @if (searchHabit()==='completed') {
-                    <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
-                }@else if (searchHabit()==='created') {
-                    <app-empty-state title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
-                }
-            }
-        </div>
-        @if(habitsResource.hasValue()){
-            @for (habit of habitsResource.value(); track habit.idHabit) {
-                <app-habit-library-card [habit]="habit" (action)="changeHabit($event)" [origin]="searchHabit()"></app-habit-library-card>
+<h1>Tus hábitos</h1>
+<app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true" [querySelected]="searchHabit()"></app-filter-buttons>
+<section class="content">
+    <div class="full">
+        @if(habitsResource.isLoading()){
+            <app-load-spinner message="Cargando hábitos..."></app-load-spinner>
+        }
+        @if(habitsResource.error() && !habitsResource.isLoading()){
+            <app-error-state (retry)="habitsResource.reload()"></app-error-state>
+        }
+        @if (message()) {
+            <app-message-result [submitMessage]="message()"></app-message-result>
+        }
+        @if(habitsResource.hasValue() && habitsResource.value().length===0){
+            @if (searchHabit()==='completed') {
+                <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+            }@else if (searchHabit()==='created') {
+                <app-empty-state title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
             }
         }
-    </section>
-</main>
+    </div>
+    @if(habitsResource.hasValue()){
+        @for (habit of habitsResource.value(); track habit.idHabit) {
+            <app-habit-library-card [habit]="habit" (action)="changeHabit($event)" [origin]="searchHabit()"></app-habit-library-card>
+        }
+    }
+</section>
+
 @if (showModal()) {
     <app-modal-delete-confirmation (close)="closeModal($event)" (deleteItem)="deleteConfirm($event)" [title]="habitTitle()" [id]="idHabitToDelete()"></app-modal-delete-confirmation>
 }

@@ -10,10 +10,11 @@ import { HabitDescription } from '../../components/habit-description/habit-descr
 import { HabitLevels } from '../../components/habit-levels/habit-levels';
 import { AllLevelsPublic } from '../../components/all-levels-public/all-levels-public';
 import { PublicMissionsLevel } from '../../components/public-missions-level/public-missions-level';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-community-detail-page',
-  imports: [LoadSpinner, HabitDescription, AllLevelsPublic,PublicMissionsLevel],
+  imports: [LoadSpinner, HabitDescription, AllLevelsPublic, PublicMissionsLevel, ErrorState],
   templateUrl: './community-detail-page.html',
   styleUrl: './community-detail-page.css',
 })

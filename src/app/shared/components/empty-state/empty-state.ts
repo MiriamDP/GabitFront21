@@ -1,9 +1,9 @@
 import { Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CreateHabitButton } from 'src/app/habit/components/create-habit-button/create-habit-button';
 
 @Component({
   selector: 'app-empty-state',
-  imports: [RouterLink],
+  imports: [CreateHabitButton],
   templateUrl: './empty-state.html',
   styleUrl: './empty-state.css',
 })

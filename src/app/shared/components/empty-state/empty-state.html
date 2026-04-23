@@ -1,9 +1,7 @@
-        <div class="empty-state">
-            <h3>{{title()}}</h3>
-            <p>{{subtitle()}}</p>
-            @if (showNewButton()) {
-                <button class="btn-create-empty" [routerLink]="['../habit/new']">
-                    Crear mi primer camino
-                </button>
-            }
-        </div>
+<div class="empty-state">
+    <h3>{{title()}}</h3>
+    <p>{{subtitle()}}</p>
+    @if (showNewButton()) {
+        <create-habit-button text="Crea tu primer hábito"></create-habit-button>
+    }
+</div>
