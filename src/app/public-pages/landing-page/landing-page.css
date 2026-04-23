@@ -136,6 +136,15 @@ img {
     }
 }
 
+@keyframes buttonColorMobile {
+    0% {
+        background-color: #074d69;
+    }
+    100% {
+        background-color: #f19191;
+    }
+}
+
 .hero__content h1 {
     color: #074d69;
     font-size: 3rem;
@@ -390,45 +399,8 @@ footer > p {
    RESPONSIVE
 ═══════════════════════════════════════════ */
 
-/* ── Tablet (≤ 1024px) ── */
-@media (max-width: 1024px) {
-
-    header {
-        margin: 20px;
-        padding: 15px;
-    }
-
-    .hero__content h1 {
-        font-size: 2.4rem;
-        padding-top: 150px;
-    }
-
-    /* Benefits: dos columnas, texto e icono apilados por fila */
-    .benefits_content {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(3, auto);
-        height: auto;
-        padding: 40px 30px;
-        gap: 20px;
-        font-size: 1.5rem;
-    }
-
-    .gamificado_icon  { grid-column: 2 / 3; grid-row: 1 / 2; }
-    .gamificado_text  { grid-column: 1 / 2; grid-row: 1 / 2; }
-    .comunidad_icon   { grid-column: 1 / 2; grid-row: 2 / 3; }
-    .comunidad_text   { grid-column: 2 / 3; grid-row: 2 / 3; }
-    .personalizable_icon { grid-column: 2 / 3; grid-row: 3 / 4; }
-    .personalizable_text { grid-column: 1 / 2; grid-row: 3 / 4; }
-
-    /* Footer */
-    .footer_contacto {
-        margin-right: 40px;
-    }
-}
-
-
 /* ── Móvil grande (≤ 768px) ── */
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
 
     header {
         margin: 10px 15px;
@@ -446,6 +418,7 @@ footer > p {
         align-self: center;  /* centra verticalmente en el stack */
         top: 40px;           /* pequeño offset para no quedar justo en el medio */
         margin-left: 5vw;
+
     }
 
     .hero__content h1 {
@@ -457,10 +430,11 @@ footer > p {
         max-width: 20ch;
     }
 
-    /* Desactivamos la animación del botón en móvil
-       (translate 250px queda fuera de pantalla) */
     .hero_cta button {
-        animation: none;
+        animation: buttonColorMobile ease;
+        animation-timeline: scroll(root);
+        animation-range: 0% 50%;
+        animation-fill-mode: forwards;
     }
 
     
@@ -520,6 +494,16 @@ footer > p {
     footer > p {
         margin-top: 20px;
     }
+
+    .hero_layer img{
+        object-position: 80% 50%;
+    }
+
+    .hero {
+        top: -5vh;
+        animation-range: 0% 50%;
+    }
+
 }
 
 
@@ -567,4 +551,14 @@ footer > p {
     i {
         font-size: 1.5rem;
     }
+
+    .hero {
+        top: -5vh;
+        animation-range: 0% 40%;
+    }
+
+    .hero_cta button {
+        animation-range: 0% 40%;
+    }
+
 }
