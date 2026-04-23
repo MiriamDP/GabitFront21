@@ -9,12 +9,15 @@ import { HabitLibraryCard } from '../../components/habit-library-card/habit-libr
 import { ModalDeleteConfirmation } from '@shared/components/modal-delete-confirmation/modal-delete-confirmation';
 import { EmptyState } from "@shared/components/empty-state/empty-state";
 import { MessageResult } from '@shared/components/message-result/message-result';
+import { LucideBookmarkCheck, LucideBookUser, LucidePause } from '@lucide/angular';
+import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-library-page',
-  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult],
+  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult, ErrorState],
   templateUrl: './library-page.html',
-  styleUrl: './library-page.css',
+  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 })
 export class LibraryPage {
   private habitSvc=inject(HabitService);
@@ -34,18 +37,22 @@ export class LibraryPage {
 
   })
 
-  buttons=[
+  buttons:ButtonNavFilter[]=[
     {
       query: "created",
-      title: "Hábitos creados"
+      title: "Creados",
+      icon: LucideBookUser
     },
     {
       query: "completed",
-      title: "Hábitos completados"
+      title: "Completados",
+      icon: LucideBookmarkCheck
     },
     {
       query: "paused",
-      title: "Hábitos pausados"
+      title: "Pausados",
+      icon: LucidePause,
+
     },
   ]
 

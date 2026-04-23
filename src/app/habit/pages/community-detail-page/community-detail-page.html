@@ -4,10 +4,8 @@
         <app-load-spinner message="Cargando hábito"></app-load-spinner>
     }
     
-    @if (habitResource.error()) {
-        <p>Ha ocurrido un error, inténtalo de nuevo</p>
-        <p>{{habitResource.error()?.message}}</p>
-        <button (click)="habitResource.reload()">Reintentar</button>
+    @if (habitResource.error() && !habitResource.isLoading()) {
+        <app-error-state (retry)="habitResource.reload()"></app-error-state>
     }
     
     @if (habitResource.hasValue()) {

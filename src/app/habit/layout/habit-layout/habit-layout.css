@@ -1,15 +1,10 @@
 :host {
   display: flex;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   background-color: #e8efef;
   font-family: 'Epilogue', sans-serif;
-}
-
-:host {
-  --primary: #05576B;
-  --text-dark: #021D24;
-  --text-light: #64748B;
+  overflow: hidden;
 }
 
 .main-content {
@@ -21,11 +16,13 @@
 
 
 .burger-btn {
+  display: none;
   position: fixed;
   background-color: var(--bg-color-light);
-  top: 1rem;
-  left: 1rem;
-  z-index: 210;
+  top: 0;
+  left: 0;
+  margin: 1rem;
+  z-index: 1000;
   border: none;
   padding: 0.5rem 0.75rem;
   font-size: 1.5rem;
@@ -33,12 +30,8 @@
   cursor: pointer;
   box-shadow: 5px 5px 5px var(--shadow-dark),-5px -5px 5px var(--shadow-light);
   svg{
-    color: var(--primary);
+    color: var(--primary-color);
   }
-}
-
-.burger-btn {
-  display: none; /* oculto por defecto (desktop) */
 }
 
 .backdrop {
@@ -52,37 +45,20 @@
   z-index: 150;
 }
 
-@media (max-width: 768px) {
+
+/*Moviles y tablets en vertical*/
+@media (max-width: 1000px) {
+
+  :host{
+    flex-direction: column;
+  }
+
+  .main-content{
+    padding: 1rem 2rem;
+  }
+
   .burger-btn {
     display: block;
   }
 
-  .main-content {
-    padding-top: 4rem; /* 👈 espacio para el botón */
-  }
-}
-
-.mobile-header {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .mobile-header {
-    display: flex;
-    align-items: center;
-    height: 60px;
-    padding: 0 1rem;
-    position: sticky;
-    top: 0;
-    z-index: 300;
-    /* background: #e8efef; */
-  }
-
-  .burger-btn {
-    position: static; /* 👈 YA NO fixed */
-  }
-
-  .main-content {
-    padding: 1rem;
-  }
 }

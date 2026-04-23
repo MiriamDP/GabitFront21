@@ -121,36 +121,10 @@ span{
 }
 
 
-/* RESPONSIVE: Si la pantalla es pequeña, ocultamos el host o lo hacemos fijo */
-@media (max-width: 768px) {
 
-  :host {
-    position: fixed;   /* 👈 CLAVE */
-    top: 0;
-    left: 0;
-    width: 260px;
-    height: 100vh;
+/*Movil y tablets en vertical*/
+@media (max-width: 1000px) {
 
-    transform: translateX(-100%); /* oculto */
-    transition: transform 0.3s ease;
-  }
-
-  :host.open {
-    transform: translateX(0); /* visible */
-  }
-
-  .sidebar {
-    box-shadow: 5px 0 20px rgba(0,0,0,0.2);
-  }
-
-  .logo {
-    max-width: 120px;  /* 👈 más pequeño */
-    width: 100%;
-    margin-right: auto;
-  }
-}
-
-@media (max-width: 768px) {
   :host {
     position: fixed;
     top: 0;
@@ -160,9 +134,20 @@ span{
 
     transform: translateX(-100%);
     transition: transform 0.3s ease;
+  }
 
-    z-index: 200;
+  :host.open {
+    transform: translateX(0);
+  }
 
-    /* 👇 ESTO ES LO IMPORTANTE */
+  .sidebar {
+    box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+    overflow-y: scroll;
+
+  }
+
+  .logo {
+    max-width: 120px;
+    margin-right: auto;
   }
 }

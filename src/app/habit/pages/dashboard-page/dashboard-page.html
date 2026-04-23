@@ -1,9 +1,6 @@
-<main class="main-content">
     <header class="dashboard-header">
         <app-greeting [username]="username"></app-greeting>
-        <button class="btn-create" [routerLink]="['../habit/new']">
-            Crear hábito
-        </button>
+        <create-habit-button></create-habit-button>
     </header>
 
     <section class="stats-grid">
@@ -25,11 +22,8 @@
         <app-load-spinner message="Cargando tus hábitos"></app-load-spinner>
     }
 
-    @if (habitsResource.error()) {
-        <div class="error-state">
-            <p class="error-message">{{ habitsResource.error()?.message }}</p>
-            <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
-        </div>
+    @if (habitsResource.error() && !habitsResource.isLoading()) {
+        <app-error-state (retry)="habitsResource.reload()"></app-error-state>
     }
 
     @if (habitsResource.hasValue()) {
@@ -98,4 +92,3 @@
             }
         </div>
     }
-</main>

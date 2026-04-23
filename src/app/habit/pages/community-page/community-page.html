@@ -1,28 +1,21 @@
-
-<section class="main-content">
-    <h1>Encuentra tu próximo hábito</h1>
-    <h3>Sube de nivel</h3>
-
-    @if (habitsResource.isLoading()) {
-        <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
-    }
-
-    @if (habitsResource.error()) {
-    <div class="error-state">
-        <p class="error-message">{{ habitsResource.error()?.message }}</p>
-        <button class="btn-retry" (click)="habitsResource.reload()">Reintentar</button>
+<h1>Encuentra tu próximo hábito</h1>
+<section class="content">
+    <div class="full">
+        @if (habitsResource.isLoading()) {
+            <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
+        }
+        
+        @if (habitsResource.error() && !habitsResource.isLoading()) {
+            <app-error-state (retry)="habitsResource.reload()"></app-error-state>
+        }
     </div>
-    }
-
-    @if (habitsResource.hasValue()) {
+    @if(habitsResource.hasValue()){
         @if (habitsResource.value().length===0) {
             <app-empty-state title="No hay hábitos públicos" subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
         }@else {
-            <div class="habits-grid">
-                @for (habit of habitsResource.value(); track habit.idHabit) {
-                    <comunity-habit-card [habit]="habit"></comunity-habit-card>
-                }
-            </div>
+            @for (habit of habitsResource.value(); track habit.idHabit) {
+                <comunity-habit-card [habit]="habit"></comunity-habit-card>
+            }
         }
     }
 </section>
