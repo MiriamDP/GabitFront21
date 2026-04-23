@@ -5,12 +5,14 @@ import { Habit } from '../../interfaces/habit';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
+import { ErrorState } from '@shared/components/error-state/error-state';
 
 @Component({
   selector: 'app-community-page',
-  imports: [ComunityHabitCard, LoadSpinner, EmptyState],
+  imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState],
   templateUrl: './community-page.html',
-  styleUrl: './community-page.css',
+  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
+
 })
 export class CommunityPage {
 

@@ -1,11 +1,17 @@
 <div class="header">
     @for (item of buttons(); track $index) {
-        <div class="title" (click)="query.emit(item.query)" [class.selected]="querySelected()===item.query">{{item.title}}</div>
+        <div class="title" (click)="query.emit(item.query)" [class.selected]="querySelected()===item.query">
+            <span>
+                <svg [lucideIcon]="item.icon"></svg>
+            </span>
+            <span class="text-title">
+                {{item.title}}
+            </span>
+        </div>
     }
     <div class="spacer">
-
         @if (showNewButton()) {
-            <button class="btn-create" [routerLink]="['../habit/new']">Crear nuevo hábito</button>
+            <create-habit-button></create-habit-button>
         }
     </div>
 </div>

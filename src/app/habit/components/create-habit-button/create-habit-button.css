@@ -1,0 +1,49 @@
+
+.btn-create {
+  padding: 0.8rem 1.5rem;
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.btn-create:hover {
+  transform: translateY(-2px);
+  background-color: var(--button-hover);
+  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+}
+
+.btn-create:active {
+  transform: translateY(0);
+  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+}
+
+svg{
+  display: none;
+}
+
+@media(min-width: 1001px) and (max-width:1300px){
+
+  .btn-create{
+    padding: 0.5rem 0.75rem;
+  }
+}
+@media(max-width: 1000px){
+  
+  svg{
+    display: block;
+  }
+  span{
+    display: none;
+  }
+
+  .btn-create{
+    padding: 0.3rem 0.5rem;
+  }
+}

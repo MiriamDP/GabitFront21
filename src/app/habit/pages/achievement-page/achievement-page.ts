@@ -1,20 +1,21 @@
 import { Component, effect, inject, linkedSignal, Query, signal } from '@angular/core';
 import { AchievementService } from '../../services/achievement-service';
-import { Achievement } from '../../interfaces/achievement';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { of, tap } from 'rxjs';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { AchievementCard } from '../../components/achievement-card/achievement-card';
 import { AchievementUncompletedCard } from '../../components/achievement-uncompleted-card/achievement-uncompleted-card';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FilterButtons } from '../../components/filter-buttons/filter-buttons';
+import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
+import {LucideMedal, LucideWaypoints } from '@lucide/angular';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
   selector: 'app-achievement-page',
-  imports: [LoadSpinner,AchievementCard,AchievementUncompletedCard,EmptyState,FilterButtons],
+  imports: [LoadSpinner, AchievementCard, AchievementUncompletedCard, EmptyState, FilterButtons, ErrorState],
   templateUrl: './achievement-page.html',
-  styleUrl: './achievement-page.css',
+  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 })
 export class AchievementPage {
   private achievementSvc=inject(AchievementService);
@@ -37,14 +38,16 @@ export class AchievementPage {
   });
 
   
-  buttons=[
+  buttons: ButtonNavFilter[]=[
     {
       query: "achieved",
-      title: "Logros conseguidos"
+      title: "Conseguidos",
+      icon: LucideMedal
     },
     {
       query: "not-achieved",
-      title: "Logros por conseguir"
+      title: "Por conseguir",
+      icon: LucideWaypoints
     },
   ]
 
