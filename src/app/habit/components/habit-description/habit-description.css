@@ -2,7 +2,7 @@
   background: #E8EFEF;
   border-radius: 24px;
   padding: 2rem;
-  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
+  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6),
               -12px -12px 24px rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.8);
   margin-bottom: 2rem;
@@ -20,7 +20,7 @@
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), 
+  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
               -6px -6px 12px rgba(255, 255, 255, 0.8);
   transition: all 0.2s ease;
   font-family: 'Epilogue', sans-serif;
@@ -30,13 +30,13 @@
 .back-button:hover {
   transform: translateY(-2px);
   background-color: #0E3B47;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), 
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
               -8px -8px 16px rgba(255, 255, 255, 0.9);
 }
 
 .back-button:active {
   transform: translateY(0);
-  box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4), 
+  box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
               -4px -4px 8px rgba(255, 255, 255, 0.7);
 }
 
@@ -59,7 +59,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), 
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
               -8px -8px 16px rgba(255, 255, 255, 0.8);
   transition: transform 0.2s ease;
 }
@@ -116,16 +116,16 @@ lucide-icon {
   color: var(--primary-color);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4), 
+  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4),
               inset -4px -4px 8px rgba(255, 255, 255, 0.7);
 }
 
-.actions{
+.actions {
   display: flex;
   justify-content: space-between;
 }
 
-.suscribe-btn{
+.suscribe-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -137,7 +137,7 @@ lucide-icon {
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5), 
+  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
               -6px -6px 12px rgba(255, 255, 255, 0.8);
   transition: all 0.2s ease;
   font-family: 'Epilogue', sans-serif;
@@ -147,7 +147,7 @@ lucide-icon {
 .suscribe-btn:hover {
   transform: translateY(-2px);
   background-color: rgb(58, 5, 128);
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6), 
+  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
               -8px -8px 16px rgba(255, 255, 255, 0.9);
 }
 
@@ -175,16 +175,33 @@ lucide-icon {
   .habit-name {
     font-size: 1.5rem;
   }
+
+  .actions {
+    gap: 0.6rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .back-button,
+  .suscribe-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    margin-bottom: 1rem;
+    box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
+                -4px -4px 8px rgba(255, 255, 255, 0.8);
+  }
+
+  .back-button svg,
+  .suscribe-btn svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 @media (max-width: 480px) {
   .habit-header {
     padding: 1.25rem;
-  }
-
-  .back-button {
-    width: 100%;
-    justify-content: center;
   }
 
   .habit-icon {
@@ -198,5 +215,22 @@ lucide-icon {
 
   .habit-name {
     font-size: 1.3rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .back-button,
+  .suscribe-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.75rem;
+    flex: 0 1 auto;
+  }
+
+  .back-button svg,
+  .suscribe-btn svg {
+    width: 14px;
+    height: 14px;
   }
 }
