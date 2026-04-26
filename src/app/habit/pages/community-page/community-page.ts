@@ -9,10 +9,12 @@ import { ErrorState } from '@shared/components/error-state/error-state';
 import { Pagination } from "@shared/components/pagination/pagination";
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
+import { SearchBar } from "@shared/components/search-bar/search-bar";
+import { Params } from '@shared/interfaces/params';
 
 @Component({
   selector: 'app-community-page',
-  imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState, Pagination],
+  imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState, Pagination, SearchBar],
   templateUrl: './community-page.html',
   styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 
@@ -24,24 +26,31 @@ export class CommunityPage {
   private activatedRoute=inject(ActivatedRoute);
   currentPage = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params=>(params.get('page')? +params.get('page')!:1)),
-    map(page => isNaN(page)?1:page)
+    map(page => isNaN(page)?1:page),
     ),{
       initialValue: 1
     });
+  search=signal('');
 
   habitsResource=rxResource({
-    params:()=>({page: this.currentPage()}),
+    params:()=>({page: this.currentPage(), search: this.search()}),
 
-    stream: ({params})=>this.habitSvc.getAllPublicHabits(params.page)
+    stream: ({params})=>this.habitSvc.getAllPublicHabits(params)
   });
 
   onPageChange(page: number){
-    // this.currentPage.set(page);
+    let params:Params={page: page};
+    if(this.search()!==''){
+      params={...params,search: this.search()};
+    }
     this.router.navigate([],{
-      queryParams:{page},
-      queryParamsHandling: 'merge'
+      queryParams:params,
     });
 
-    //recarga de datos
+  }
+
+  searchFilter(search: string){
+    this.search.set(search);
+    this.onPageChange(1);
   }
 }

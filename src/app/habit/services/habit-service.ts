@@ -52,9 +52,10 @@ export class HabitService {
     );
   }
 
-  getAllPublicHabits(page: number)
+  getAllPublicHabits(params: Params)
   {
-    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params: {page: page} }).pipe(
+    const {page=1, search=''}=params;
+    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params:{page, search} }).pipe(
       tap(resp=>console.log('Datos del backend: ',resp)),
       map(resp=>({habits: resp.data, pages: resp.meta.last_page})),
       tap(resp=>{

@@ -1,4 +1,8 @@
 <h1>Encuentra tu próximo hábito</h1>
+<app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
+@if (search()) {
+    <p>Mostrando resultados para {{search()}}</p>
+}
 <section class="content">
     <div class="full">
         @if (habitsResource.isLoading()) {
