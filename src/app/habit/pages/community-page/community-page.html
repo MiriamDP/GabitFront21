@@ -10,12 +10,13 @@
         }
     </div>
     @if(habitsResource.hasValue()){
-        @if (habitsResource.value().length===0) {
+        @if (habitsResource.value().habits.length===0) {
             <app-empty-state title="No hay hábitos públicos" subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
         }@else {
-            @for (habit of habitsResource.value(); track habit.idHabit) {
+            @for (habit of habitsResource.value().habits; track habit.idHabit) {
                 <comunity-habit-card [habit]="habit"></comunity-habit-card>
             }
         }
     }
 </section>
+<app-pagination [pages]="habitsResource.value()?.pages ?? 0" [currentPage]="currentPage()" (pageChange)="onPageChange($event)"></app-pagination>

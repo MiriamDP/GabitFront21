@@ -1,0 +1,17 @@
+<div class="pagination">
+    <button class="page-arrow page-nav" (click)="prevPage()" [disabled]="currentPage() === 1"
+        aria-label="Página anterior">
+        <svg lucideChevronLeft [size]="16"></svg>
+    </button>
+    
+    @for (page of visiblePages(); track page) {
+        <button class="page-btn" [class.active]="page === currentPage()" (click)="goToPage(page)">
+            {{ page }}
+        </button>
+    }
+    
+    <button class="page-arrow page-nav" (click)="nextPage()" [disabled]="currentPage() === pages()"
+    aria-label="Página siguiente">
+    <svg lucideChevronRight [size]="16"></svg>
+    </button>
+</div>
