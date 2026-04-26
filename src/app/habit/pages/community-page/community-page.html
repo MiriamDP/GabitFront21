@@ -23,4 +23,4 @@
         }
     }
 </section>
-<app-pagination [pages]="habitsResource.value()?.pages ?? 0" [currentPage]="currentPage()" (pageChange)="onPageChange($event)"></app-pagination>
+<app-pagination [pages]="totalPages()" [currentPage]="currentPage()" (pageChange)="onPageChange($event)"></app-pagination>

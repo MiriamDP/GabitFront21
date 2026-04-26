@@ -8,7 +8,7 @@ import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { ErrorState } from '@shared/components/error-state/error-state';
 import { Pagination } from "@shared/components/pagination/pagination";
 import { ActivatedRoute, Router } from '@angular/router';
-import { map } from 'rxjs';
+import { map, tap } from 'rxjs';
 import { SearchBar } from "@shared/components/search-bar/search-bar";
 import { Params } from '@shared/interfaces/params';
 
@@ -31,11 +31,14 @@ export class CommunityPage {
       initialValue: 1
     });
   search=signal('');
+  totalPages=signal(0);
 
   habitsResource=rxResource({
     params:()=>({page: this.currentPage(), search: this.search()}),
 
-    stream: ({params})=>this.habitSvc.getAllPublicHabits(params)
+    stream: ({params})=>{return this.habitSvc.getAllPublicHabits(params).pipe(
+      tap(resp=>this.totalPages.set(resp.pages))
+    )}
   });
 
   onPageChange(page: number){
@@ -51,6 +54,7 @@ export class CommunityPage {
 
   searchFilter(search: string){
     this.search.set(search);
+    this.totalPages.set(0);
     this.onPageChange(1);
   }
 }
