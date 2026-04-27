@@ -4,10 +4,11 @@ import { DatePipe } from '@angular/common';
 import { HabitService } from '../../services/habit-service';
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { Achievement } from '../../interfaces/achievement';
+import { LucideStar, LucideCheck, LucideCheckCheck } from "@lucide/angular";
 
 @Component({
   selector: 'app-mission-card',
-  imports: [DatePipe],
+  imports: [DatePipe, LucideStar, LucideCheck, LucideCheckCheck],
   templateUrl: './mission-card.html',
   styleUrl: './mission-card.css',
 })
@@ -28,19 +29,6 @@ export class MissionCard {
             this.habitProgressSvc.achievements.set(unlocked_achievements);
             this.showAchievement.emit(true);
           }
-
-          // this.markMissionAsCompleted(missionId);
-          // this.progress = progress;
-
-          // if (level_up) {
-          //   this.markCurrentLevelCompleted();
-          //   this.showLevelUpModal = true;
-          // }
-
-          // if (unlocked_achievements?.length > 0) {
-          //   this.newAchievements = unlocked_achievements;
-          //   this.showAchievementModal = true;
-          // }
         },
         error: (err) => console.error('Error al completar misión:', err)
       });

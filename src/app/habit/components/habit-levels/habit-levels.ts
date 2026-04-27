@@ -3,11 +3,11 @@ import { HabitDetail, Level } from '../../interfaces/habit';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { DecimalPipe, NgClass } from '@angular/common';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { LucideChevronDown, LucideChevronUp } from "@lucide/angular";
+import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-levels',
-  imports: [PluralPipe, NgClass, DecimalPipe, LucideChevronDown, LucideChevronUp],
+  imports: [PluralPipe, NgClass, DecimalPipe, LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon],
   templateUrl: './habit-levels.html',
   styleUrl: './habit-levels.css',
 })
@@ -41,5 +41,15 @@ export class HabitLevels {
 
   toggleLevels(){
     this.isOpen=!this.isOpen;
+  }
+
+  getLevelStatusIcon(level: Level){
+    if(level.completed){
+      return LucideCheck;
+    }else if(this.isCurrentLevel(level)){
+      return LucideZap;
+    }else{
+      return LucideLock;
+    }
   }
 }

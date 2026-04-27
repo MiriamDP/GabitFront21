@@ -39,6 +39,10 @@
   display: none;
 }
 
+.carousel-dots{
+  display: none;
+}
+
 @media (max-width: 1000px) {
   .content-grid {
     display: none;
@@ -49,23 +53,51 @@
     margin-top: 1rem;
   }
 
-  .mobile-carousel {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    gap: 1rem;
-    padding: 1rem;
-  }
+.mobile-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  gap: 0;
+}
 
-  .carousel-item {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    background: #E8EFEF;
-    border-radius: 24px;
-    padding: 1rem;
-    /* scroll-snap-stop: always; */
-  }
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.carousel-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94A3B8;
+  transition: all 0.2s ease;
+}
+
+.carousel-dots span.active {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--primary-color);
+}
+
+.carousel-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* ocultar scrollbar */
+.mobile-carousel::-webkit-scrollbar {
+  display: none;
+}
+.mobile-carousel {
+  scrollbar-width: none;
+}
 
   .levels-sidebar {
     order: 2;
