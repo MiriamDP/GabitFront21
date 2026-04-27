@@ -6,10 +6,11 @@
     </span>
     
     <span class="mission-points">
-      <!-- <lucide-icon name="Star" [size]="16"></lucide-icon> -->
+      <svg lucideStar></svg>
       {{ mission().points }} XP
     </span>
   </div>
+  
   <div class="mission-body">
     <p class="mission-description">{{ mission().description }}</p>
   </div>
@@ -20,14 +21,14 @@
           <button  
             class="btn-complete"
             (click)="onCompleteMission()">
-            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            <svg lucideCheck></svg>
             Marcar como completada
           </button>
       }
   
       @if (mission().completed) {
           <div class="completed-badge">
-            <!-- <lucide-icon name="CircleCheck" [size]="20"></lucide-icon> -->
+            <svg lucideCheckCheck></svg>
             <span>¡Completada!</span>
             @if (mission().completed_at) {
                 <span class="completion-date">

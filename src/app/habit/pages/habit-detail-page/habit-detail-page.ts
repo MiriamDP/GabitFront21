@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { HabitDescription } from "../../components/habit-description/habit-description";
 import { HabitLevels } from "../../components/habit-levels/habit-levels";
 import { HabitLevelProgress } from '../../components/habit-level-progress/habit-level-progress';
@@ -30,6 +30,8 @@ export class HabitDetailPage {
   currentLevel=this.habitProgresSvc.currentLevel;
   achievements=this.habitProgresSvc.achievements;
   leaveBtn=signal(true);
+  @ViewChild('carousel') carousel!:ElementRef<HTMLDivElement>;
+  activeIndex=0;
 
   habitResource=rxResource({
     params:()=>{
@@ -83,5 +85,12 @@ export class HabitDetailPage {
   restartHabit(id:number){
     this.habitSvc.restartHabit(id).subscribe(
       ()=>this.habitResource.reload())
+  }
+
+  onScroll(){
+    const element=this.carousel.nativeElement;
+    const scrollLeft=element.scrollLeft;
+    const width=element.clientWidth;
+    this.activeIndex=Math.round(scrollLeft/width);
   }
 }

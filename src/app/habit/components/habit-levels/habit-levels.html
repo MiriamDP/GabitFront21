@@ -1,11 +1,18 @@
-<div class="levels-container">
+<div class="levels-container" [class.open]="isOpen">
     
-  <div class="levels-header">
-    <h2 class="levels-title">Niveles</h2>
-    <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
+  <div class="levels-header" (click)="toggleLevels()">
+    <h2 class="levels-title">Niveles
+
+      @if(!isOpen){
+        <svg lucideChevronDown class="chevron"></svg>
+      }@else{
+        <svg lucideChevronUp class="chevron"></svg>
+      }
+    </h2>
+      <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
   </div>
 
-  <div class="levels-list">
+  <div class="levels-list" [class.open]="isOpen">
     @for (level of levels(); track level.idLevel) {
         <div class="level-item" [ngClass]="{
             'locked': !isLevelUnlocked(level),
@@ -21,10 +28,7 @@
                   [class.completed]="level.completed"
                   [class.locked]="!isLevelUnlocked(level)"
                   [class.current]="isCurrentLevel(level)">
-              <!-- <lucide-icon 
-                [name]="getLevelStatusIcon(level)" 
-                [size]="12">
-              </lucide-icon> -->
+                  <svg [lucideIcon]="getLevelStatusIcon(level)" [size]="12"></svg>
             </span>
           </div>
     
@@ -43,24 +47,24 @@
     }
   </div>
 
-  <div class="levels-footer">
+  <div class="levels-footer" [class.open]="isOpen">
     <div class="legend-item">
       <span class="legend-icon completed">
-        <!-- <lucide-icon name="Check" [size]="12"></lucide-icon> -->
+        <svg lucideCheck [size]="12"></svg>
       </span>
       <span class="legend-text">Completado</span>
     </div>
 
     <div class="legend-item">
       <span class="legend-icon current">
-        <!-- <lucide-icon name="Zap" [size]="12"></lucide-icon> -->
+        <svg lucideZap [size]="12"></svg>
       </span>
       <span class="legend-text">Nivel actual</span>
     </div>
 
     <div class="legend-item">
       <span class="legend-icon locked">
-        <!-- <lucide-icon name="Lock" [size]="12"></lucide-icon> -->
+        <svg lucideLock [size]="12"></svg>
       </span>
       <span class="legend-text">Bloqueado</span>
     </div>
