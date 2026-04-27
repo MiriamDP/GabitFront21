@@ -11,12 +11,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map, tap } from 'rxjs';
 import { SearchBar } from "@shared/components/search-bar/search-bar";
 import { Params } from '@shared/interfaces/params';
+import { LucideFunnel, LucideSlidersVertical } from "@lucide/angular";
+import { FilterSidePanel } from '@shared/components/filter-side-panel/filter-side-panel';
+import { Filter } from '@shared/interfaces/filter';
 
 @Component({
   selector: 'app-community-page',
-  imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState, Pagination, SearchBar],
+  imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState, Pagination, SearchBar, LucideSlidersVertical, FilterSidePanel],
   templateUrl: './community-page.html',
-  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
+  styleUrls: ['./community-page.css','../../../shared/styles/page-style-layout.css'] 
 
 })
 export class CommunityPage {
@@ -24,17 +27,32 @@ export class CommunityPage {
   private habitSvc=inject(HabitService);
   private router=inject(Router);
   private activatedRoute=inject(ActivatedRoute);
-  currentPage = toSignal(this.activatedRoute.queryParamMap.pipe(
+  currentPageParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params=>(params.get('page')? +params.get('page')!:1)),
     map(page => isNaN(page)?1:page),
     ),{
       initialValue: 1
     });
+  searchUrlParam = toSignal(this.activatedRoute.queryParamMap.pipe(
+    map(params=>(params.get('search')??''))
+    ),{
+      initialValue: ''
+    });
+    filters=signal<Filter>({});
+  categoriesUrlParam = toSignal(this.activatedRoute.queryParamMap.pipe(
+    map(params=>{const categories=params.getAll('categories');
+      return categories.map(Number);
+    }),
+    tap(resp=>this.filters.set({categories:resp }))
+    ),{
+      initialValue: []
+    });
   search=signal('');
   totalPages=signal(0);
+  showFilter=signal(false);
 
   habitsResource=rxResource({
-    params:()=>({page: this.currentPage(), search: this.search()}),
+    params:()=>({page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? []}),
 
     stream: ({params})=>{return this.habitSvc.getAllPublicHabits(params).pipe(
       tap(resp=>this.totalPages.set(resp.pages))
@@ -46,6 +64,9 @@ export class CommunityPage {
     if(this.search()!==''){
       params={...params,search: this.search()};
     }
+    if(this.filters()?.categories?.length!==0){
+      params={...params,categories: this.filters()?.categories};
+    }
     this.router.navigate([],{
       queryParams:params,
     });
@@ -55,6 +76,17 @@ export class CommunityPage {
   searchFilter(search: string){
     this.search.set(search);
     this.totalPages.set(0);
+    this.onPageChange(1);
+  }
+
+  toggleFilter(){
+    this.showFilter.set(!this.showFilter());
+  }
+
+  filtersSelected(filters: Filter){
+    this.filters.set(filters);
+    this.totalPages.set(0);
+    console.log('Vamos a llamar a onPageChange');
     this.onPageChange(1);
   }
 }

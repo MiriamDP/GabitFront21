@@ -1,0 +1,23 @@
+@if (open()) {
+    <div class="overlay" (click)="close()">
+    </div>
+}
+<aside class="side-panel" [class.open]="open()">
+    <div class="side-panel__header">
+        <h1>Filtros</h1>
+        <svg lucideSquareX [size]="32" (click)="close()" class="close"></svg>
+    </div>
+    <div class="filter-section">
+        <h2>Categorias</h2>
+        @if (categoriesResource.hasValue()) {
+            @for (category of categoriesResource.value(); track category.idCategory) {
+                <div class="checkbox-input">
+                    <input type="checkbox" [value]="category.idCategory" (change)="onCategoryChange($event)" [checked]="selectedCategories.includes(category.idCategory)">
+                    <label><svg [lucideIcon]="category.icon" [size]="16"></svg> {{category.name}}</label>
+                </div>
+            }
+        }
+    </div>
+    <button (click)="apply()">Aplicar filtros</button>
+
+</aside>

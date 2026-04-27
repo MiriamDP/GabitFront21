@@ -1,7 +1,13 @@
 <h1>Encuentra tu próximo hábito</h1>
-<app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
-@if (search()) {
-    <p>Mostrando resultados para {{search()}}</p>
+<div class="filter-nav">
+    <app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
+    <span class="filter-text" (click)="toggleFilter()">
+        <svg lucideSlidersVertical></svg>
+        Filtros
+    </span>
+</div>
+@if (searchUrlParam()) {
+    <p>Mostrando resultados para {{searchUrlParam()}}</p>
 }
 <section class="content">
     <div class="full">
@@ -23,4 +29,7 @@
         }
     }
 </section>
-<app-pagination [pages]="totalPages()" [currentPage]="currentPage()" (pageChange)="onPageChange($event)"></app-pagination>
+<app-pagination [pages]="totalPages()" [currentPage]="currentPageParam()" (pageChange)="onPageChange($event)"></app-pagination>
+@if (showFilter()) {
+    <app-filter-side-panel [open]="showFilter()" (closePanel)="showFilter.set(false)" (filters)="filtersSelected($event)" [filtersSeleted]="filters()"></app-filter-side-panel>
+}

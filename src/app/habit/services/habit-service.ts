@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
@@ -54,8 +54,16 @@ export class HabitService {
 
   getAllPublicHabits(params: Params)
   {
-    const {page=1, search=''}=params;
-    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params:{page, search} }).pipe(
+    const {page=1, search='', categories=[]}=params;
+
+    let httpParams=new HttpParams().set('page', page).set('search',search);
+
+    categories.forEach((c:number)=>{
+      httpParams=httpParams.append('categories',c);
+    })
+
+
+    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params:httpParams }).pipe(
       tap(resp=>console.log('Datos del backend: ',resp)),
       map(resp=>({habits: resp.data, pages: resp.meta.last_page})),
       tap(resp=>{

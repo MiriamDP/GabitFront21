@@ -15,3 +15,10 @@
   flex-direction: column;
   gap: 2rem;
 }
+
+@media(max-width:1000px){
+  .content-grid{
+    display: flex;
+    flex-direction: column;
+  }
+}
