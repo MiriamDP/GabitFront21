@@ -1,11 +1,18 @@
 <div class="levels-container">
     
-  <div class="levels-header">
-    <h2 class="levels-title">Niveles</h2>
-    <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
+  <div class="levels-header" (click)="toggleLevels()">
+    <h2 class="levels-title">Niveles
+
+      @if(!isOpen){
+        <svg lucideChevronDown class="chevron"></svg>
+      }@else{
+        <svg lucideChevronUp class="chevron"></svg>
+      }
+    </h2>
+      <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
   </div>
 
-  <div class="levels-list">
+  <div class="levels-list" [class.open]="isOpen">
     @for (level of levels(); track level.idLevel) {
         <div class="level-item" [ngClass]="{
             'locked': !isLevelUnlocked(level),

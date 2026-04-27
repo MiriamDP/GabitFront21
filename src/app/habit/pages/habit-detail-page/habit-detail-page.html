@@ -19,6 +19,18 @@
                 <app-missions-level (showAchievement)="openAchievementModal($event)"></app-missions-level>
             </main>
         </div>
+
+        <div class="mobile-carousel">
+            <section class=carousel-item>
+                <app-habit-levels></app-habit-levels>
+            </section>
+            <section class=carousel-item>
+                <app-habit-level-progress></app-habit-level-progress>
+            </section>
+        </div>
+        <div class="mobile-missions">
+            <app-missions-level (showAchievement)="openAchievementModal($event)"></app-missions-level>
+        </div>
     }
 
     @if (showModal()) {

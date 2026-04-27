@@ -1,21 +1,24 @@
 <div class="level-detail-card">
 
-  <div class="level-header">
+  <div class="level-header" (click)="toggleInfo()">
     <span class="level-badge" [class.completed]="isLevelCompleted()">
-      <!-- <lucide-icon 
-        [name]="isLevelCompleted ? 'CircleCheck' : 'Target'" 
-        [size]="18">
-      </lucide-icon> -->
+      <svg [lucideIcon]="isLevelCompleted()?icons.check:icons.target"></svg>
       <span class="badge-text">Nivel {{ level().levelNumber }}</span>
     </span>
 
-    <h2 class="level-title">{{ level().name }}</h2>
+    <h2 class="level-title">{{ level().name }}
+      @if(!isOpen){
+        <svg lucideChevronDown class="chevron"></svg>
+      }@else{
+        <svg lucideChevronUp class="chevron"></svg>
+      }
+    </h2>
   </div>
 
-  <div class="level-stats">
+  <div class="level-stats" [class.open]="isOpen">
     <div class="stat-item">
       <div class="stat-icon points">
-        <!-- <lucide-icon name="Star" [size]="24"></lucide-icon> -->
+        <svg lucideStar [size]="24"></svg>
       </div>
       <div class="stat-content">
         <span class="stat-label">Puntos ganados</span>
@@ -29,7 +32,7 @@
     </div>
     <div class="stat-item">
       <div class="stat-icon missions" [style.background]="habitColor">
-        <!-- <lucide-icon name="ListChecks" [size]="24"></lucide-icon> -->
+        <svg lucideListChecks [size]="24"></svg>
       </div>
       <div class="stat-content">
         <span class="stat-label">Misiones</span>
@@ -59,11 +62,6 @@
   <div 
     class="status-message" 
     [class]="levelStatus()">
-    <!-- <lucide-icon 
-      [name]="statusIcon" 
-      [size]="20" 
-      class="status-icon">
-    </lucide-icon> -->
     <span class="status-text">{{ statusMessage() }}</span>
   </div>
 </div>

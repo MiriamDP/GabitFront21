@@ -4,38 +4,6 @@
   padding: 2rem;
 }
 
-.loading-state,
-.error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  gap: 1.5rem;
-}
-
-.loading-state p,
-.error-state p {
-  font-family: 'Epilogue', sans-serif;
-  font-size: 1.125rem;
-  color: #64748B;
-}
-
-.spinner {
-  width: 48px;
-  height: 48px;
-  border: 4px solid #D4E6F2;
-  border-top-color: #05576B;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to { 
-    transform: rotate(360deg); 
-  }
-}
-
 .content-grid {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -67,9 +35,36 @@
   transform: translateY(-2px);
 }
 
-@media (max-width: 768px) {
+.mobile-carousel, .mobile-missions{
+  display: none;
+}
+
+@media (max-width: 1000px) {
   .content-grid {
-    grid-template-columns: 1fr;
+    display: none;
+  }
+
+  .mobile-missions{
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .mobile-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .carousel-item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    background: #E8EFEF;
+    border-radius: 24px;
+    padding: 1rem;
+    /* scroll-snap-stop: always; */
   }
 
   .levels-sidebar {
