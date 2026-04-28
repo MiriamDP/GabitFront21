@@ -2,6 +2,7 @@
   <div class="missions-header">
     <h2 class="missions-title">Misiones</h2>
     <span class="missions-count">{{ completedMissions() }} / {{ totalMissions() }}</span>
+    <span (click)="openModal()"><svg lucideEdit></svg>Editar</span>
   </div>
 <div class="missions-grid">
     @for (mission of missions(); track mission.idMission) {

@@ -165,4 +165,13 @@ export class HabitService {
   suscribeTo(id: number){
     return this.http.get(`${baseUrl}/suscribe/${id}`);
   }
+
+  editHabitGeneralInfo(habit: Habit, id: number){
+    return this.http.patch<ApiResponse<any>>(`${baseUrl}/${id}/edit-info`,habit).pipe(
+      tap(()=>{
+        this.suscribedHabitsCache.set([]);
+        this.getUserHabits().subscribe();
+      })
+    );
+  }
 }
