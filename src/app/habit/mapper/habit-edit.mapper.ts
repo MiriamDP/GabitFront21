@@ -42,4 +42,20 @@ export class HabitEditMapper{
             levels: levels
         }
     }
+
+    static levelsToEditRequest(levelsForm: FormArray){
+        let levels=levelsForm.controls;
+        let levelsRequest=[];
+        for(let i=0;i<levels.length;i++){
+            const actualLevel=levels.at(i);
+            levelsRequest.push({
+                idLevel: actualLevel?.get('idLevel')?.value??null,
+                name: actualLevel?.get('name')?.value,
+                description: actualLevel?.get('description')?.value,
+                levelNumber: i+1
+            });
+        }
+
+        return levelsRequest;
+    }
 }

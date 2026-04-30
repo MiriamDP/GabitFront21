@@ -18,7 +18,15 @@ export class LevelMissionService {
     return this.http.get<ApiResponse<Level[]>>(`${baseUrl}/${id}/levels-missions`).pipe(map(resp=>resp.data),tap(resp=>this.levelsMissionsCache.set(resp)));
   }
 
-  editMissions(data:any, id: number):Observable<any>{
-    return this.http.patch(`${baseUrl}/${id}/edit-missions`,data);
+  getAllLevels(id:number):Observable<Level[]>{
+    return this.http.get<ApiResponse<Level[]>>(`${baseUrl}/${id}/levels`).pipe(map(resp=>resp.data));
+  }
+
+  editMissions(data:any, idHabit: number):Observable<any>{
+    return this.http.patch(`${baseUrl}/${idHabit}/edit-missions`,data);
+  }
+
+  editLevels(data:any, idHabit:number):Observable<any>{
+    return this.http.patch(`${baseUrl}/${idHabit}/edit-levels`,data);
   }
 }

@@ -50,7 +50,7 @@ export class EditMissionsHabit {
 						}));
 
 						this.missionsForm.push(this.fb.array([])); //añadidmos el array de misiones del nivel al array de misiones
-						level.missions.forEach(mission=>{
+						level.missions!.forEach(mission=>{
 							(this.missionsForm.at(-1) as FormArray).push(this.fb.group({
 								idMission:[mission.idMission],
 								description: [mission.description, [Validators.required, Validators.minLength(5)]],
@@ -118,6 +118,7 @@ export class EditMissionsHabit {
 			this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({ 
 			  next:()=>{
 			    this.submit.emit(true);
+				this.close.emit(true);
 			    console.log('Se ha actualizado correctamente');
 			  },
 			  error:(err)=>{

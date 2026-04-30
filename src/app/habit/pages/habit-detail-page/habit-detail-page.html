@@ -12,7 +12,7 @@
         <app-habit-description [habit]="habitResource.value()!" [leaveButton]="leaveBtn()" (leave)="leaveHabit($event)" (restart)="restartHabit($event)" (openModal)="showModalEdit.set($event)"></app-habit-description>
         <div class="content-grid">
             <aside class="levels-sidebar">
-                <app-habit-levels></app-habit-levels>
+                <app-habit-levels (open)="showModalEdit.set($event)"></app-habit-levels>
             </aside>
             <main class="main-content">
                 <app-habit-level-progress></app-habit-level-progress>
@@ -22,7 +22,7 @@
 
         <div class="mobile-carousel" #carousel (scroll)="onScroll()">
             <section class=carousel-item>
-                <app-habit-levels></app-habit-levels>
+                <app-habit-levels (open)="showModalEdit.set($event)"></app-habit-levels>
             </section>
             <section class=carousel-item>
                 <app-habit-level-progress></app-habit-level-progress>
@@ -52,6 +52,14 @@
     }@else if(showModalEdit()===3){
         @if (habitResource.hasValue()) {
             <app-edit-missions-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-missions-habit>
+        }
+    }@else if (showModalEdit()===2) {
+        
+    }
+    
+    @switch (showModalEdit()) {
+        @case (2) {
+            <app-edit-level-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-level-habit>
         }
     }
     

@@ -32,6 +32,7 @@ export interface Level {
   levelNumber: number;
   name: string;
   completed: boolean;
+  description?: string,
   missions: Mission[];
 }
 
