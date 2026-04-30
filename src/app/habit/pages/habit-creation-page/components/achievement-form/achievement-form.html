@@ -27,6 +27,7 @@
 
                             @if (openIcons()===$index) {
                                 <div class="icon-grid">
+                                    <div class="close-icon"><svg lucideX (click)="openIcons.set(null)"></svg></div>
                                     @for (icon of icons; track icon.key) {
                                         <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key">
                                             <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
