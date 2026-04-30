@@ -1,78 +1,130 @@
+import { JsonPipe, Plural } from '@angular/common';
 import { Component, effect, inject, input, output } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideDynamicIcon } from '@lucide/angular';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon, LucideCircleMinus, LucideCirclePlus } from '@lucide/angular';
 import { ErrorMessageInput } from '@shared/components/error-message-input/error-message-input';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { AVAILABLE_COLORS } from '@shared/interfaces/available-colors';
+import { PluralPipe } from '@shared/pipes/plural-pipe';
+import { allLevelsHaveMissionValidator } from '@shared/validators/allLevelsHaveMission.validator copy';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
-import { of } from 'rxjs';
-import { HabitDetail, Habit } from 'src/app/habit/interfaces/habit';
+import { of, tap } from 'rxjs';
+import { HabitDetail, Habit, Level } from 'src/app/habit/interfaces/habit';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 import { HabitService } from 'src/app/habit/services/habit-service';
+import { LevelMissionService } from 'src/app/habit/services/level-mission-service';
 
 @Component({
-  selector: 'app-edit-missions-habit',
-  imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule],
-  templateUrl: './edit-missions-habit.html',
-  styleUrl: './edit-missions-habit.css',
+	selector: 'app-edit-missions-habit',
+	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe],
+	templateUrl: './edit-missions-habit.html',
+	styleUrls: ['./edit-missions-habit.css','../../../../shared/styles/forms.css'],
 })
 export class EditMissionsHabit {
-private habitSvc=inject(HabitService);
-  private fb=inject(FormBuilder);
-  habit=input.required<HabitDetail|Habit>();
-  close = output<boolean>();
-  submit=output<boolean>();
-  availableColors=AVAILABLE_COLORS;
-  id!:number;
+	private habitSvc = inject(HabitService);
+	private fb = inject(FormBuilder);
+	private levelSvc = inject(LevelMissionService);
+	habit = input.required<HabitDetail | Habit>();
+	levels!: Level[];
+	close = output<boolean>();
+	submit = output<boolean>();
+	id!: number;
+	expandedLevels: boolean[] = [];
+	levelDetails: FormArray = this.fb.array([]);
+	missionsForm: FormArray = this.fb.array([], allLevelsHaveMissionValidator);
+	activeLevelIndex:number=-1;
 
-  initEffect=effect(()=>{
-    const habit=this.habit();
-    this.generalInfoForm.patchValue({
-      name: habit.name,
-      description: habit.description,
-      category: habit.category?.idCategory??0,
-      color: habit.color,
-      isPublic: habit.visibility
-    })
-    this.id=habit.idHabit;
-  });
+	levelsResource = rxResource({
+		params: () => ({ idHabit: this.habit().idHabit }),
+		stream: ({ params }) => {
+			return this.levelSvc.getAllLevelsAndMissions(params.idHabit).pipe(
+				tap(resp => {
 
-  generalInfoForm=this.fb.group({
-    name:['',[Validators.required,Validators.minLength(3),Validators.maxLength(50)]],
-    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
-    category: [0, [Validators.required]],
-    color: ['#3B82F6', [Validators.required, inArrayValidator(this.availableColors)]],
-    isPublic: [false]
-  })
+					//creamos los form group
+					resp.forEach(level => {
+						this.levelDetails.push(this.fb.group({
+							idLevel:[level.idLevel],
+							name: [level.name],
+							levelNumber: [level.levelNumber],
+						}));
 
-  categoriesResource=rxResource({
-    stream:()=>{
-      if(this.habitSvc.categoriesCache().length===0){
-        return this.habitSvc.getCategories();
-      }else{
-        return of(this.habitSvc.categoriesCache());
-      }
-    }
-  });
+						this.missionsForm.push(this.fb.array([])); //añadidmos el array de misiones del nivel al array de misiones
+						level.missions.forEach(mission=>{
+							(this.missionsForm.at(-1) as FormArray).push(this.fb.group({
+								idMission:[mission.idMission],
+								description: [mission.description, [Validators.required, Validators.minLength(5)]],
+								points: [mission.points, [Validators.required, Validators.min(1)]],
+							}))
+						})
 
-  onClose(): void {
-    this.close.emit(true);
-  }
+					});
 
-  onSubmit(){
-    this.generalInfoForm.markAllAsTouched();
-    if(this.generalInfoForm.valid){
-      let habitEdited=HabitEditMapper.habitFormToHabitEditRequest(this.generalInfoForm, this.id);
-      this.habitSvc.editHabitGeneralInfo(habitEdited, this.id).subscribe({
-        next:()=>{
-          this.submit.emit(true);
-          console.log('Se ha actualizado correctamente');
-        },
-        error:()=>{
-          console.log('Ha ocurrido un error')
-        }
-      })
-    }
-  }
+
+
+				})
+			)
+		}
+	})
+
+	get levelFormGroups(): FormGroup[] {
+		return this.levelDetails.controls as FormGroup[];
+	}
+
+	getMissionsInALevel(levelIndex: number): number {
+		return (this.missionsForm.at(levelIndex) as FormArray).length
+	}
+
+	getMissionsLevelArray(levelIndex: number): FormArray {
+		return this.missionsForm.at(levelIndex) as FormArray
+	}
+	getMissionsLevelArrayFormGroup(levelIndex: number): FormGroup[] {
+		return (this.missionsForm.at(levelIndex) as FormArray).controls as FormGroup[]
+	}
+
+	addMission(levelIndex: number) {
+		const missionArrayLevel = this.missionsForm.at(levelIndex) as FormArray;
+		missionArrayLevel.push(this.createMissionFormGroup());
+		this.expandedLevels[levelIndex] = true;
+	}
+
+	createMissionFormGroup(): FormGroup {
+		return this.fb.group({
+			idHabit:[null],
+			description: ['', [Validators.required, Validators.minLength(5)]],
+			points: [10, [Validators.required, Validators.min(1)]],
+		})
+	}
+
+	removeMission(levelIndex: number, missionIndex: number) {
+		const missionsArray = this.getMissionsLevelArray(levelIndex);
+		missionsArray.removeAt(missionIndex);
+	}
+
+
+	onClose() {
+		this.close.emit(true);
+	}
+
+	toggleOpenLevel(levelIndex: number){
+		this.activeLevelIndex=levelIndex;
+	}
+
+	onSubmit() {
+		this.missionsForm.markAllAsTouched();
+		if (this.missionsForm.valid) {
+			let missionsEdited=HabitEditMapper.missionLevelToEditRequest(this.missionsForm, this.levelDetails, this.habit().idHabit);
+			console.log(missionsEdited);
+			this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({ 
+			  next:()=>{
+			    this.submit.emit(true);
+			    console.log('Se ha actualizado correctamente');
+			  },
+			  error:(err)=>{
+			    console.error('Ha ocurrido un error');
+				console.error(err);
+			  }
+			})
+		}
+	}
 }
