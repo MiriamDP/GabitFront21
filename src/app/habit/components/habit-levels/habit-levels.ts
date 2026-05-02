@@ -41,10 +41,6 @@ export class HabitLevels {
     return this.habitProgressSvc.getLevelProgress(level);
   }
 
-  toggleLevels(){
-    this.isOpen=!this.isOpen;
-  }
-
   getLevelStatusIcon(level: Level){
     if(level.completed){
       return LucideCheck;
