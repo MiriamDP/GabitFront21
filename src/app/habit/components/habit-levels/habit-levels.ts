@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, inject, Input, input, output, signal } from '@angular/core';
 import { HabitDetail, Level } from '../../interfaces/habit';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { DecimalPipe, NgClass } from '@angular/common';
@@ -13,6 +13,7 @@ import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock,
 })
 export class HabitLevels {
   private habitProgressSvc=inject(HabitProgressService);
+  @Input() isOwner=false;
   levels=this.habitProgressSvc.levels;
   currentLevel=this.habitProgressSvc.currentLevel;
   levelSelected=output<Level>();

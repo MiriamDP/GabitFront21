@@ -1,5 +1,11 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()">
+        @if (levelsResource.isLoading()) {
+            <app-load-spinner message="Cargando misiones..."></app-load-spinner>
+        }
+        @if(levelsResource.error()){
+            <app-error-state></app-error-state>
+        }
 
         @if (levelsResource.hasValue()) {
             @for (level of levelFormGroups; track $index; let levelIndex=$index) {
@@ -62,9 +68,11 @@
                     
                 </div>
             }
-            <button (click)="onSubmit()">Guardar cambios</button>
+            <button (click)="onSubmit()" class="save">Guardar cambios</button>
             @if (missionsForm.invalid) {
-                <p>Hay algún campo invalido. Compruebe que todos los niveles tienen al menos una mision y que todas las misiones tienen puntos y descripcion</p>
+                <div class="error-box">
+                    <p>Hay algún campo invalido. Compruebe que todos los niveles tienen al menos una misión y que todas las misiones tienen puntos y descripción añadidas</p>
+                </div>
             }
 
         }

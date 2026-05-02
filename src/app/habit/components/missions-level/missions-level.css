@@ -64,9 +64,38 @@
   font-weight: 600;
   margin: 0;
 }
+.right-side{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+
+  .missions-count{
+    width: fit-content;
+  }
+}
+
+.edit{
+  color: var(--primary-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.edit:hover{
+  color: var(--primary-color-700);
+}
 
 /* Responsive */
 @media (max-width: 768px) {
+
+  .right-side{
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
   .missions-grid {
     grid-template-columns: 1fr;
   }

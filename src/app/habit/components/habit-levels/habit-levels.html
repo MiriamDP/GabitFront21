@@ -10,7 +10,9 @@
       }
     </h2>
       <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
-      <svg lucideEdit (click)="openEdit()">Editar</svg>
+      @if (isOwner) {
+        <svg class="edit" lucideEdit (click)="openEdit()">Editar</svg>
+      }
   </div>
 
   <div class="levels-list" [class.open]="isOpen">

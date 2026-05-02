@@ -314,6 +314,14 @@
   display: none;
 }
 
+.edit{
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.edit:hover{
+  color: var(--primary-color-700);
+}
 
 /* Responsive */
 @media (max-width: 1000px) {

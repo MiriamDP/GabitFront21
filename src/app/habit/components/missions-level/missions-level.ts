@@ -1,4 +1,4 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject, Input, output } from '@angular/core';
 import { HabitProgressService } from '../../services/habit-progress-service';
 import { MissionCard } from '../mission-card/mission-card';
 import { LucideSquarePen } from "@lucide/angular";
@@ -11,6 +11,7 @@ import { LucideSquarePen } from "@lucide/angular";
 })
 export class MissionsLevel {
   private habitProgressSvc=inject(HabitProgressService);
+  @Input() isOwner=false;
   missions=this.habitProgressSvc.missions;
   completedMissions=computed(()=>this.habitProgressSvc.completedMissions)
   totalMissions=computed(()=>this.habitProgressSvc.totalMissions)

@@ -14,10 +14,11 @@ import { HabitDetail, Habit, Level } from 'src/app/habit/interfaces/habit';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { LevelMissionService } from 'src/app/habit/services/level-mission-service';
+import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
 	selector: 'app-edit-missions-habit',
-	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe],
+	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe, LoadSpinner, ErrorState],
 	templateUrl: './edit-missions-habit.html',
 	styleUrls: ['./edit-missions-habit.css','../../../../shared/styles/forms.css'],
 })

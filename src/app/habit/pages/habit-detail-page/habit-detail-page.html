@@ -12,17 +12,17 @@
         <app-habit-description [habit]="habitResource.value()!" [leaveButton]="leaveBtn()" (leave)="leaveHabit($event)" (restart)="restartHabit($event)" (openModal)="showModalEdit.set($event)"></app-habit-description>
         <div class="content-grid">
             <aside class="levels-sidebar">
-                <app-habit-levels (open)="showModalEdit.set($event)"></app-habit-levels>
+                <app-habit-levels (open)="showModalEdit.set($event)" [isOwner]="habitResource.value()?.owner!"></app-habit-levels>
             </aside>
             <main class="main-content">
                 <app-habit-level-progress></app-habit-level-progress>
-                <app-missions-level (showAchievement)="openAchievementModal($event)" (open)="showModalEdit.set($event)"></app-missions-level>
+                <app-missions-level (showAchievement)="openAchievementModal($event)" (open)="showModalEdit.set($event)" [isOwner]="habitResource.value()?.owner!"></app-missions-level>
             </main>
         </div>
 
         <div class="mobile-carousel" #carousel (scroll)="onScroll()">
             <section class=carousel-item>
-                <app-habit-levels (open)="showModalEdit.set($event)"></app-habit-levels>
+                <app-habit-levels (open)="showModalEdit.set($event)" [isOwner]="habitResource.value()?.owner!"></app-habit-levels>
             </section>
             <section class=carousel-item>
                 <app-habit-level-progress></app-habit-level-progress>
@@ -33,7 +33,7 @@
             <span [class.active]="activeIndex === 1"></span>
         </div>
         <div class="mobile-missions">
-            <app-missions-level (showAchievement)="openAchievementModal($event)" (open)="showModalEdit.set($event)"></app-missions-level>
+            <app-missions-level (showAchievement)="openAchievementModal($event)" (open)="showModalEdit.set($event)" [isOwner]="habitResource.value()?.owner!"></app-missions-level>
         </div>
     }
 
@@ -45,21 +45,16 @@
         <app-achievement-modal [achievements]="achievements()" (close)="closeAchivementModal()"></app-achievement-modal>
     }
 
-    @if(showModalEdit()===1){
-        @if (habitResource.hasValue()) {
-            <app-edit-description-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-description-habit>
-        }
-    }@else if(showModalEdit()===3){
-        @if (habitResource.hasValue()) {
-            <app-edit-missions-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-missions-habit>
-        }
-    }@else if (showModalEdit()===2) {
-        
-    }
     
     @switch (showModalEdit()) {
+        @case (1) {
+            <app-edit-description-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-description-habit>
+        }
         @case (2) {
             <app-edit-level-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-level-habit>
+        }
+        @case(3){
+            <app-edit-missions-habit (close)="showModalEdit.set(0)" [habit]="habitResource.value()!" (submit)="showModalEdit.set(0); habitResource.reload()"></app-edit-missions-habit>
         }
     }
     

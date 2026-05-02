@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { Habit, HabitDetail } from '../../interfaces/habit';
 import { LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen } from "@lucide/angular";
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-habit-description',
-  imports: [RouterLink, LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen ],
+  imports: [RouterLink, LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen, JsonPipe ],
   templateUrl: './habit-description.html',
   styleUrl: './habit-description.css',
 })

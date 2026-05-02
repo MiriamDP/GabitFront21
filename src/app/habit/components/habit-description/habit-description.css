@@ -151,10 +151,27 @@ lucide-icon {
               -8px -8px 16px rgba(255, 255, 255, 0.9);
 }
 
+.edit{
+  justify-self: flex-end;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.edit:hover{
+  color: var(--primary-color-700);
+}
+
 /* Responsive */
 @media (max-width: 1000px) {
   .habit-header {
     padding: 1.5rem;
+  }
+
+  .edit{
+    margin-top: 0.5rem;
   }
 
   .habit-info {
