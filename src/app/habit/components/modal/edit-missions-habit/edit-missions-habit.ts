@@ -2,7 +2,7 @@ import { JsonPipe, Plural } from '@angular/common';
 import { Component, effect, inject, input, output } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideDynamicIcon, LucideCircleMinus, LucideCirclePlus } from '@lucide/angular';
+import { LucideDynamicIcon, LucideCircleMinus, LucideCirclePlus, LucideSquareX } from '@lucide/angular';
 import { ErrorMessageInput } from '@shared/components/error-message-input/error-message-input';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { AVAILABLE_COLORS } from '@shared/interfaces/available-colors';
@@ -18,7 +18,7 @@ import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
 	selector: 'app-edit-missions-habit',
-	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe, LoadSpinner, ErrorState],
+	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe, LoadSpinner, ErrorState, LucideSquareX],
 	templateUrl: './edit-missions-habit.html',
 	styleUrls: ['./edit-missions-habit.css','../../../../shared/styles/forms.css'],
 })

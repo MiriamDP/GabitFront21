@@ -1,5 +1,8 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="close-btn">
+            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+        </div>
         <form [formGroup]="generalInfoForm">
 
                 <div class="form-group">
@@ -9,14 +12,23 @@
                     <app-error-message-input [formGroup]="generalInfoForm" fieldName="name"></app-error-message-input>
                 </div>
                 
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" formControlName="isPublic" class="form-checkbox">
-                        <span class="checkbox-text"><strong>Hacer público</strong> - Otros usuarios podrán ver y usar
-                            este
-                            hábito</span>
-                    </label>
-                </div>
+                @if (!habit().visibility) {
+                    <div class="form-group">
+                        <label for="habitName" class="form-label">Visibilidad</label>
+                        
+                        <label class="checkbox-label">
+                            <input type="checkbox" formControlName="isPublic" class="form-checkbox">
+                            <span class="checkbox-text"><strong>Hacer público</strong> - Otros usuarios podrán ver y usar
+                                este
+                                hábito. Esta acción no se puede deshacer. </span>
+                            </label>
+                        </div>
+                    }@else{
+                    <div class="form-group">
+                        <label for="habitName" class="form-label">Visibilidad. No se puede cambiar a privada</label>
+                        <label class="checkbox-label"><span>Este hábito es público</span></label>
+                    </div>
+                }
 
                 <div class="form-group">
                     <label for="habitDescription" class="form-label">Descripción <span class="required">*</span></label>
