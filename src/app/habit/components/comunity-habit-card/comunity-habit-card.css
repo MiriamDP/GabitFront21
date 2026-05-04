@@ -23,7 +23,7 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-dark);
-  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3), 
+  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3),
               inset -2px -2px 4px rgba(255, 255, 255, 0.6);
 }
 
@@ -35,36 +35,58 @@
   white-space: nowrap;
 }
 
-/* Habit Footer */
+/* Habit Footer: autor + botón en la misma línea */
+.habit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.2rem;
+}
 
-.habit-actions{
+.creation-date {
+  font-family: var(--bodycopy);
+  font-size: 0.8rem;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.habit-actions {
   z-index: 99;
   display: flex;
   justify-content: flex-end;
-  margin-top: 0.2rem;
 
-  button{
+  button {
     padding: 0.5rem;
     border-radius: 1rem;
     color: var(--text-white);
     border: none;
     background-color: var(--primary-color);
     cursor: pointer;
-    box-shadow: 6px 6px 12px var(--shadow-dark), 
+    box-shadow: 6px 6px 12px var(--shadow-dark),
                 -6px -6px 12px var(--shadow-light);
     transition: all 0.2s ease;
     font-family: 'Epilogue', sans-serif;
 
-    &:hover{
+    &:hover {
       background-color: var(--button-hover);
       transform: translateY(-0.2rem);
     }
   }
-
 }
 
 @media (max-width: 768px) {
   .section-title { font-size: 1.5rem; }
   .habit-card { border-radius: 20px; padding: 1.5rem; }
   .habit-name { font-size: 1.3rem; }
+
+  .habit-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .habit-actions {
+    justify-content: flex-end;
+  }
 }

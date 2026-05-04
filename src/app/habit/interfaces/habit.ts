@@ -17,11 +17,13 @@ export interface Habit {
     updated_at?: string;
 }
 
-export interface HabitPublic extends Habit{
+export interface HabitPublic extends Habit {
     levels: Level[];
+    userHasLiked?: boolean;
+    likesCount?: number;
 }
 
-export interface HabitDetail extends Habit{
+export interface HabitDetail extends Habit {
     current_level: number;
     levels: Level[];
     subscription: Subscription;
@@ -29,22 +31,22 @@ export interface HabitDetail extends Habit{
 
 export interface Level {
     idLevel: number;
-  levelNumber: number;
-  name: string;
-  completed: boolean;
-  missions: Mission[];
+    levelNumber: number;
+    name: string;
+    completed: boolean;
+    missions: Mission[];
 }
 
 export interface Subscription {
     started_at: string;
-    leave_date?:string;
-    completed_at?:string;
+    leave_date?: string;
+    completed_at?: string;
     days_active: number;
 
 }
 
-export interface HabitLibrary extends Habit{
-    leave_date: Date|null|string,
-    completed_at:Date|null|string,
+export interface HabitLibrary extends Habit {
+    leave_date: Date | null | string,
+    completed_at: Date | null | string,
     is_owner?: boolean,
 }

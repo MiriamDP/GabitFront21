@@ -20,7 +20,12 @@
         </div>
     </div>
 
-    <div class="habit-actions">
-        <button class="delete" [routerLink]="['/my-gabit/community',habit().idHabit]">Ver más</button>
+    <div class="habit-footer">
+        @if (habit().creator) {
+            <span class="creation-date">Creador: {{ habit().creator!.username }}</span>
+        }
+        <div class="habit-actions">
+            <button class="delete" [routerLink]="['/my-gabit/community',habit().idHabit]">Ver más</button>
+        </div>
     </div>
 </div>

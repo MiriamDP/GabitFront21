@@ -7,18 +7,32 @@ import { authInterceptor } from '@shared/interceptors/auth.interceptor';
 import { provideHttpClient } from '@angular/common/http';
 import localeEs from '@angular/common/locales/es';
 import { registerLocaleData } from '@angular/common';
-import { provideLucideIcons, LucideAirVent, LucideAlarmClock, LucideFile, LucideSquareX } from '@lucide/angular';
-
+import {
+  provideLucideIcons,
+  LucideAirVent,
+  LucideAlarmClock,
+  LucideFile,
+  LucideSquareX,
+  LucideHeart,       
+  LucideMessageCircle, 
+  LucideSend,         
+  LucideTrash2,       
+} from '@lucide/angular';
 registerLocaleData(localeEs);
-
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideLucideIcons(LucideSquareX),
+    provideLucideIcons(
+      LucideSquareX,
+      LucideHeart,
+      LucideMessageCircle,
+      LucideSend,
+      LucideTrash2,
+    ),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
-    { provide: LOCALE_ID, useValue:'es-ES'}
+    { provide: LOCALE_ID, useValue: 'es-ES' }
   ]
 };
 
