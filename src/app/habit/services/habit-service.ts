@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiResponse } from '@shared/interfaces/api-response';
 import { map, Observable, of, tap } from 'rxjs';
@@ -10,6 +10,9 @@ import { User } from '@auth/interfaces/user';
 import { Category, CategoryResponse } from '../interfaces/category';
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 import { HabitCreationRequest } from '../interfaces/habit-creation-request';
+import { ApiPaginatedResponse } from '@shared/interfaces/api-paginated-response';
+import { HabitPaginated } from '../interfaces/habit-paginated';
+import { Params } from '@shared/interfaces/params';
 
 const baseUrl=`${environment.baseUrl}/habits`;
 const baseUrl2=`${environment.baseUrl}`;
@@ -49,12 +52,22 @@ export class HabitService {
     );
   }
 
-  getAllPublicHabits()
+  getAllPublicHabits(params: Params)
   {
-    return this.http.get<ApiResponse<Habit[]>>(`${baseUrl}/public`).pipe(
-      map(resp=>resp.data),
+    const {page=1, search='', categories=[]}=params;
+
+    let httpParams=new HttpParams().set('page', page).set('search',search);
+
+    categories.forEach((c:number)=>{
+      httpParams=httpParams.append('categories',c);
+    })
+
+
+    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params:httpParams }).pipe(
+      tap(resp=>console.log('Datos del backend: ',resp)),
+      map(resp=>({habits: resp.data, pages: resp.meta.last_page})),
       tap(resp=>{
-        console.log(resp);
+        console.log('Datos transformados',resp);
       }
       ),
       

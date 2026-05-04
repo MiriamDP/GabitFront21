@@ -50,6 +50,12 @@
   box-shadow: 4px 4px 8px rgba(5, 87, 107, 0.3);
 }
 
+@media(max-width:1000px){
+  .content-grid{
+    display: flex;
+    flex-direction: column;
+  }
+}
 .level-title {
   font-family: var(--bodycopy);
   font-size: 1.75rem;
