@@ -35,13 +35,45 @@
   white-space: nowrap;
 }
 
-/* Habit Footer: autor + botón en la misma línea */
+/* Habit Footer: stats sociales + botón en la misma línea */
 .habit-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   margin-top: 0.2rem;
+}
+
+/* Stats sociales: likes y comentarios */
+.social-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--bodycopy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.social-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El corazón en su color rosita-rojizo, el mensaje en gris */
+.social-stat:first-child .social-icon {
+  color: #e11d48;
 }
 
 .creation-date {
@@ -84,6 +116,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;
+  }
+
+  .social-stats {
+    justify-content: center;
   }
 
   .habit-actions {
