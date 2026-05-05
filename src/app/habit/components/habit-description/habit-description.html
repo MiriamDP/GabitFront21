@@ -43,4 +43,10 @@
       }
     </div>
   </div>
+  @if (habit().owner) {
+    <div class="edit" (click)="openEdit()">
+      <svg lucideEdit></svg>
+      <span>Editar</span>
+    </div>
+  }
 </div>

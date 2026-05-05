@@ -1,22 +1,24 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, Input, input, output, signal } from '@angular/core';
 import { HabitDetail, Level } from '../../interfaces/habit';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { DecimalPipe, NgClass } from '@angular/common';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon } from "@lucide/angular";
+import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-levels',
-  imports: [PluralPipe, NgClass, DecimalPipe, LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon],
+  imports: [PluralPipe, NgClass, DecimalPipe, LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen],
   templateUrl: './habit-levels.html',
   styleUrl: './habit-levels.css',
 })
 export class HabitLevels {
   private habitProgressSvc=inject(HabitProgressService);
+  @Input() isOwner=false;
   levels=this.habitProgressSvc.levels;
   currentLevel=this.habitProgressSvc.currentLevel;
   levelSelected=output<Level>();
   isOpen=false;
+  open=output<number>();
 
   isLevelUnlocked(level: Level):boolean{
     return this.habitProgressSvc.isLevelUnlocked(level);
@@ -39,10 +41,6 @@ export class HabitLevels {
     return this.habitProgressSvc.getLevelProgress(level);
   }
 
-  toggleLevels(){
-    this.isOpen=!this.isOpen;
-  }
-
   getLevelStatusIcon(level: Level){
     if(level.completed){
       return LucideCheck;
@@ -51,5 +49,9 @@ export class HabitLevels {
     }else{
       return LucideLock;
     }
+  }
+
+  openEdit(){
+    this.open.emit(2);
   }
 }

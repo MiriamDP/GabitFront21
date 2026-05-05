@@ -13,10 +13,13 @@ import { LevelUpModal } from '../../components/modal/level-up-modal/level-up-mod
 import { AchievementModal } from '../../components/modal/achievement-modal/achievement-modal';
 import { Level } from '../../interfaces/habit';
 import { ErrorState } from "@shared/components/error-state/error-state";
+import { EditDescriptionHabit } from '../../components/modal/edit-description-habit/edit-description-habit';
+import { EditMissionsHabit } from '../../components/modal/edit-missions-habit/edit-missions-habit';
+import { EditLevelHabit } from "../../components/modal/edit-level-habit/edit-level-habit";
 
 @Component({
   selector: 'app-habit-detail-page',
-  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel, LevelUpModal, AchievementModal, ErrorState],
+  imports: [HabitDescription, HabitLevels, HabitLevelProgress, LoadSpinner, MissionsLevel, LevelUpModal, AchievementModal, ErrorState, EditDescriptionHabit, EditMissionsHabit, EditLevelHabit],
   templateUrl: './habit-detail-page.html',
   styleUrl: './habit-detail-page.css',
 })
@@ -27,6 +30,7 @@ export class HabitDetailPage {
   private habitProgresSvc=inject(HabitProgressService);
   showModal=this.habitProgresSvc.showModal;
   showAchievementModal=signal(false);
+  showModalEdit=signal(0);
   currentLevel=this.habitProgresSvc.currentLevel;
   achievements=this.habitProgresSvc.achievements;
   leaveBtn=signal(true);
