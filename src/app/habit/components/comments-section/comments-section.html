@@ -1,0 +1,73 @@
+<section class="comments-section">
+  <header class="comments-header">
+    <svg lucideMessageCircle class="header-icon"></svg>
+    <h3>Comentarios <span class="total">({{ totalComments() }})</span></h3>
+  </header>
+
+  @if (currentUser()) {
+    <div class="comment-form">
+      <textarea
+        [(ngModel)]="newCommentValue"
+        placeholder="Comparte tu opinión sobre este hábito..."
+        maxlength="500"
+        rows="2"
+        [disabled]="submitting()"
+      ></textarea>
+      <div class="form-footer">
+        <span class="char-count" [class.near-limit]="charCount() > 450">
+          {{ charCount() }}/500
+        </span>
+        <button
+          type="button"
+          class="send-btn"
+          [disabled]="!canSubmit()"
+          (click)="submit()"
+        >
+          <svg lucideSend class="send-icon"></svg>
+          {{ submitting() ? 'Enviando…' : 'Comentar' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (commentsResource.isLoading()) {
+    <app-load-spinner message="Cargando comentarios"></app-load-spinner>
+  }
+
+  @if (commentsResource.error() && !commentsResource.isLoading()) {
+    <app-error-state (retry)="commentsResource.reload()"></app-error-state>
+  }
+
+  @if (commentsResource.hasValue()) {
+    <ul class="comments-list">
+      @for (comment of visibleComments(); track comment.idComment) {
+        <li class="comment-item">
+          <div class="comment-avatar">
+            <span>{{ comment.user.username.charAt(0).toUpperCase() }}</span>
+          </div>
+
+          <div class="comment-body">
+            <div class="comment-meta">
+              <strong>{{ comment.user.username }}</strong>
+              <time>{{ formatDate(comment.createdAt) }}</time>
+            </div>
+            <p class="comment-content">{{ comment.content }}</p>
+          </div>
+
+          @if (canDelete(comment)) {
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="delete(comment.idComment)"
+              aria-label="Eliminar comentario"
+            >
+              <svg lucideTrash2 class="trash-icon"></svg>
+            </button>
+          }
+        </li>
+      } @empty {
+        <li class="empty-msg">Aún no hay comentarios. ¡Sé el primero!</li>
+      }
+    </ul>
+  }
+</section>

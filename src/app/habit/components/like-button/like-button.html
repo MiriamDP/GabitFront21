@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="like-btn"
+  [class.liked]="liked()"
+  [class.popping]="popping()"
+  [class.sm]="size() === 'sm'"
+  [disabled]="loading()"
+  (click)="onToggle($event)"
+  [attr.aria-label]="liked() ? 'Quitar me gusta' : 'Dar me gusta'"
+>
+  <svg lucideHeart class="heart-icon"></svg>
+  <span class="count">{{ count() }}</span>
+</button>
