@@ -62,5 +62,5 @@ jobs:
           aws deploy create-deployment \
             --application-name=gabit-frontend \
             --deployment-group-name=gabit-frontend-group \
-            --s3-location bucket=bucket-gabit-miriam,key=frontend-deploy.zip,bundleType=zip \
+            --s3-location bucket=bucket-gabit,key=frontend-deploy.zip,bundleType=zip \
             --file-exists-behavior OVERWRITE
