@@ -15,7 +15,7 @@ import { HabitService } from '../../services/habit-service';
   selector: 'app-habit-creation-page',
   imports: [FormSteps, RouterLink, ReactiveFormsModule, GeneralInfoForm, LevelsForm,MissionsForm,AchievementForm],
   templateUrl: './habit-creation-page.html',
-  styleUrl: './habit-creation-page.css',
+  styleUrls: ['./habit-creation-page.css','./habit-creation-shared.css'],
 })
 export class HabitCreationPage {
   private habitSvc=inject(HabitService);

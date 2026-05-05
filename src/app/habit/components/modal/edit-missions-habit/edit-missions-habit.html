@@ -1,0 +1,85 @@
+<div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="close-btn">
+            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+        </div>
+        <h1>Editar misiones</h1>
+
+        @if (levelsResource.isLoading()) {
+            <app-load-spinner message="Cargando misiones..."></app-load-spinner>
+        }
+        @if(levelsResource.error()){
+            <app-error-state></app-error-state>
+        }
+
+        @if (levelsResource.hasValue()) {
+            @for (level of levelFormGroups; track $index; let levelIndex=$index) {
+                <div class="mission-level-section" [formArray]="missionsForm">
+                    <details [open]="activeLevelIndex===levelIndex">
+                        <summary class="mission-level-header" (click)="toggleOpenLevel(levelIndex); $event.preventDefault()">
+                            <span class="mission-level-title">Nivel {{ levelIndex + 1 }}: {{ level.get('name')?.value }}</span>
+                        </summary>
+
+                        @if (getMissionsInALevel(levelIndex)===0) {
+                            No hay misiones. Debes añadir al menos un misión
+                        }@else{
+                            <div [formArrayName]="levelIndex" class="mission-list">
+                                <div class="mission">
+                                    <p>Descripcion</p>
+                                    <p>Puntos</p>
+                                    <span></span>
+                                </div>
+                                @for (mission of getMissionsLevelArrayFormGroup(levelIndex); track $index; let missionIndex=$index) {
+                                    <div class="mission" [formGroupName]="missionIndex">
+                                        <div>
+                                            <input [id]="'missionDesc' + levelIndex + missionIndex" type="text"
+                                                        formControlName="description" class="form-input-sm"
+                                                        placeholder="Ej: Completar 3 sesiones esta semana">
+                                            <app-error-message-input [formGroup]="mission" fieldName="description"></app-error-message-input>
+                                        </div>
+                                        <div>
+                                            <input [id]="'missionPoints' + levelIndex + missionIndex" type="number"
+                                                formControlName="points" class="form-input-sm" min="1" placeholder="10">
+                                            <app-error-message-input [formGroup]="mission" fieldName="points"></app-error-message-input>
+                                        </div>
+                                        <svg lucideCircleMinus (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión"></svg>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        <button type="button" class="btn-add-small" (click)="addMission(levelIndex)">+ Añadir misión</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    </details>
+                    
+                </div>
+            }
+            <button (click)="onSubmit()" class="btn-submit"><span>Guardar cambios</span></button>
+            @if (missionsForm.invalid) {
+                <div class="error-box">
+                    <p>Hay algún campo invalido. Compruebe que todos los niveles tienen al menos una misión y que todas las misiones tienen puntos y descripción añadidas</p>
+                </div>
+            }
+
+        }
+    </div>
+</div>

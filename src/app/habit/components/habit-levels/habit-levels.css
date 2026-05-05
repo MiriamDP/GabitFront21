@@ -314,43 +314,29 @@
   display: none;
 }
 
+.edit{
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.edit:hover{
+  color: var(--primary-color-700);
+}
 
 /* Responsive */
 @media (max-width: 1000px) {
   .levels-container{
-    max-height: 5rem;
+    max-height: 550px;
   }
 
-  .levels-container.open{
-    min-height: 550px;
-  }
-
-  .chevron{
-    display: inline-block;
-  }
   .levels-container {
     position: static;
     padding: 1.5rem;
   }
 
-  .levels-list, .levels-footer {
-    max-height: 400px;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .levels-list.open, .levels-footer.open{
-    max-height: 1000px;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .levels-header{
-    cursor: pointer;
-    user-select: none;
-    border-bottom: none;
+  .level-list{
+    max-height: 350px;
+    overflow-y: auto;
   }
 
   .level-item {

@@ -15,6 +15,7 @@ export interface Habit {
     total_missions?: number;
     created_at?: string;
     updated_at?: string;
+    owner?:boolean,
 }
 
 export interface HabitPublic extends Habit {
@@ -31,10 +32,11 @@ export interface HabitDetail extends Habit {
 
 export interface Level {
     idLevel: number;
-    levelNumber: number;
-    name: string;
-    completed: boolean;
-    missions: Mission[];
+  levelNumber: number;
+  name: string;
+  completed: boolean;
+  description?: string,
+  missions: Mission[];
 }
 
 export interface Subscription {

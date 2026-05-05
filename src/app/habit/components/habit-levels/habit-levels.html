@@ -1,18 +1,15 @@
-<div class="levels-container" [class.open]="isOpen">
+<div class="levels-container">
     
-  <div class="levels-header" (click)="toggleLevels()">
+  <div class="levels-header">
     <h2 class="levels-title">Niveles
-
-      @if(!isOpen){
-        <svg lucideChevronDown class="chevron"></svg>
-      }@else{
-        <svg lucideChevronUp class="chevron"></svg>
-      }
     </h2>
       <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
+      @if (isOwner) {
+        <svg class="edit" lucideEdit (click)="openEdit()">Editar</svg>
+      }
   </div>
 
-  <div class="levels-list" [class.open]="isOpen">
+  <div class="levels-list">
     @for (level of levels(); track level.idLevel) {
         <div class="level-item" [ngClass]="{
             'locked': !isLevelUnlocked(level),
@@ -47,7 +44,7 @@
     }
   </div>
 
-  <div class="levels-footer" [class.open]="isOpen">
+  <div class="levels-footer">
     <div class="legend-item">
       <span class="legend-icon completed">
         <svg lucideCheck [size]="12"></svg>
