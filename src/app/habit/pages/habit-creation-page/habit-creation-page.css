@@ -9,15 +9,21 @@
   }
 }
 
+/* Card grande - mismo estilo que las cards de login y signup */
 .habit-creation-container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+  max-width: 950px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background-color: #e8efef;
+  border-radius: 2rem;
+  box-shadow:
+    10px 10px 20px rgba(163, 177, 198, 0.5),
+    -10px -10px 20px rgba(255, 255, 255, 0.8);
   animation: fadeIn 0.4s ease-out;
 }
 
 .creation-header {
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .creation-header .header-content {
@@ -29,38 +35,80 @@
 
 .creation-header .page-title {
   font-family: 'Caprasimo', serif;
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  color: #05576B;
+  color: var(--primary-color);
   margin: 0;
+  letter-spacing: -0.5px;
 }
 
 .creation-header .btn-cancel {
-  background: transparent;
-  border: 2px solid #D4E6F2;
-  color: #64748B;
-  padding: 0.5rem 1.5rem;
-  border-radius: 8px;
+  background-color: #e8efef;
+  border: none;
+  color: #5B7A82;
+  padding: 0.65rem 1.5rem;
+  border-radius: 12px;
   font-family: 'Epilogue', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow:
+    4px 4px 8px rgba(163, 177, 198, 0.5),
+    -4px -4px 8px rgba(255, 255, 255, 0.8);
 }
 
 .creation-header .btn-cancel:hover {
-  border-color: #9B1426;
-  color: #9B1426;
-  background: rgba(155, 20, 38, 0.05);
+  color: #C2185B;
+  transform: translateY(-1px);
 }
 
-/* Responsive */
+.creation-header .btn-cancel:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 3px 3px 6px rgba(163, 177, 198, 0.5),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+}
+
 @media (max-width: 768px) {
   .habit-creation-container {
-    padding: 1rem 0.75rem;
+    margin: 1rem 0.75rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .creation-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .creation-header .header-content {
+    margin-bottom: 1.5rem;
   }
 
   .creation-header .page-title {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
+  }
+
+  .creation-header .header-content {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .creation-header .btn-cancel {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .habit-creation-container {
+    margin: 0.5rem 0.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .creation-header .page-title {
+    font-size: 1.4rem;
+    letter-spacing: -0.3px;
   }
 }

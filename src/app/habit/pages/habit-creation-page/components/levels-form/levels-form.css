@@ -1,102 +1,124 @@
 /* ============================================
    PASO 2: NIVELES
-   Slider de cantidad y tarjetas de nivel
+   Slider y tarjetas de nivel neumórficas
    ============================================ */
 
+/* --- Slider neumórfico (canal hundido + thumb elevado) --- */
 .slider-container {
-  padding: 1rem;
+  padding: 1.5rem;
   background: #F0F6F6;
-  border-radius: 12px;
+  border-radius: 16px;
+  box-shadow:
+    inset 4px 4px 8px rgba(174, 188, 188, 0.5),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
 }
 
 .slider-container .form-slider {
   width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: #D4E6F2;
+  height: 8px;
+  border-radius: 4px;
+  background: #F0F6F6;
   outline: none;
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
+  box-shadow:
+    inset 2px 2px 4px rgba(174, 188, 188, 0.65),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
 }
 
 .slider-container .form-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #05576B;
+  background: linear-gradient(135deg, #3C9CB4 0%, #05576B 100%);
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(5, 87, 107, 0.3);
-  transition: all 0.3s ease;
+  box-shadow:
+    3px 3px 6px rgba(174, 188, 188, 0.65),
+    -3px -3px 6px rgba(255, 255, 255, 0.95),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .slider-container .form-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.4);
+  transform: scale(1.15);
+  box-shadow:
+    4px 4px 8px rgba(174, 188, 188, 0.75),
+    -4px -4px 8px rgba(255, 255, 255, 1),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.3);
 }
 
 .slider-container .form-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #05576B;
+  background: linear-gradient(135deg, #3C9CB4 0%, #05576B 100%);
   cursor: pointer;
   border: none;
-  box-shadow: 0 2px 6px rgba(5, 87, 107, 0.3);
-  transition: all 0.3s ease;
+  box-shadow:
+    3px 3px 6px rgba(174, 188, 188, 0.65),
+    -3px -3px 6px rgba(255, 255, 255, 0.95);
+  transition: transform 0.2s ease;
 }
 
 .slider-container .form-slider::-moz-range-thumb:hover {
-  transform: scale(1.2);
-  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.4);
+  transform: scale(1.15);
 }
 
 .slider-container .slider-value {
   text-align: center;
-  font-family: 'Epilogue', sans-serif;
-  font-size: 1.1rem;
+  font-family: var(--bodycopy);
+  font-size: 1.15rem;
   font-weight: 700;
   color: #05576B;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
+  letter-spacing: 0.3px;
 }
 
 /* --- Tarjetas de nivel --- */
 .levels-configuration {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
+/* Tarjeta de nivel: pastilla elevada con header de color */
 .level-card {
   background: #F0F6F6;
-  border: 2px solid #D4E6F2;
-  border-radius: 12px;
+  border: none;
+  border-radius: 16px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow:
+    6px 6px 12px rgba(174, 188, 188, 0.55),
+    -6px -6px 12px rgba(255, 255, 255, 0.9);
 }
 
 .level-card:hover {
-  border-color: #3C9CB4;
-  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.1);
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 16px rgba(174, 188, 188, 0.65),
+    -8px -8px 16px rgba(255, 255, 255, 0.95);
 }
 
 .level-card .level-header {
   background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%);
-  padding: 0.75rem 1.25rem;
+  padding: 0.875rem 1.25rem;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .level-card .level-header .level-number {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--bodycopy);
   font-size: 0.95rem;
   font-weight: 700;
   color: white;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 }
 
 .level-card .level-body {
-  padding: 1.25rem;
+  padding: 1.5rem 1.25rem;
 }

@@ -1,20 +1,28 @@
 import { Component, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of, tap } from 'rxjs';
-import { Level } from '../../interfaces/habit';
-import { HabitProgressService } from '../../services/habit-progress-service';
+import { of } from 'rxjs';
 import { HabitService } from '../../services/habit-service';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { HabitDescription } from '../../components/habit-description/habit-description';
-import { HabitLevels } from '../../components/habit-levels/habit-levels';
 import { AllLevelsPublic } from '../../components/all-levels-public/all-levels-public';
 import { PublicMissionsLevel } from '../../components/public-missions-level/public-missions-level';
-import { ErrorState } from "@shared/components/error-state/error-state";
+import { ErrorState } from '@shared/components/error-state/error-state';
+import { LikeButton } from '../../components/like-button/like-button';
+import { CommentsSection } from '../../components/comments-section/comments-section';
+import { AuthService } from '@auth/services/auth-service';
 
 @Component({
   selector: 'app-community-detail-page',
-  imports: [LoadSpinner, HabitDescription, AllLevelsPublic, PublicMissionsLevel, ErrorState],
+  imports: [
+    LoadSpinner,
+    HabitDescription,
+    AllLevelsPublic,
+    PublicMissionsLevel,
+    ErrorState,
+    LikeButton,
+    CommentsSection,
+  ],
   templateUrl: './community-detail-page.html',
   styleUrl: './community-detail-page.css',
 })
@@ -22,9 +30,14 @@ export class CommunityDetailPage {
   private habitSvc = inject(HabitService);
   private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
-  levelSelected=signal(0);
-  showSuscriptionBtn=signal(true);
-  showLeaveBtn=signal(false);
+  private authSvc = inject(AuthService);
+
+  levelSelected = signal(0);
+  showSuscriptionBtn = signal(true);
+  showLeaveBtn = signal(false);
+
+  // Usuario logueado, viene del AuthService
+  currentUser = this.authSvc.user;
 
   habitResource = rxResource({
     params: () => {
@@ -32,19 +45,18 @@ export class CommunityDetailPage {
       return { id: id };
     },
     stream: ({ params }) => {
-      if (params.id === '') return of(null); //aqui hariamos la navegacion a la pagina de error
-      return this.habitSvc.getPublicDetail(params.id)
-    }
+      if (params.id === '') return of(null);
+      return this.habitSvc.getPublicDetail(params.id);
+    },
   });
 
-  suscribeToHabit(idHabit: number){
+  suscribeToHabit(idHabit: number) {
     this.habitSvc.suscribeTo(idHabit).subscribe({
-      next:()=>{
+      next: () => {
         this.showSuscriptionBtn.set(false);
         this.showLeaveBtn.set(true);
         this.router.navigate(['/my-gabit/habit', idHabit]);
-      }
-    })
+      },
+    });
   }
-
 }

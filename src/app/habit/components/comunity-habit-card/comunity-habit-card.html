@@ -23,7 +23,19 @@
         </div>
     </div>
 
-    <div class="habit-actions">
-        <button class="delete" [routerLink]="['/my-gabit/community',habit().idHabit]">Ver más</button>
+    <div class="habit-footer">
+        <div class="social-stats">
+            <span class="social-stat">
+                <svg lucideHeart class="social-icon"></svg>
+                {{ habit().likesCount ?? 0 }}
+            </span>
+            <span class="social-stat">
+                <svg lucideMessageCircle class="social-icon"></svg>
+                {{ habit().commentsCount ?? 0 }}
+            </span>
+        </div>
+        <div class="habit-actions">
+            <button class="delete" [routerLink]="['/my-gabit/community',habit().idHabit]">Ver más</button>
+        </div>
     </div>
 </div>

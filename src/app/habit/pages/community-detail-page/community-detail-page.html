@@ -3,22 +3,60 @@
     @if (habitResource.isLoading()) {
         <app-load-spinner message="Cargando hábito"></app-load-spinner>
     }
-    
+
     @if (habitResource.error() && !habitResource.isLoading()) {
         <app-error-state (retry)="habitResource.reload()"></app-error-state>
     }
-    
+
     @if (habitResource.hasValue()) {
-        
-        <app-habit-description [habit]="habitResource.value()!" url="/my-gabit/community" btnLabel="a la comunidad" [suscribeButton]="showSuscriptionBtn()" (suscribe)="suscribeToHabit($event)" [leaveButton]="showLeaveBtn()"></app-habit-description>
+
+        <app-habit-description
+            [habit]="habitResource.value()!"
+            url="/my-gabit/community"
+            btnLabel="a la comunidad"
+            [suscribeButton]="showSuscriptionBtn()"
+            (suscribe)="suscribeToHabit($event)"
+            [leaveButton]="showLeaveBtn()">
+        </app-habit-description>
+
+        <!-- Barra de acciones sociales -->
+        <div class="social-bar">
+            <app-like-button
+                [idHabit]="habitResource.value()!.idHabit"
+                [initialLiked]="habitResource.value()!.userHasLiked ?? false"
+                [initialCount]="habitResource.value()!.likesCount ?? 0">
+            </app-like-button>
+        </div>
+
         <div class="content-grid">
             <aside class="levels-sidebar">
-                <app-all-levels-public [levels]="habitResource.value()?.levels!" (levelSelected)="levelSelected.set($event)"></app-all-levels-public>
+                <app-all-levels-public
+                    [levels]="habitResource.value()?.levels!"
+                    (levelSelected)="levelSelected.set($event)">
+                </app-all-levels-public>
             </aside>
             <main class="main-content">
-                <app-public-missions-level [missions]="habitResource.value()!.levels[levelSelected()].missions"></app-public-missions-level>
+                <!-- Header del nivel seleccionado, en línea con el estilo del habit detail -->
+                <div class="level-header">
+                    <span class="level-badge">
+                        Nivel {{ habitResource.value()!.levels[levelSelected()].levelNumber }}
+                    </span>
+                    <h2 class="level-title">
+                        {{ habitResource.value()!.levels[levelSelected()].name }}
+                    </h2>
+                </div>
+
+                <app-public-missions-level
+                    [missions]="habitResource.value()!.levels[levelSelected()].missions">
+                </app-public-missions-level>
             </main>
         </div>
+
+        <!-- Sección de comentarios al final -->
+        <app-comments-section
+            [idHabit]="habitResource.value()!.idHabit"
+            [currentUser]="currentUser()">
+        </app-comments-section>
     }
-    
+
 </div>

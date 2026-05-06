@@ -23,7 +23,7 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-dark);
-  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3), 
+  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3),
               inset -2px -2px 4px rgba(255, 255, 255, 0.6);
 }
 
@@ -35,36 +35,94 @@
   white-space: nowrap;
 }
 
-/* Habit Footer */
+/* Habit Footer: stats sociales + botón en la misma línea */
+.habit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.2rem;
+}
 
-.habit-actions{
+/* Stats sociales: likes y comentarios */
+.social-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--bodycopy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.social-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El corazón en su color rosita-rojizo, el mensaje en gris */
+.social-stat:first-child .social-icon {
+  color: #e11d48;
+}
+
+.creation-date {
+  font-family: var(--bodycopy);
+  font-size: 0.8rem;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.habit-actions {
   z-index: 99;
   display: flex;
   justify-content: flex-end;
-  margin-top: 0.2rem;
 
-  button{
+  button {
     padding: 0.5rem;
     border-radius: 1rem;
     color: var(--text-white);
     border: none;
     background-color: var(--primary-color);
     cursor: pointer;
-    box-shadow: 6px 6px 12px var(--shadow-dark), 
+    box-shadow: 6px 6px 12px var(--shadow-dark),
                 -6px -6px 12px var(--shadow-light);
     transition: all 0.2s ease;
     font-family: 'Epilogue', sans-serif;
 
-    &:hover{
+    &:hover {
       background-color: var(--button-hover);
       transform: translateY(-0.2rem);
     }
   }
-
 }
 
 @media (max-width: 768px) {
   .section-title { font-size: 1.5rem; }
   .habit-card { border-radius: 20px; padding: 1.5rem; }
   .habit-name { font-size: 1.3rem; }
+
+  .habit-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .social-stats {
+    justify-content: center;
+  }
+
+  .habit-actions {
+    justify-content: flex-end;
+  }
 }
