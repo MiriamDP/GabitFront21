@@ -1,7 +1,3 @@
-/* ============================================
-   PASO 4: LOGROS
-   Tarjetas de logro con icon picker
-   ============================================ */
 
 .achievements-list {
   display: grid;
@@ -10,20 +6,25 @@
   margin-top: 1.5rem;
 }
 
+
 .achievement-card {
-  background: white;
-  border: 2px solid #D4E6F2;
-  border-radius: 12px;
+  background: #F0F6F6;
+  border: none;
+  border-radius: 16px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
   position: relative;
   margin-bottom: 1rem;
+  box-shadow:
+    6px 6px 12px rgba(174, 188, 188, 0.55),
+    -6px -6px 12px rgba(255, 255, 255, 0.9);
 }
 
 .achievement-card:hover {
-  border-color: #F2D639;
-  box-shadow: 0 4px 16px rgba(242, 214, 57, 0.2);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow:
+    8px 8px 16px rgba(242, 214, 57, 0.25),
+    -8px -8px 16px rgba(255, 255, 255, 0.95);
 }
 
 .achievement-card .achievement-header {
@@ -33,14 +34,18 @@
   justify-content: flex-end;
   align-items: center;
   min-height: 4rem;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .achievement-card .achievement-header .btn-remove-icon {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.1),
+    -2px -2px 4px rgba(255, 255, 255, 0.4);
 }
 
 .achievement-card .achievement-header .btn-remove-icon:hover {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .achievement-card .achievement-header .btn-remove-icon .danger {
@@ -48,7 +53,7 @@
 }
 
 .achievement-card .achievement-body {
-  padding: 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
 
 /* --- Selector de icono --- */
@@ -62,54 +67,83 @@
   height: 32px;
   cursor: pointer;
   color: #05576B;
-  padding: 0.5rem;
+  padding: 0.625rem;
   background: #F0F6F6;
-  border-radius: 8px;
+  border-radius: 12px;
   box-sizing: content-box;
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow:
+    3px 3px 6px rgba(174, 188, 188, 0.55),
+    -3px -3px 6px rgba(255, 255, 255, 0.9);
 }
 
 .iconSelected:hover {
-  background: #D4E6F2;
-  transform: scale(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    4px 4px 8px rgba(174, 188, 188, 0.65),
+    -4px -4px 8px rgba(255, 255, 255, 0.95);
 }
+
 
 .icon-grid {
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 16px;
   display: flex;
   flex-wrap: wrap;
   width: 300px;
-  gap: 4px;
-  background-color: white;
-  max-height: 220px;
+  gap: 6px;
+  background-color: #F0F6F6;
+  max-height: 240px;
   overflow-y: auto;
   position: absolute;
   z-index: 999;
   top: 100%;
   left: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid #D4E6F2;
+  margin-top: 0.5rem;
+  box-shadow:
+    8px 8px 20px rgba(174, 188, 188, 0.7),
+    -8px -8px 20px rgba(255, 255, 255, 0.95);
+  border: none;
 }
 
-.close-icon{
+.icon-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.icon-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.icon-grid::-webkit-scrollbar-thumb {
+  background: rgba(60, 156, 180, 0.3);
+  border-radius: 3px;
+}
+
+.close-icon {
   flex: 0 0 100%;
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 4px;
-  color:var(--error);
+  margin-bottom: 6px;
+  color: var(--error);
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
+
+.close-icon:hover {
+  transform: scale(1.15);
+}
+
 
 .icon-item {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  border: 2px solid transparent;
-  transition: all 0.2s ease;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  background: #F0F6F6;
 }
 
 .icon-item svg {
@@ -119,15 +153,24 @@
 }
 
 .icon-item:hover {
-  background: #F0F6F6;
+  transform: translateY(-1px);
+  box-shadow:
+    2px 2px 4px rgba(174, 188, 188, 0.5),
+    -2px -2px 4px rgba(255, 255, 255, 0.85);
 }
 
 .icon-item.selected {
-  border-color: #05576B;
-  background: #D4E6F2;
+  box-shadow:
+    inset 2px 2px 4px rgba(174, 188, 188, 0.6),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+  transform: translateY(0);
 }
 
-/* --- Responsive --- */
+.icon-item.selected svg {
+  color: #3C9CB4;
+}
+
+/*  Responsive  */
 @media (max-width: 768px) {
   .achievements-list {
     grid-template-columns: 1fr;

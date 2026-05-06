@@ -12,7 +12,7 @@
                             misión</button>
                     </div>
                     @if (getMissionsInALevel(levelIndex)===0) {
-                        No hay misiones. Debes añadir al menos un misión
+                        <p class="empty-missions">No hay misiones. Debes añadir al menos una misión</p>
                     }
                     @if (getMissionsInALevel(levelIndex)!==0) {
                         <details [open]="expandedLevels[levelIndex]">

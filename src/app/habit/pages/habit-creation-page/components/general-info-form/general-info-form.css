@@ -1,98 +1,122 @@
 /* ============================================
    PASO 1: INFORMACIÓN GENERAL
-   Estilos específicos del picker de categorías y colores
+   Categorías y color picker
    ============================================ */
 
 .category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 1rem;
+  padding: 0.5rem;
 }
 
+/* Tarjeta de categoría: pastilla elevada que se hunde al seleccionar */
 .category-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.625rem;
   padding: 1.25rem 0.75rem;
-  background: #F0F6F6;
+  background: #FAFCFC;
   border: 2px solid transparent;
-  border-radius: 12px;
+  border-radius: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow:
+    5px 5px 10px rgba(174, 188, 188, 0.4),
+    -5px -5px 10px rgba(255, 255, 255, 0.85);
 }
 
 .category-card svg {
   width: 28px;
   height: 28px;
   color: #05576B;
+  transition: transform 0.25s ease;
 }
 
 .category-card .category-name {
   font-family: 'Epilogue', sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #021D24;
+  color: #0E3B47;
   text-align: center;
 }
 
 .category-card:hover {
-  background: #D4E6F2;
   transform: translateY(-2px);
+  box-shadow:
+    7px 7px 14px rgba(174, 188, 188, 0.5),
+    -7px -7px 14px rgba(255, 255, 255, 0.9);
 }
 
+.category-card:hover svg {
+  transform: scale(1.1);
+}
+
+/* Estado seleccionado: pastilla hundida */
 .category-card.selected {
-  background: white;
-  border-color: #05576B;
-  box-shadow: 0 4px 12px rgba(5, 87, 107, 0.15);
+  box-shadow:
+    inset 4px 4px 8px rgba(174, 188, 188, 0.55),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  transform: translateY(0);
 }
 
 .category-card.selected .category-name {
   color: #05576B;
+  font-weight: 700;
 }
 
 /* --- Color picker --- */
 .color-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
-  gap: 0.75rem;
-  padding: 1rem;
-  background: #F0F6F6;
-  border-radius: 12px;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  background: #FAFCFC;
+  border-radius: 16px;
+  box-shadow:
+    inset 4px 4px 8px rgba(174, 188, 188, 0.4),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
 }
 
 .color-option {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  border: 3px solid transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
   position: relative;
+  box-shadow:
+    3px 3px 6px rgba(174, 188, 188, 0.5),
+    -3px -3px 6px rgba(255, 255, 255, 0.85);
 }
 
 .color-option svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   color: white;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  stroke-width: 3;
 }
 
 .color-option:hover {
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    5px 5px 10px rgba(174, 188, 188, 0.6),
+    -5px -5px 10px rgba(255, 255, 255, 0.9);
 }
 
 .color-option.selected {
-  border-color: #05576B;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transform: scale(1.05);
+  transform: scale(1);
+  box-shadow:
+    inset 3px 3px 6px rgba(0, 0, 0, 0.25),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.4);
 }
 
-/* --- Responsive --- */
 @media (max-width: 768px) {
   .category-grid {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
@@ -101,6 +125,7 @@
 
   .color-picker {
     grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
-    gap: 0.5rem;
+    gap: 0.625rem;
+    padding: 1rem;
   }
 }

@@ -1,8 +1,4 @@
 
-
-/* ============================
-   HEADER
-   ============================ */
 .dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -40,9 +36,7 @@
   box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
 }
 
-/* ============================
-   STATS
-   ============================ */
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -50,9 +44,6 @@
   margin-bottom: 3rem;
 }
 
-/* ============================
-   ESTADOS (loading / error / empty)
-   ============================ */
 .loading-state,
 .error-state,
 .empty-state {
@@ -100,9 +91,6 @@
 .btn-create-empty { background-color: var(--primary-color); color: var(--text-white); border: none; }
 .btn-create-empty:hover { background-color: #0E3B47; transform: translateY(-2px); }
 
-/* ============================
-   HABITS SECTION
-   ============================ */
 .habits-section { margin-top: 2rem; }
 
 .section-title {
@@ -126,9 +114,6 @@
   margin-top: 1.5rem;
 }
 
-/* ============================
-   BUSCADOR
-   ============================ */
 .search-bar {
   margin: 1.5rem 0;
 }

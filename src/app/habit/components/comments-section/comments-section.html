@@ -43,7 +43,11 @@
       @for (comment of visibleComments(); track comment.idComment) {
         <li class="comment-item">
           <div class="comment-avatar">
-            <span>{{ comment.user.username.charAt(0).toUpperCase() }}</span>
+            @if (comment.user.avatarUrl) {
+              <img [src]="comment.user.avatarUrl" [alt]="comment.user.username" class="avatar-image">
+            } @else {
+              <span>{{ comment.user.username.charAt(0).toUpperCase() }}</span>
+            }
           </div>
 
           <div class="comment-body">
