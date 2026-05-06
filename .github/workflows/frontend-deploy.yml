@@ -42,7 +42,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Subir zip a S3
-        run: aws s3 cp frontend-deploy.zip s3://bucket-gabit/frontend-deploy.zip
+        run: aws s3 cp frontend-deploy.zip s3://${{vars.AWS_BUCKET}}/frontend-deploy.zip
 
   deploy:
     needs: build
@@ -62,5 +62,5 @@ jobs:
           aws deploy create-deployment \
             --application-name=gabit-frontend \
             --deployment-group-name=gabit-frontend-group \
-            --s3-location bucket=bucket-gabit,key=frontend-deploy.zip,bundleType=zip \
+            --s3-location bucket=${{vars.AWS_BUCKET}},key=frontend-deploy.zip,bundleType=zip \
             --file-exists-behavior OVERWRITE
