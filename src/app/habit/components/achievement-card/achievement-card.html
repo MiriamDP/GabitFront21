@@ -1,5 +1,6 @@
 <div class="achievement"
-    (click)="toggleFlip(achievement.idAchievement)" [class.flipped]="flippedIndex === achievement.idAchievement">
+    (click)="toggleFlip(achievement.idAchievement)" [class.flipped]="flippedIndex === achievement.idAchievement"
+    [style.--habit-color]="achievement.habit?.color || 'var(--primary-color)'">
     <div class="achievement-content">
         <div class="front">
             <h1><span>{{ achievement.name }}</span></h1>

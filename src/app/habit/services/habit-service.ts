@@ -14,63 +14,61 @@ import { ApiPaginatedResponse } from '@shared/interfaces/api-paginated-response'
 import { HabitPaginated } from '../interfaces/habit-paginated';
 import { Params } from '@shared/interfaces/params';
 
-const baseUrl=`${environment.baseUrl}/habits`;
-const baseUrl2=`${environment.baseUrl}`;
+const baseUrl = `${environment.baseUrl}/habits`;
+const baseUrl2 = `${environment.baseUrl}`;
 
 @Injectable({
   providedIn: 'root',
 })
 export class HabitService {
-  private http=inject(HttpClient);
+  private http = inject(HttpClient);
 
-  publicHabitsCache=signal([]);
-  suscribedHabitsCache=signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
-  categoriesCache=signal<Category[]>([]);
-  
+  publicHabitsCache = signal([]);
+  suscribedHabitsCache = signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
+  categoriesCache = signal<Category[]>([]);
+
   getUserHabits(): Observable<HabitSuscribed[]> {
-    if(this.suscribedHabitsCache().length>0){
+    if (this.suscribedHabitsCache().length > 0) {
       return of(this.suscribedHabitsCache()); //devolvemos un observable con la cache
     }
     return this.http.get<ApiResponse<HabitSuscribed[]>>(`${baseUrl}`).pipe(
-      map(resp=>resp.data),
-      tap(resp=>{
+      map(resp => resp.data),
+      tap(resp => {
         this.suscribedHabitsCache.set(resp); //tras obtener los datos seteamos la cache
       })
     );
   }
 
-  getUserStats():Observable<UserStats>{
+  getUserStats(): Observable<UserStats> {
     return this.http.get<ApiResponse<UserStats>>(`${baseUrl}/stats`).pipe(
-      map(resp=>resp.data)
+      map(resp => resp.data)
     )
   }
 
-  getHabitById(id: string):Observable<HabitDetail>
-  {
+  getHabitById(id: string): Observable<HabitDetail> {
     return this.http.get<ApiResponse<HabitDetail>>(`${baseUrl}/${id}/detail`).pipe(
-      map(resp=>resp.data)
+      map(resp => resp.data)
     );
   }
 
-  getAllPublicHabits(params: Params)
-  {
-    const {page=1, search='', categories=[]}=params;
+  getAllPublicHabits(params: Params) {
+    const { page = 1, search = '', categories = [] } = params;
 
-    let httpParams=new HttpParams().set('page', page).set('search',search);
+    let httpParams = new HttpParams().set('page', page).set('search', search);
 
-    categories.forEach((c:number)=>{
-      httpParams=httpParams.append('categories',c);
+    categories.forEach((c: number) => {
+      httpParams = httpParams.append('categories', c);
     })
 
 
-    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`,{params:httpParams }).pipe(
-      tap(resp=>console.log('Datos del backend: ',resp)),
-      map(resp=>({habits: resp.data, pages: resp.meta.last_page})),
-      tap(resp=>{
-        console.log('Datos transformados',resp);
+    return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`, { params: httpParams }).pipe(
+      tap(resp => console.log('Datos del backend: ', resp)),
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page })),
+      tap(resp => {
+        console.log('Datos transformados', resp);
       }
       ),
-      
+
     )
   }
 
@@ -78,16 +76,17 @@ export class HabitService {
   completeMission(misionId: number): Observable<any> {
     return this.http.post(`${baseUrl2}/missions/${misionId}/complete`, {}).pipe(
       //actualizamos la cache
-      tap(()=>{this.suscribedHabitsCache.set([])
-                this.getUserHabits().subscribe();
+      tap(() => {
+        this.suscribedHabitsCache.set([])
+        this.getUserHabits().subscribe();
       })
     );
   }
 
-  getHabitsByFilter(filter:string){
-    switch(filter){
-      case 'created': return this.getUserCreatedHabits();break;
-      case 'paused': return this.getUserPausedHabits();break;
+  getHabitsByFilter(filter: string) {
+    switch (filter) {
+      case 'created': return this.getUserCreatedHabits(); break;
+      case 'paused': return this.getUserPausedHabits(); break;
       default: return this.getCompletedHabits();
     }
   }
@@ -97,18 +96,18 @@ export class HabitService {
   }
   getUserPausedHabits(): Observable<HabitLibrary[]> {
     return this.http.get<HabitLibrary[]>(`${baseUrl}/paused`).pipe(
-      tap(resp=>console.log(resp))
+      tap(resp => console.log(resp))
     );
   }
 
-  getCompletedHabits():Observable<HabitLibrary[]>{
+  getCompletedHabits(): Observable<HabitLibrary[]> {
     return this.http.get<HabitLibrary[]>(`${baseUrl}/completed`);
 
   }
 
   deleteHabit(habitId: number) {
     return this.http.delete(`${baseUrl}/${habitId}/delete`).pipe(
-      tap(()=>{
+      tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
       })
@@ -117,7 +116,7 @@ export class HabitService {
 
   leaveHabit(habitId: number) {
     return this.http.put(`${baseUrl}/${habitId}/leave`, {}).pipe(
-      tap(()=>{
+      tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
       })
@@ -126,49 +125,41 @@ export class HabitService {
 
   restartHabit(habitId: number) {
     return this.http.put(`${baseUrl}/${habitId}/restart`, {}).pipe(
-      tap(()=>{
+      tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
       })
     );
   }
-
-  getCategories():Observable<Category[]>{
+  getCategories(): Observable<Category[]> {
     return this.http.get<CategoryResponse>(`${baseUrl2}/categories`).pipe(
-      map(resp=>resp.data),
-      tap(categories=>{this.categoriesCache.set(categories)
-        categories.forEach(cat=>{
-          const iconName=cat.icon as string;
-          const iconComponent=ICONS_AVAILABLE[iconName];
-          cat.icon=iconComponent;
-        })
-      })
+      map(resp => resp.data),
+      tap(categories => this.categoriesCache.set(categories))
     );
   }
 
-  createHabit(habit: HabitCreationRequest):Observable<ApiResponse<any>>{
-    return this.http.post<ApiResponse<any>>(`${baseUrl}`,habit).pipe(
-      tap(()=>{
+  createHabit(habit: HabitCreationRequest): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${baseUrl}`, habit).pipe(
+      tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
       })
     );
   }
 
-  getPublicDetail(id: string):Observable<HabitPublic>
-  {
+  getPublicDetail(id: string): Observable<HabitPublic> {
     return this.http.get<ApiResponse<HabitPublic>>(`${baseUrl}/public/${id}/detail`).pipe(
-      map(resp=>resp.data)
+      map(resp => resp.data)
     );
   }
 
-  suscribeTo(id: number){
+  suscribeTo(id: number) {
     return this.http.get(`${baseUrl}/suscribe/${id}`);
   }
 
-  editHabitGeneralInfo(habit: Habit, id: number){
-    return this.http.patch<ApiResponse<any>>(`${baseUrl}/${id}/edit-info`,habit).pipe(
-      tap(()=>{
+  editHabitGeneralInfo(habit: Habit, id: number) {
+    return this.http.patch<ApiResponse<any>>(`${baseUrl}/${id}/edit-info`, habit).pipe(
+      tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
       })

@@ -2,8 +2,9 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, tap } from 'rxjs';
 import { HabitLikeResponse, HabitComment, CommentsPage } from '../interfaces/social';
+import { environment } from 'src/environments/environment';
 
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = `${environment.baseUrl}`;
 
 interface ApiResponse<T> {
   success: boolean;

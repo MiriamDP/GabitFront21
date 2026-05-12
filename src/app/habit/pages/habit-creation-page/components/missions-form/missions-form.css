@@ -1,7 +1,4 @@
-/* ============================================
-   PASO 3: MISIONES
-   Secciones por nivel y tarjetas de misión
-   ============================================ */
+
 
 .missions-container {
   display: flex;
@@ -32,7 +29,6 @@
   gap: 1.25rem;
 }
 
-/* Tarjeta de misión: pastilla elevada */
 .mission-card {
   background: #F0F6F6;
   border: none;
@@ -73,7 +69,6 @@
   padding: 1.25rem;
 }
 
-/* --- <details>/<summary> neumórfico para expandir misiones --- */
 details {
   color: #05576B;
   font-family: var(--bodycopy);
@@ -132,7 +127,7 @@ details summary span {
 p[style*="red"] {
   font-family: var(--bodycopy);
   font-size: 0.9rem;
-  color: #9B1426 !important;
+  color: #9B1426;
   margin-top: 1rem;
   padding: 0.875rem 1.125rem;
   background: rgba(155, 20, 38, 0.08);

@@ -3,7 +3,7 @@ name: Deploy Frontend Gabit
 on:
   push:
     branches:
-      - carmen
+      - main
   workflow_dispatch:
 
 jobs:

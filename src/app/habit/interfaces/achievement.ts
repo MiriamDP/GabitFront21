@@ -1,4 +1,3 @@
-import { LucideIconInput } from "@lucide/angular";
 import { Habit, Level } from "./habit";
 import { Mission } from "./mission";
 
@@ -6,7 +5,7 @@ export interface Achievement {
     idAchievement:  number;
     name:           string;
     description:    string;
-    icon:           string|LucideIconInput;
+    icon:           string;
     idHabit?:        number | null;
     idLevel?:        number | null;
     idMission?:      number | null;

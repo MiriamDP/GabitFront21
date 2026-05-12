@@ -4,7 +4,7 @@ import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
-import { of } from 'rxjs';
+import { of, tap } from 'rxjs';
 import { LucideArrowRight, LucideDynamicIcon, LucideCheck } from '@lucide/angular';
 
 @Component({
@@ -20,16 +20,18 @@ export class GeneralInfoForm {
   @Input({required: true}) generalInfoForm!: FormGroup;
   submit=output<boolean>()
 
-  
-  categoriesResource=rxResource({
-    stream:()=>{
-      if(this.habitSvc.categoriesCache().length===0){
-        return this.habitSvc.getCategories();
-      }else{
-        return of(this.habitSvc.categoriesCache());
-      }
+categoriesResource=rxResource({
+  stream:()=>{
+    if(this.habitSvc.categoriesCache().length===0){
+      return this.habitSvc.getCategories().pipe(
+        tap(cats => console.log('CATEGORIES FROM API:', cats))
+      );
+    }else{
+      console.log('CATEGORIES FROM CACHE:', this.habitSvc.categoriesCache());
+      return of(this.habitSvc.categoriesCache());
     }
-  });
+  }
+});
 
   onSubmit(){
     this.generalInfoForm.markAllAsTouched();
