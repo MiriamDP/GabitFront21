@@ -1,9 +1,14 @@
-<div class="achievement-pending"
-    (click)="toggleFlipPending(achievement.idAchievement)" [class.flipped]="flippedIndexPending === achievement.idAchievement">
-    <div class="achievement-pending-content">
-        <h2>{{achievement.habit?.name}}</h2>
-        <p>{{ achievement.description }}</p>
-        <a [routerLink]="['/my-gabit/habit',achievement.habit?.idHabit]">Ver hábito</a>
-        <!-- <p class="achievement-origin">{{ getAchievementOrigin(achievement) }} · {{ getAchievementDetail(achievement) }}</p> -->
+<div class="achievement-pending-wrapper">
+    <div class="achievement-pending">
+        <div class="achievement-pending-content">
+            <div class="lock-icon">
+                <svg lucideLock></svg>
+            </div>
+            <h2>{{ achievement.name }}</h2>
+            <p>{{ achievement.description }}</p>
+        </div>
     </div>
+    <a class="see-habit-link" [routerLink]="['/my-gabit/habit', achievement.habit?.idHabit]">
+        Ver hábito: {{ achievement.habit?.name }}
+    </a>
 </div>

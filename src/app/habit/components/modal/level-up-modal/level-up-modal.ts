@@ -1,8 +1,9 @@
 import { Component, Input, output } from '@angular/core';
+import { LucideStar } from '@lucide/angular';
 
 @Component({
   selector: 'app-level-up-modal',
-  imports: [],
+  imports: [LucideStar],
   templateUrl: './level-up-modal.html',
   styleUrl: './level-up-modal.css',
 })

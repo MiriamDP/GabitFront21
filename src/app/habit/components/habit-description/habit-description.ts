@@ -2,12 +2,10 @@ import { Component, computed, Input, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Habit, HabitDetail } from '../../interfaces/habit';
 import { LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen } from "@lucide/angular";
-import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
-import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-habit-description',
-  imports: [RouterLink, LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen, JsonPipe ],
+  imports: [RouterLink, LucideChevronLeft, LucideDynamicIcon, LucideCirclePlay, LucidePause, LucideSquarePen],
   templateUrl: './habit-description.html',
   styleUrl: './habit-description.css',
 })
@@ -15,10 +13,11 @@ export class HabitDescription {
   habit=input.required<HabitDetail|Habit>();
   @Input() url:string='my-gabit/dashboard';
   @Input() btnLabel: string='al Dashboard';
-  categoryIcon=computed(()=>{
-    const category=this.habit().category;
-    return ICONS_AVAILABLE[category?.icon as string];
-  })
+
+  categoryIconName=computed(()=>{
+    return this.habit().category?.icon ?? '';
+  });
+
   @Input() suscribeButton: boolean=false;
   @Input() leaveButton: boolean=false;
   suscribe=output<number>();

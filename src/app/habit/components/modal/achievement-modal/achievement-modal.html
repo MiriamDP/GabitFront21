@@ -15,7 +15,7 @@
     <div class="trophy-icon-wrapper">
       <div class="trophy-icon-glow"></div>
       <div class="trophy-icon">
-        <!-- <lucide-icon name="trophy" [size]="40"></lucide-icon> -->
+        <svg lucideTrophy></svg>
       </div>
     </div>
 
@@ -26,7 +26,7 @@
       <div class="achievement-item">
         @for (achievement of achievements(); track $index) {
             <div class="achievement-item-icon">
-              <!-- <lucide-icon name="trophy" [size]="22"></lucide-icon> -->
+              <svg [lucideIcon]="achievement?.icon ?? 'trophy'"></svg>
             </div>
             <div class="achievement-item-info">
               <h3>{{ achievement?.name }}</h3>

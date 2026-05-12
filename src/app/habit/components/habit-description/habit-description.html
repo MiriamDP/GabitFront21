@@ -26,9 +26,9 @@
 
   <div class="habit-info">
     <div class="habit-icon" [style.background-color]="habit().color">
-      <svg [lucideIcon]="categoryIcon()"></svg>
+      <svg [lucideIcon]="categoryIconName()"></svg>
     </div>
-    
+
     <div class="title-content">
       <h1 class="habit-name">{{ habit().name }}</h1>
       @if (habit().description) {
@@ -45,7 +45,7 @@
   </div>
   @if (habit().owner) {
     <div class="edit" (click)="openEdit()">
-      <svg lucideEdit></svg>
+      <svg lucideSquarePen></svg>
       <span>Editar</span>
     </div>
   }
