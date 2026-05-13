@@ -11,14 +11,11 @@ import { RouterLink } from '@angular/router';
   styleUrl: './login-form.css',
 })
 export class LoginForm implements OnChanges {
+  private fb = inject(FormBuilder);
 
   resetPassword = input<boolean>();
   isLoading = input.required();
-
-  private fb = inject(FormBuilder);
   formUtils = FormUtils;
-
-  // Toggle ver/ocultar contraseña
   showPassword = signal(false);
 
   loginForm: FormGroup = this.fb.group({

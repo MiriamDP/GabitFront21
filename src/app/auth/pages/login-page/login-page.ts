@@ -3,7 +3,6 @@ import { LoginForm } from "./login-form/login-form";
 import { FormGroup } from '@angular/forms';
 import { AuthService } from '@auth/services/auth-service';
 import { LoginRequest } from '@auth/interfaces/login-request';
-import { User } from '@auth/interfaces/user';
 import { Router } from '@angular/router';
 
 @Component({
@@ -20,7 +19,6 @@ export class LoginPage {
   submitForm=signal<FormGroup|null>(null);
 
   errorMessage=signal('');
-
   resetPassword=signal<boolean>(false);
   isLoading=signal(false);
 

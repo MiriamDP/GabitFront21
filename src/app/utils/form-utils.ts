@@ -41,26 +41,26 @@ export class FormUtils{
         for(const key of Object.keys(errors)){
             switch(key){
                 case 'required': return 'Este campo es obligatorio';
-                case 'min': return `Valor minimo permitido ${errors["min"]?.min}`;
-                case 'email': return `Introduzca un email valido`;
-                case 'passwordNotEquals': return `Amabas contraseñas deben ser iguales`;
-                case 'minlength': return `El campo debe tener al menos ${errors["minlength"]?.requiredLength} caracteres`;
+                case 'min': return `Valor mínimo permitido ${errors["min"]?.min}`;
+                case 'email': return `Introduzca un email válido`;
+                case 'passwordNotEquals': return `Ambas contraseñas deben ser iguales`;
+                case 'minlength': return `El campo debe tener al menos ${errors["minlength"]?.requiredLength} carácteres`;
                 case 'pattern':
                     if(errors['pattern'].requiredPattern==FormUtils.passwordPattern){
-                        return "La contraseña no cumple el patron";
+                        return "La contraseña no cumple el patrón";
                     }
                     if(errors['pattern'].requiredPattern==FormUtils.emailPattern){
-                        return "El email no es correcto";
+                        return "El email no es correcto. El email debe tener el siguiente formato micorreo@mail.com";
                     }
-                    return 'Error de patron';
+                    return 'Error de patrón';
                 case 'invalidFile':
                     return "No es un fichero";
                 case 'invalidType':
-                    return "Solo se admiten imagenes png o jpg o jpeg";
+                    return "Solo se admiten imágenes png o jpg o jpeg";
                 case 'maxSizeExceeded':
-                    return `Tamaño maximo superado. La imagen debe ser menor a ${errors['maxSize']/(1024*1024)} MB`;
+                    return `Tamaño máximo superado. La imagen debe ser menor a ${errors['maxSize']/(1024*1024)} MB`;
                 case 'inArray':
-                    return `El valor introducido no esta entre los valores disponibles validos`
+                    return `El valor introducido no esta entre los valores disponibles válidos`
             }
         }
 
@@ -68,12 +68,12 @@ export class FormUtils{
     }
 
     /**
-     * Devuelve una funcion que valida si ambas contraseñas son iguales
+     * Comprueba si ambas contraseñas son iguales, en caso contrario devuelve el error de validacion correspondiente
      * @param password1 
      * @param password2 
      * @returns 
      */
-    static bothPasswordEquals(password1:string, password2:string)
+    static bothPasswordEquals(password1:string, password2:string): ValidationErrors|null
     {
         return (formGroup:AbstractControl)=>{
             const password1Value=formGroup.get(password1)?.value;
@@ -82,6 +82,13 @@ export class FormUtils{
         }
     }
 
+
+    /**
+     * Comrpueba si dos campos son iguales, en caso contrario devuelve el error de validacion correspondiente
+     * @param field1 
+     * @param field2 
+     * @returns 
+     */
     static isFieldOneEqualTwo(field1: string, field2: string){
         return (formGroup: AbstractControl)=>{
             const field1Value=formGroup.get(field1)?.value;
@@ -92,6 +99,14 @@ export class FormUtils{
         }
     }
 
+    /**
+     * Comprueba si la imagen subida por el usuario cumple los requisitos en caso contrario, añade los validadores de error correspondientes
+     * @param form 
+     * @param fieldName 
+     * @param allowedTypes 
+     * @param maxSizeMB 
+     * @returns 
+     */
     static isValidPhoto(form: FormGroup, fieldName: string, allowedTypes: string[]=['image/jpeg','image/png'], maxSizeMB: number=5):ValidationErrors|null
     {
         const file=form.controls[fieldName];
