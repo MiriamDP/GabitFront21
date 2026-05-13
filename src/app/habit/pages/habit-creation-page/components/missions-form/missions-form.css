@@ -57,7 +57,7 @@
 }
 
 .mission-card .mission-header .mission-number {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
   color: #05576B;
@@ -71,7 +71,7 @@
 
 details {
   color: #05576B;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 1rem;
   position: relative;
   margin-top: 1rem;
@@ -125,7 +125,7 @@ details summary span {
 /* --- Mensaje de error del FormArray --- */
 .mission-level-section > p,
 p[style*="red"] {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: #9B1426;
   margin-top: 1rem;

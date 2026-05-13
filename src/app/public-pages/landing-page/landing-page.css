@@ -235,7 +235,7 @@ header {
 
 /* ── General ── */
 h1, h2 {
-    font-family: var(--titles);
+    font-family: var(--font-accent);
     font-weight: normal;
 }
 
@@ -265,7 +265,7 @@ button {
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
 }
 
 

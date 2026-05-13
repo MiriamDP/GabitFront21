@@ -17,11 +17,11 @@ h1 {
     font-size: 0.85rem;
     align-self: center;
     border: 2px solid #c0392b;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
     cursor: pointer;
     box-shadow:
-        4px 4px 8px var(--shadow-light-dark-side),
-        -4px -4px 8px var(--shadow-light-light-side);
+        4px 4px 8px var(--shadow-light),
+        -4px -4px 8px var(--shadow-light);
     transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }
 

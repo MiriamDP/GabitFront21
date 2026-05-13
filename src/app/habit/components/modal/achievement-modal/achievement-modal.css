@@ -85,7 +85,7 @@
 }
 
 .modal-content h2 {
-  font-family: var(--titles);
+  font-family: var(--font-accent);
   font-size: 1.5rem;
   color: var(--primary-color-900);
   margin: 0 0 1.25rem 0;
@@ -143,14 +143,14 @@
 }
 
 .achievement-item-info h3 {
-  font-family: var(--titles);
+  font-family: var(--font-accent);
   font-size: 0.95rem;
   color: var(--primary-color-900);
   margin: 0 0 0.2rem 0;
 }
 
 .achievement-item-info p {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   color: var(--primary-color-700);
   margin: 0;
@@ -164,7 +164,7 @@
   color: var(--primary-color);
   border: none;
   border-radius: 14px;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;

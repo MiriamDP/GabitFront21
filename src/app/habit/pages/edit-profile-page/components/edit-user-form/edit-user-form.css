@@ -9,26 +9,26 @@ h1 {
 }
 
 .card {
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     border-radius: 2em;
     height: fit-content;
     padding: 2em;
     display: flex;
     gap: 1rem;
     flex-direction: column;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side), -5px -5px 5px var(--shadow-light-light-side);
+    box-shadow: 5px 5px 5px var(--shadow-light), -5px -5px 5px var(--shadow-light);
 }
 
 input {
     color: var(--primary-color);
     outline: none;
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     width: 100%;
     height: 3rem;
     border: none;
     border-radius: 2em;
     padding: 0 2em;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side) inset, -5px -5px 5px var(--shadow-light-light-side) inset;
+    box-shadow: 5px 5px 5px var(--shadow-light) inset, -5px -5px 5px var(--shadow-light) inset;
 }
 
 button {
@@ -41,10 +41,10 @@ button {
     font-size: 1.2rem;
     align-self: center;
     border: none;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side), -10px -10px 10px var(--shadow-light-light-side);
+    box-shadow: 5px 5px 5px var(--shadow-light), -10px -10px 10px var(--shadow-light);
     cursor: pointer;
     transition: box-shadow 0.35s, background-color 0.35s;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
 }
 
 button:hover {
@@ -106,11 +106,11 @@ label {
     font-size: 0.85rem;
     align-self: center;
     border: 2px solid #c0392b;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
     cursor: pointer;
     box-shadow:
-        4px 4px 8px var(--shadow-light-dark-side),
-        -4px -4px 8px var(--shadow-light-light-side);
+        4px 4px 8px var(--shadow-light),
+        -4px -4px 8px var(--shadow-light);
     transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
     margin-top: 3rem;
 }

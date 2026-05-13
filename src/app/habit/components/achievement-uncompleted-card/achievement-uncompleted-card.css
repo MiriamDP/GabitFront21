@@ -92,7 +92,7 @@
     font-weight: 600;
     font-size: 1.05rem;
     margin: 0;
-    font-family: var(--titles);
+    font-family: var(--font-accent);
 }
 
 .achievement-pending p {

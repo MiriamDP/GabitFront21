@@ -1,5 +1,5 @@
 header {
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     box-shadow: 0 4px 8px var(--shadow-dark), 0 -2px 6px var(--shadow-light);
     display: flex;
     justify-content: space-between;
@@ -7,7 +7,6 @@ header {
     padding: 1.5rem 2rem;
     position: relative;
     z-index: 10;
-
 }
 
 /* ── Logo ── */
@@ -20,7 +19,6 @@ header>a img {
     height: 32px;
     width: auto;
     object-fit: contain;
-    filter: brightness(0) saturate(100%) invert(20%) sepia(60%) saturate(500%) hue-rotate(160deg);
 }
 
 /* ── Nav ── */
@@ -34,7 +32,6 @@ nav ul {
 }
 
 nav ul li a {
-    text-decoration: none;
     color: var(--primary-color);
     font-size: 1rem;
     font-weight: 600;
