@@ -118,10 +118,6 @@ main {
     width: 100%;
 }
 
-/* ── Responsive ── */
-@media (max-width: 768px) {
-    main { padding: 1.5rem; }
-}
 
 /* ── Wrapper card + error ── */
 .form-wrapper {
@@ -133,4 +129,9 @@ main {
     width: 100%;
     max-width: 480px;
     gap: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    main { padding: 1.5rem; }
 }

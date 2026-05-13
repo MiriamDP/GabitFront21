@@ -1,10 +1,8 @@
 :host {
     display: block;
-    background-color: var(--bg-color);
     border-radius: 2rem;
     padding: 2.5rem;
     box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
-    width: 100%;
     max-width: 480px;
 }
 
@@ -67,7 +65,7 @@ input:required:user-invalid:not(:focus) {
 input:user-valid {
     box-shadow: inset 5px 5px 10px var(--shadow-dark),
                 inset -5px -5px 10px var(--shadow-light),
-                0 0 0 1.5px var(--primary-color);
+                0 0 0 1.5px var(--success);
     background-image: none;
     outline: none;
 }
@@ -165,20 +163,6 @@ button.dis {
     text-decoration: underline;
 }
 
-/* ── Responsive ── */
-@media (max-width: 480px) {
-    :host {
-        padding: 1.75rem;
-    }
-
-    legend {
-        font-size: 1.6rem;
-    }
-
-    button {
-        width: 100%;
-    }
-}
 
 /* ── Botón quitar foto (añadido) ── */
 .btn-clear-photo {
@@ -202,4 +186,19 @@ button.dis {
     color: white;
     transform: none;
     box-shadow: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    :host {
+        padding: 1.75rem;
+    }
+
+    legend {
+        font-size: 1.6rem;
+    }
+
+    button {
+        width: 100%;
+    }
 }

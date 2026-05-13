@@ -67,7 +67,7 @@ input:required:user-invalid:not(:focus) {
 input:user-valid {
     box-shadow: inset 5px 5px 10px var(--shadow-dark),
                 inset -5px -5px 10px var(--shadow-light),
-                0 0 0 1.5px var(--primary-color);
+                0 0 0 1.5px var(--success);
     background-image: none;
     outline: none;
 }

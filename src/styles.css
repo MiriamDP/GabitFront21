@@ -16,6 +16,7 @@
     --text-light: #64748B;
     --text-dark: var(var(--primary-color-900));
     --error: #DC2626;
+    --success: #16a83b;
     
     
     --shadow-dark: rgba(163, 177, 198, 0.5);
