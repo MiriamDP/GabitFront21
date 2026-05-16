@@ -11,13 +11,13 @@
 }
 
 a:focus-visible {
-    outline: 3px solid #f19191;
+    outline: 3px solid var(--accent-color);
     outline-offset: 4px;
     border-radius: 5px;
 }
 
 button:focus-visible {
-    outline: 3px solid #f19191;
+    outline: 3px solid var(--accent-color);
     outline-offset: 4px;
     border-radius: 5px;
 }

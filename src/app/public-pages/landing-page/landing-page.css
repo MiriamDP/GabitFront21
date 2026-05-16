@@ -127,14 +127,14 @@ img {
         transform: translateX(0);
     }
     50% {
-        background-color: #f19191;
+        background-color: var(--accent-color);
         color: white;
         transform: translateX(250px);
 
     }
     100% {
         scale: 1.25;
-        background-color: #f19191;
+        background-color: var(--accent-color);
         color: white;
         transform: translateX(250px);
 
@@ -536,7 +536,7 @@ footer > p {
 
 /* ── Accesibilidad ── */
 a:focus-visible {
-    outline: 3px solid #f19191;
+    outline: 3px solid var(--accent-color);
     outline-offset: 4px;
     border-radius: 5px;
 }

@@ -10,7 +10,7 @@ import { LucideUser } from '@lucide/angular';
   selector: 'sign-up-form',
   imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink,LucideUser],
   templateUrl: './sign-up-form.html',
-  styleUrl: './sign-up-form.css',
+  styleUrls: ['./sign-up-form.css','../../../../shared/styles/accesibility.css'],
 })
 export class SignUpForm {
 
