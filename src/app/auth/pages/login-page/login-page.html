@@ -50,10 +50,10 @@
 
     </svg>
 
-    <div class="form-wrapper">
+    <div class="form-wrapper" aria-label="Formulario de login">
         <login-form (submitForm)="onLogin($event)" [resetPassword]="resetPassword()" [isLoading]="isLoading()"></login-form>
         @if(errorMessage()){
-            <div class="error-banner">
+            <div class="error-banner" aria-label="Mensaje de error">
                 <p>{{ errorMessage() }}</p>
             </div>
         }

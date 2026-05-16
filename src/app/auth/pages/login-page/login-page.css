@@ -135,3 +135,17 @@ main {
 @media (max-width: 768px) {
     main { padding: 1.5rem; }
 }
+
+
+
+/* ── Accesibilidad ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .particle {
+        animation-duration: 8s;
+    }
+
+    .sparkle {
+        animation-duration: 10s;
+    }
+}
