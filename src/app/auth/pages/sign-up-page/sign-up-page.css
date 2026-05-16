@@ -76,7 +76,7 @@ main {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 480px;
+    max-width: 900px;
 }
 
 /* ── Error banner ── */

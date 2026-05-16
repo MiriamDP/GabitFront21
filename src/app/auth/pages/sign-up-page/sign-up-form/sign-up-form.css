@@ -7,10 +7,21 @@
 }
 
 .card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+
+    
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 2rem;
 }
+
+.row{
+    grid-column: 1/-1;
+}
+
+button.row{
+    justify-self: center;
+}
+
 
 /* ── Título ── */
 legend {
@@ -19,6 +30,7 @@ legend {
     color: var(--primary-color);
     margin-bottom: 0.5rem;
     line-height: 1.2;
+    grid-column: 1/-1;
 }
 
 /* ── Grupos de campo ── */
@@ -78,6 +90,15 @@ input[type="file"] {
     color: var(--text-light);
     font-size: 0.9rem;
     cursor: pointer;
+    font-size: 0;
+    position: relative;
+    height: 3rem;
+}
+input[type="file"]::after{
+    content: 'Elige una imagen de perfil';
+    position: absolute;
+    font-size: 1rem;
+    height: 1.25rem;
 }
 
 input[type="file"]::file-selector-button {
@@ -93,7 +114,7 @@ input[type="file"]::file-selector-button {
     margin: 0.25rem 0;
 }
 
-.photo-preview img {
+.photo-preview img, .photo-preview svg {
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -222,9 +243,14 @@ label{
 }
 
 /* ── Responsive ── */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     :host {
         padding: 1.75rem;
+    }
+
+    .card{
+        display: flex;
+        flex-direction: column;
     }
 
     legend {

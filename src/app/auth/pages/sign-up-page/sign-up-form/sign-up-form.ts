@@ -4,10 +4,11 @@ import { ErrorMessageInput } from '@shared/components/error-message-input/error-
 import { FormUtils } from '@utils/form-utils';
 import { imageValidator } from '@shared/validators/image.validator';
 import { RouterLink } from '@angular/router';
+import { LucideUser } from '@lucide/angular';
 
 @Component({
   selector: 'sign-up-form',
-  imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink],
+  imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink,LucideUser],
   templateUrl: './sign-up-form.html',
   styleUrl: './sign-up-form.css',
 })
