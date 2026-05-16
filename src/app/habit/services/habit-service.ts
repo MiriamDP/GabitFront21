@@ -154,7 +154,7 @@ export class HabitService {
   }
 
   suscribeTo(id: number) {
-    return this.http.get(`${baseUrl}/suscribe/${id}`);
+    return this.http.post<ApiResponse<any>>(`${baseUrl}/subscribe/${id}`, {});
   }
 
   editHabitGeneralInfo(habit: Habit, id: number) {
