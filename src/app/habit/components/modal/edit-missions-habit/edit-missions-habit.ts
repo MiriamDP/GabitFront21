@@ -90,12 +90,12 @@ export class EditMissionsHabit {
 	}
 
 	createMissionFormGroup(): FormGroup {
-		return this.fb.group({
-			idHabit:[null],
-			description: ['', [Validators.required, Validators.minLength(5)]],
-			points: [10, [Validators.required, Validators.min(1)]],
-		})
-	}
+    return this.fb.group({
+        idMission: [null],
+        description: ['', [Validators.required, Validators.minLength(5)]],
+        points: [10, [Validators.required, Validators.min(1)]],
+    })
+}
 
 	removeMission(levelIndex: number, missionIndex: number) {
 		const missionsArray = this.getMissionsLevelArray(levelIndex);
@@ -112,21 +112,21 @@ export class EditMissionsHabit {
 	}
 
 	onSubmit() {
-		this.missionsForm.markAllAsTouched();
-		if (this.missionsForm.valid) {
-			let missionsEdited=HabitEditMapper.missionLevelToEditRequest(this.missionsForm, this.levelDetails, this.habit().idHabit);
-			console.log(missionsEdited);
-			this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({ 
-			  next:()=>{
-			    this.submit.emit(true);
-				this.close.emit(true);
-			    console.log('Se ha actualizado correctamente');
-			  },
-			  error:(err)=>{
-			    console.error('Ha ocurrido un error');
-				console.error(err);
-			  }
-			})
-		}
-	}
+    this.missionsForm.markAllAsTouched();
+    if (this.missionsForm.valid) {
+        let missionsEdited = HabitEditMapper.missionLevelToEditRequest(this.missionsForm, this.levelDetails);
+        console.log(missionsEdited);
+        this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({
+          next:()=>{
+            this.submit.emit(true);
+            this.close.emit(true);
+            console.log('Se ha actualizado correctamente');
+          },
+          error:(err)=>{
+            console.error('Ha ocurrido un error');
+            console.error(err);
+          }
+        })
+    }
+}
 }
