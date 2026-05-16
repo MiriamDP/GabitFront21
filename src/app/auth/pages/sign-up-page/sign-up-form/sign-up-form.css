@@ -188,6 +188,39 @@ button.dis {
     box-shadow: none;
 }
 
+.form-group-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    font-size: 0.9rem;
+    color: var(--text-light);
+
+    margin-top: 0.5rem;
+}
+.form-group-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+
+    margin-top: 0.2rem;
+
+    flex-shrink: 0;
+
+    box-shadow: none;
+    outline-offset: 2px;
+    accent-color: var(--primary-color);
+}
+
+label{
+    font-family: var(--font-body);
+    a{
+        color: var(--primary-color);
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+}
+
 /* ── Responsive ── */
 @media (max-width: 480px) {
     :host {
@@ -201,4 +234,46 @@ button.dis {
     button {
         width: 100%;
     }
+}
+
+/* ── Toggle contraseña ── */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    align-self: center;
+    margin: 0;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.toggle-password svg {
+    width: 18px;
+    height: 18px;
 }

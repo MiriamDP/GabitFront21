@@ -2,7 +2,7 @@ import { AbstractControl, Form, FormGroup, ValidationErrors } from "@angular/for
 
 export class FormUtils{
     static emailPattern='^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
-    static passwordPattern='^.{8,}$'; //de momento solo valida que sean 8 caracteres
+    static passwordPattern='^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$'; //de momento solo valida que sean 8 caracteres
 
     /**
      * Recibe el formulario y el campo a validar del mismo. Si el campo contiene errores de validacion

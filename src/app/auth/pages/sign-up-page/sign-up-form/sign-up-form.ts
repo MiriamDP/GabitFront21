@@ -18,13 +18,16 @@ export class SignUpForm {
   previewUrl = signal('');
   submitForm = output<FormGroup>();
   isLoading = input.required();
+  showPassword = signal(false);
+  showPasswordConfirm = signal(false);
 
   signUpForm: FormGroup = this.fb.group({
     username: ['', [Validators.required]],
     email: ['', [Validators.required, Validators.pattern(this.formUtils.emailPattern)]],
     photo: [null, [imageValidator()]],
     password: ['', [Validators.required, Validators.pattern(this.formUtils.passwordPattern)]],
-    password_confirmation: ['', [Validators.required]]
+    password_confirmation: ['', [Validators.required]],
+    terms:[false,[Validators.required]]
   }, {
     validators: [this.formUtils.isFieldOneEqualTwo('password', 'password_confirmation')]
   });
@@ -53,6 +56,14 @@ export class SignUpForm {
     control?.markAsTouched();
     control?.updateValueAndValidity();
     this.previewUrl.set('');
+  }
+
+  togglePassword(confirm: boolean=false) {
+    if(confirm){
+      this.showPasswordConfirm.set(!this.showPasswordConfirm());
+    }else{
+      this.showPassword.set(!this.showPassword());
+    }
   }
 
   onSubmit() {
