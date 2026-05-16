@@ -47,7 +47,7 @@ export class FormUtils{
                 case 'minlength': return `El campo debe tener al menos ${errors["minlength"]?.requiredLength} carácteres`;
                 case 'pattern':
                     if(errors['pattern'].requiredPattern==FormUtils.passwordPattern){
-                        return "La contraseña no cumple el patrón";
+                        return "La contraseña debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial";
                     }
                     if(errors['pattern'].requiredPattern==FormUtils.emailPattern){
                         return "El email no es correcto. El email debe tener el siguiente formato micorreo@mail.com";
