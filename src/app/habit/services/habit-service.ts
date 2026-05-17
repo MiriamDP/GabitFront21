@@ -115,7 +115,7 @@ export class HabitService {
   }
 
   leaveHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/leave`, {}).pipe(
+    return this.http.patch(`${baseUrl}/${habitId}/leave`, {}).pipe(
       tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
@@ -124,7 +124,7 @@ export class HabitService {
   }
 
   restartHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/restart`, {}).pipe(
+    return this.http.patch(`${baseUrl}/${habitId}/restart`, {}).pipe(
       tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
