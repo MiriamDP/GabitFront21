@@ -4,7 +4,7 @@
 <nav class="sidebar">
   <!-- Logo -->
   <div class="sidebar-header">
-    <img src="assets/logoAzulCorrecto.png" alt="Gabit Logo" class="logo">
+    <img src="assets/logoAzulCorrecto.png" alt="Logo de gabit" class="logo">
   </div>
 
   <app-user-navbar [user]="user()"></app-user-navbar>
@@ -12,24 +12,22 @@
   <!-- Navigation Menu -->
   <ul class="nav-menu">
     @for (route of routes; track $index) {
-        <li (click)="closeMenu()" [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
+        <a (click)="closeMenu()" [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
             paths: 'exact',
             queryParams: 'ignored',
             matrixParams: 'ignored',
             fragment: 'ignored'
           }">
-            <svg [lucideIcon]="route.iconObj"></svg>
-            <!-- <lucide-icon [img]="route.iconObj" [size]="20"></lucide-icon> -->
+            <svg [lucideIcon]="route.iconObj" aria-hidden="true"></svg>
             <span>{{route.data?.['title']}}</span>
-        </li>
+        </a>
     }
   </ul>
 
   <!-- Logout Button -->
   <div class="sidebar-footer">
     <button class="btn-logout" (click)="logout()">
-      <svg lucideLogOut></svg>
-      <!-- <lucide-icon [img]="logOutIcon" [size]="20" class="my-icon"></lucide-icon> -->
+      <svg lucideLogOut aria-hidden="true"></svg>
       <span>Cerrar sesión</span>
     </button>
   </div>

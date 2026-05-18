@@ -100,7 +100,7 @@ main {
     .path-line--right {
         display: none;
     }
-
+    
 }
 
 @media (max-width: 480px) {
@@ -108,4 +108,17 @@ main {
         padding: 1.5rem;
     }
     
+}
+
+
+/* ── Accesibilidad ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .path-dot {
+        animation-duration: 8s;
+    }
+
+    .path-line {
+        animation-duration: 10s;
+    }
 }
