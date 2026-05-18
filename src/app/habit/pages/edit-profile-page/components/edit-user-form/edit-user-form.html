@@ -1,18 +1,31 @@
 <form class="card" method="post" [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
     <legend>Tus datos</legend>
     <div class="form-group">
-        <input type="text" name="username" placeholder="Nombre de usuario"
-             formControlName="username">
-        <app-error-message-input [formGroup]="editUserForm" fieldName="username"></app-error-message-input>
+        <label class="sr-only" for="username">Nombre de usuario</label>
+        
+        <input type="text" placeholder="Nombre de usuario"
+        formControlName="username" [attr.aria-invalid]="
+                    editUserForm.get('username')?.invalid &&
+                    editUserForm.get('username')?.touched
+                    " aria-describedby="username-error">
+        <app-error-message-input id="username-error" aria-live="polite" [formGroup]="editUserForm" fieldName="username"></app-error-message-input>
     </div>
     <div class="form-group">
-        <input type="email" name="email" placeholder="Email" formControlName="email">
-        <app-error-message-input [formGroup]="editUserForm" fieldName="email"></app-error-message-input>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" type="email" placeholder="Email" formControlName="email" [attr.aria-invalid]="
+                    editUserForm.get('email')?.invalid &&
+                    editUserForm.get('email')?.touched
+                    " aria-describedby="email-error">
+        <app-error-message-input id="email-error" aria-live="polite" [formGroup]="editUserForm" fieldName="email"></app-error-message-input>
     </div>
     <div class="form-group">
+        <label class="sr-only" for="username">Foto de perfil</label>
         <input type="file" name="photo" placeholder="Foto de perfil" accept="image/*"
-        (change)="onFileSelected($event)">
-        <app-error-message-input [formGroup]="editUserForm" fieldName="photo"></app-error-message-input>
+        (change)="onFileSelected($event)" [attr.aria-invalid]="
+                    editUserForm.get('photo')?.invalid &&
+                    editUserForm.get('photo')?.touched
+                    " aria-describedby="photo-error">
+        <app-error-message-input id="photo-error" aria-live="polite" [formGroup]="editUserForm" fieldName="photo"></app-error-message-input>
     </div>
     @if(editUserForm.controls['photo'].valid && editUserForm.controls['photo'].value!==null){
         <div>

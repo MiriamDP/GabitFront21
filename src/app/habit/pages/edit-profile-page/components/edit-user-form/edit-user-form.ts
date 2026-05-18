@@ -9,13 +9,13 @@ import { FormUtils } from '@utils/form-utils';
   selector: 'app-edit-user-form',
   imports: [ErrorMessageInput,ReactiveFormsModule],
   templateUrl: './edit-user-form.html',
-  styleUrl: './edit-user-form.css',
+  styleUrls: ['./edit-user-form.css','../../../../../shared/styles/accesibility.css'],
 })
 export class EditUserForm {
   private fb = inject(FormBuilder);
-  formUtils = FormUtils; //se inyecta la libreria de utilidades para los formularios
+  formUtils = FormUtils; 
   previewUrl=signal('');
-  submitForm=output<FormGroup>(); //señal para emitir
+  submitForm=output<FormGroup>();
   isLoading=input.required();
   user=input.required<User|null>();
   reset=input.required<boolean>();
@@ -24,7 +24,8 @@ export class EditUserForm {
       username: this.user()?.username,
       email: this.user()?.email,
     })
-  })
+  });
+
   resetEffect=effect(()=>{
     this.reset();
 
@@ -42,7 +43,7 @@ export class EditUserForm {
   })
   
   editUserForm: FormGroup = this.fb.group({
-    username: [''], //validacion asincrona que indique que ya esta cogido o no el username
+    username: [''],
     email: ['', [Validators.pattern(this.formUtils.emailPattern)]],
     photo: [null,[imageValidator()]],
   })

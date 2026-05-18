@@ -1,6 +1,5 @@
 :host {
     display: flex;
-    /* Esto activa el modo "Lado a Lado" */
     width: 100%;
 }
 
@@ -16,7 +15,8 @@ h1 {
     display: flex;
     gap: 1rem;
     flex-direction: column;
-    box-shadow: 5px 5px 5px var(--shadow-light), -5px -5px 5px var(--shadow-light);
+    box-shadow: 5px 5px 5px var(--shadow-dark), -5px -5px 5px var(--shadow-light);
+    width: 100%;
 }
 
 input {
@@ -28,7 +28,7 @@ input {
     border: none;
     border-radius: 2em;
     padding: 0 2em;
-    box-shadow: 5px 5px 5px var(--shadow-light) inset, -5px -5px 5px var(--shadow-light) inset;
+    box-shadow: 5px 5px 5px var(--shadow-dark) inset, -5px -5px 5px var(--shadow-light) inset;
 }
 
 button {
@@ -41,7 +41,7 @@ button {
     font-size: 1.2rem;
     align-self: center;
     border: none;
-    box-shadow: 5px 5px 5px var(--shadow-light), -10px -10px 10px var(--shadow-light);
+    box-shadow: 5px 5px 5px var(--shadow-dark), -10px -10px 10px var(--shadow-light);
     cursor: pointer;
     transition: box-shadow 0.35s, background-color 0.35s;
     font-family: var(--font-body);
@@ -92,9 +92,7 @@ label {
     align-items: center;
 }
 
-.card {
-    width: 100%;
-}
+
 
 .btn-delete {
     width: 30%;
@@ -121,11 +119,40 @@ label {
     box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
 }
 
-input[type="file"]::file-selector-button {
-    display: none;
-}
 
 input[type="file"]{
     align-content: center;
     color: var(--primary-color);
 }
+
+input[type="file"]::after{
+    content: ' Elige una imagen de perfil';
+    position: absolute;
+    font-size: 1rem;
+    height: 1.25rem;
+}
+
+input[type="file"]::file-selector-button {
+    display: none;
+}
+/* input[type="file"] {
+    height: auto;
+    padding: 0.75rem 1.5rem;
+    align-content: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-size: 0;
+    position: relative;
+    height: 3rem;
+}
+input[type="file"]::after{
+    content: 'Elige una imagen de perfil';
+    position: absolute;
+    font-size: 1rem;
+    height: 1.25rem;
+}
+
+input[type="file"]::file-selector-button {
+    display: none;
+} */
