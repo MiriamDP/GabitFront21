@@ -9,10 +9,11 @@ import { Filter } from '@shared/interfaces/filter';
   selector: 'app-filter-side-panel',
   imports: [LucideSquareX,LucideDynamicIcon],
   templateUrl: './filter-side-panel.html',
-  styleUrl: './filter-side-panel.css',
+  styleUrls: ['./filter-side-panel.css','../../../shared/styles/accesibility.css'],
 })
 export class FilterSidePanel {
   private habitSvc=inject(HabitService);
+
   open=input.required<boolean>();
   closePanel=output<boolean>();
   filters=output<Filter>();
@@ -20,7 +21,6 @@ export class FilterSidePanel {
   selectedCategories:number[]=[];
 
   filtersEffect=effect(()=>{
-    console.log('Categorias del padre ', this.filtersSeleted().categories);
     const categories=this.filtersSeleted()?.categories ?? [];
     this.selectedCategories=[...categories];
   })

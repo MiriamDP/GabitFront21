@@ -19,5 +19,8 @@ a:focus-visible {
 button:focus-visible {
     outline: 3px solid var(--accent-color);
     outline-offset: 4px;
-    border-radius: 5px;
+}
+
+input:focus-visible{
+    outline: 3px solid var(--accent-color);
 }

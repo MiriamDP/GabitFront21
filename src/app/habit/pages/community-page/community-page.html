@@ -1,15 +1,16 @@
 <h1>Encuentra tu próximo hábito</h1>
 <div class="filter-nav">
     <app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
-    <span class="filter-text" (click)="toggleFilter()">
-        <svg lucideSlidersVertical></svg>
+    <button class="filter-btn" (click)="toggleFilter()" [attr.aria-expanded]="showFilter()" aria-controls="filters-panel">
+        <svg lucideSlidersVertical aria-hidden="true"></svg>
         Filtros
-    </span>
+    </button>
 </div>
 @if (searchUrlParam()) {
-    <p>Mostrando resultados para {{searchUrlParam()}}</p>
+    <p aria-live="polite">Mostrando resultados para {{searchUrlParam()}}</p>
 }
-<section class="content">
+<section  aria-labelledby="habits-publics">
+    <h2 class="sr-only" id="habits-publics">Resultado de hábitos publicos</h2>
     <div class="full">
         @if (habitsResource.isLoading()) {
             <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
@@ -23,13 +24,16 @@
         @if (habitsResource.value().habits.length===0) {
             <app-empty-state title="No hay hábitos públicos" subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
         }@else {
-            @for (habit of habitsResource.value().habits; track habit.idHabit) {
-                <comunity-habit-card [habit]="habit"></comunity-habit-card>
-            }
+            <ul class="content">
+                @for (habit of habitsResource.value().habits; track habit.idHabit) {
+                    <li><comunity-habit-card [habit]="habit"></comunity-habit-card></li>
+                }
+            </ul>
         }
     }
 </section>
 <app-pagination [pages]="totalPages()" [currentPage]="currentPageParam()" (pageChange)="onPageChange($event)"></app-pagination>
+
 @if (showFilter()) {
-    <app-filter-side-panel [open]="showFilter()" (closePanel)="showFilter.set(false)" (filters)="filtersSelected($event)" [filtersSeleted]="filters()"></app-filter-side-panel>
+    <app-filter-side-panel id="filters-panel" [open]="showFilter()" (closePanel)="showFilter.set(false)" (filters)="filtersSelected($event)" [filtersSeleted]="filters()"></app-filter-side-panel>
 }

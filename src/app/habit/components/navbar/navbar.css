@@ -110,6 +110,7 @@
 /*Para que no halla que hacer click solo en el texto*/
 span{
   width: 100%;
+  cursor: pointer;
 }
 
 .btn-logout:hover {

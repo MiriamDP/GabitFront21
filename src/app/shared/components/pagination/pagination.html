@@ -1,17 +1,17 @@
 <div class="pagination">
     <button class="page-arrow page-nav" (click)="prevPage()" [disabled]="currentPage() === 1"
         aria-label="Página anterior">
-        <svg lucideChevronLeft [size]="16"></svg>
+        <svg lucideChevronLeft [size]="16" aria-hidden="true" title="Página anterior"></svg>
     </button>
     
     @for (page of visiblePages(); track page) {
-        <button class="page-btn" [class.active]="page === currentPage()" (click)="goToPage(page)">
+        <button class="page-btn" aria-live="polite" [class.active]="page === currentPage()" (click)="goToPage(page)" title="Ir a la página {{page}}">
             {{ page }}
         </button>
     }
     
     <button class="page-arrow page-nav" (click)="nextPage()" [disabled]="currentPage() === pages()"
     aria-label="Página siguiente">
-    <svg lucideChevronRight [size]="16"></svg>
+    <svg lucideChevronRight [size]="16" aria-hidden="true" title="Página siguiente"></svg>
     </button>
 </div>

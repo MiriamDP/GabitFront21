@@ -1,3 +1,4 @@
 <div class="search-bar">
-    <input class="search-input" type="text" [formControl]="searchControl" (keydown.enter)="onEnter()" placeholder="Buscar hábitos...">
+    <label class="sr-only" for="search">Barra de búsqueda</label>
+    <input id="search" class="search-input" type="text" [formControl]="searchControl" (keydown.enter)="onEnter()" placeholder="Buscar hábitos por nombre...">
 </div>
