@@ -11,7 +11,7 @@ import { Category, CategoryResponse } from '../interfaces/category';
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 import { HabitCreationRequest } from '../interfaces/habit-creation-request';
 import { ApiPaginatedResponse } from '@shared/interfaces/api-paginated-response';
-import { HabitPaginated } from '../interfaces/habit-paginated';
+import { HabitPaginated, HabitSubscribedPaginated } from '../interfaces/habit-paginated';
 import { Params } from '@shared/interfaces/params';
 
 const baseUrl = `${environment.baseUrl}/habits`;
@@ -39,6 +39,16 @@ export class HabitService {
     );
   }
 
+  getUserHabitsFiltered(params: Params):Observable<HabitSubscribedPaginated> {
+    const { page = 1, search = '', categories = [] } = params;
+
+    let httpParams = new HttpParams().set('page', page).set('search', search);
+    return this.http.get<ApiPaginatedResponse<HabitSuscribed[]>>(`${baseUrl}`, { params: httpParams }).pipe(
+      tap(resp=>console.log(resp)),
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
+    )
+  }
+
   getUserStats(): Observable<UserStats> {
     return this.http.get<ApiResponse<UserStats>>(`${baseUrl}/stats`).pipe(
       map(resp => resp.data)
@@ -51,7 +61,7 @@ export class HabitService {
     );
   }
 
-  getAllPublicHabits(params: Params) {
+  getAllPublicHabits(params: Params):Observable<HabitPaginated> {
     const { page = 1, search = '', categories = [] } = params;
 
     let httpParams = new HttpParams().set('page', page).set('search', search);
@@ -62,13 +72,7 @@ export class HabitService {
 
 
     return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`, { params: httpParams }).pipe(
-      tap(resp => console.log('Datos del backend: ', resp)),
-      map(resp => ({ habits: resp.data, pages: resp.meta.last_page })),
-      tap(resp => {
-        console.log('Datos transformados', resp);
-      }
-      ),
-
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
     )
   }
 
