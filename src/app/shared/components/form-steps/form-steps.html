@@ -6,10 +6,12 @@
               [class.disabled]="!validSteps().includes($index + 1)">
               <div class="step-circle">
                 <span>{{ $index+1 }}</span>
-                <!-- <lucide-icon *ngIf="currentStep > step" name="check" class="check-icon" [size]="20"></lucide-icon> -->
               </div>
               <span class="step-label">
-                {{step}} @if(!validSteps().includes($index+1)){ : Bloqueado }
+                {{step}} 
+                @if(!validSteps().includes($index+1)){ 
+                  : Bloqueado 
+                }
               </span>
             </div>
         }

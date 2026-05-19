@@ -5,7 +5,7 @@ import { FormGroup } from '@angular/forms';
 import { SignUpRequest } from '@auth/interfaces/sign-up-request';
 import { fileToBase64 } from '@utils/file-convert-utils';
 import { Router } from '@angular/router';
-import { ERROR_MESSAGES } from '@utils/errorMessageBackendTranslator';
+import { ERROR_MESSAGES } from '@utils/error-message-backend-translator';
 
 @Component({
   selector: 'app-sign-up-page',

@@ -58,6 +58,7 @@
   box-shadow:
     inset 4px 4px 8px rgba(174, 188, 188, 0.55),
     inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    border-width: 4px;
   transform: translateY(0);
 }
 
@@ -115,6 +116,10 @@
   box-shadow:
     inset 3px 3px 6px rgba(0, 0, 0, 0.25),
     inset -3px -3px 6px rgba(255, 255, 255, 0.4);
+}
+
+fieldset{
+  border: none;
 }
 
 @media (max-width: 768px) {
