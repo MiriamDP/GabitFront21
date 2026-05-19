@@ -92,18 +92,22 @@ export class HabitService {
   }
 
   getUserCreatedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/created-by-user`);
-  }
-  getUserPausedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/paused`).pipe(
-      tap(resp => console.log(resp))
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/created-by-user`).pipe(
+        map(resp => resp.data)
     );
-  }
+}
+
+ getUserPausedHabits(): Observable<HabitLibrary[]> {
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/paused`).pipe(
+        map(resp => resp.data)
+    );
+}
 
   getCompletedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/completed`);
-
-  }
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/completed`).pipe(
+        map(resp => resp.data)
+    );
+}
 
   deleteHabit(habitId: number) {
     return this.http.delete(`${baseUrl}/${habitId}/delete`).pipe(

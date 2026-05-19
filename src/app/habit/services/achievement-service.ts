@@ -18,14 +18,14 @@ export class AchievementService {
   completedAchievements=computed(()=>this._completedAchievements())
   uncompletedAchievements=computed(()=>this._uncompletedAchievements())
 
-  getAchievements(): Observable<AchievementResponse>{
+ getAchievements(): Observable<AchievementResponse> {
     const url = `${baseUrl}/achievements`;
     return this.http.get<AchievementResponse>(url).pipe(
-      tap(resp=>{
-        this._uncompletedAchievements.set(resp.uncompleted);
-        this._completedAchievements.set(resp.completed);
-      })
+        tap(resp => {
+            this._uncompletedAchievements.set(resp.data.uncompleted);
+            this._completedAchievements.set(resp.data.completed);
+        })
     );
-  }
+}
 
 }
