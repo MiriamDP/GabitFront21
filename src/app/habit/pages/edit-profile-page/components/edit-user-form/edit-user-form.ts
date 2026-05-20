@@ -19,11 +19,16 @@ export class EditUserForm {
   isLoading=input.required();
   user=input.required<User|null>();
   reset=input.required<boolean>();
+  photoDeleted=signal(false);
+  deleteActualPhoto=output<boolean>();
+
   userEffect=effect(()=>{
     this.editUserForm.patchValue({
       username: this.user()?.username,
       email: this.user()?.email,
-    })
+    });
+
+    this.previewUrl.set(this.user()?.photo??'');
   });
 
   resetEffect=effect(()=>{
@@ -39,7 +44,8 @@ export class EditUserForm {
     });
     this.editUserForm.get('photo')?.setValue(null);
 
-    this.previewUrl.set('');
+    this.previewUrl.set(user.photo??'');
+    
   })
   
   editUserForm: FormGroup = this.fb.group({
@@ -66,11 +72,34 @@ export class EditUserForm {
   
   }
 
+  deletePhoto(){
+    this.editUserForm.get('photo')?.setValue('');
+    this.editUserForm.get('photo')?.markAsDirty();
+    this.editUserForm.get('photo')?.markAsTouched();
+    this.editUserForm.get('photo')?.updateValueAndValidity();
+    this.previewUrl.set('');
+    this.photoDeleted.set(true);
+  }
+  resetPhoto(){
+    this.editUserForm.get('photo')?.setValue(null);
+    this.editUserForm.get('photo')?.markAsDirty();
+    this.editUserForm.get('photo')?.markAsTouched();
+    this.editUserForm.get('photo')?.updateValueAndValidity();
+    this.previewUrl.set(this.user()?.photo??'');
+
+    this.photoDeleted.set(false);
+  }
+
   onSubmit() {
     this.editUserForm.markAllAsTouched();
 
+    console.log(this.editUserForm.value)
+
     if (this.editUserForm.valid) {
       this.submitForm.emit(this.editUserForm);
+      if(this.photoDeleted()){
+        this.deleteActualPhoto.emit(true);
+      }
     }
 
     return;

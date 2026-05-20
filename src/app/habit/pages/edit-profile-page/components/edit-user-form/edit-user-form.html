@@ -1,37 +1,63 @@
-<form class="card" method="post" [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
-    <legend>Tus datos</legend>
-    <div class="form-group">
-        <label class="sr-only" for="username">Nombre de usuario</label>
-        
-        <input type="text" placeholder="Nombre de usuario"
-        formControlName="username" [attr.aria-invalid]="
+<form class="card"  method="post" [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
+
+    <fieldset class="form">
+        <legend>Tus datos</legend>
+        <div class="form-group">
+            <label class="sr-only" for="username">Nombre de usuario</label>
+
+            <input type="text" placeholder="Nombre de usuario" formControlName="username" [attr.aria-invalid]="
                     editUserForm.get('username')?.invalid &&
                     editUserForm.get('username')?.touched
                     " aria-describedby="username-error">
-        <app-error-message-input id="username-error" aria-live="polite" [formGroup]="editUserForm" fieldName="username"></app-error-message-input>
-    </div>
-    <div class="form-group">
-        <label class="sr-only" for="email">Email</label>
-        <input id="email" type="email" placeholder="Email" formControlName="email" [attr.aria-invalid]="
+            <app-error-message-input id="username-error" aria-live="polite" [formGroup]="editUserForm"
+                fieldName="username"></app-error-message-input>
+        </div>
+        <div class="form-group">
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" type="email" placeholder="Email" formControlName="email" [attr.aria-invalid]="
                     editUserForm.get('email')?.invalid &&
                     editUserForm.get('email')?.touched
                     " aria-describedby="email-error">
-        <app-error-message-input id="email-error" aria-live="polite" [formGroup]="editUserForm" fieldName="email"></app-error-message-input>
-    </div>
-    <div class="form-group">
-        <label class="sr-only" for="username">Foto de perfil</label>
-        <input type="file" name="photo" placeholder="Foto de perfil" accept="image/*"
-        (change)="onFileSelected($event)" [attr.aria-invalid]="
+            <app-error-message-input id="email-error" aria-live="polite" [formGroup]="editUserForm"
+                fieldName="email"></app-error-message-input>
+        </div>
+        <div class="form-group">
+            <label class="sr-only" for="photo">Foto de perfil</label>
+            <input id="photo" #fileInput type="file" name="photo" placeholder="Foto de perfil" accept="image/*"
+                (change)="onFileSelected($event)" [attr.aria-invalid]="
                     editUserForm.get('photo')?.invalid &&
                     editUserForm.get('photo')?.touched
                     " aria-describedby="photo-error">
-        <app-error-message-input id="photo-error" aria-live="polite" [formGroup]="editUserForm" fieldName="photo"></app-error-message-input>
-    </div>
-    @if(editUserForm.controls['photo'].valid && editUserForm.controls['photo'].value!==null){
-        <div>
-            <img [src]="previewUrl()" alt="Preview" style="max-width: 150px; border-radius: 50%;">
+            <app-error-message-input id="photo-error" aria-live="polite" [formGroup]="editUserForm"
+                fieldName="photo"></app-error-message-input>
         </div>
-    }
 
-    <button [disabled]="editUserForm.invalid || editUserForm.errors || isLoading()" [class.dis]="editUserForm.invalid || editUserForm.errors || isLoading()">Guardar cambios</button>
+    </fieldset>
+    <fieldset class="photo">
+
+        @if(editUserForm.controls['photo'].valid && editUserForm.controls['photo'].value!==null){
+            <div>
+                <img class="image-preview" [src]="previewUrl()" alt="Preview">
+            </div>
+        }@else{
+            @if (user()?.photo && !photoDeleted()) {
+                <div>
+                    <img class="image-preview" [src]="previewUrl()" alt="Preview">
+                </div>
+            }@else {
+                <div>
+                    <div class="user-avatar">
+                        {{ user()?.username?.charAt(0)?.toUpperCase() || 'U' }}
+                    </div>
+                </div>
+            }
+            
+        }
+        <div class="btn-photo">
+            <button class="btn-delete" type="button" (click)="deletePhoto()">Eliminar foto</button>
+            <button class="btn-restore" type="button" (click)="resetPhoto()">Restablecer foto</button>
+        </div>
+    </fieldset>
+    <button [disabled]="editUserForm.invalid || editUserForm.errors || isLoading()"
+        [class.dis]="editUserForm.invalid || editUserForm.errors || isLoading()">Guardar cambios</button>
 </form>
