@@ -51,18 +51,19 @@ export class AuthService {
 
   login(credentials: LoginRequest): Observable<boolean> {
     return this.http.post<AuthResponse>(`${baseUrl}/login`, credentials).pipe(
-      tap(resp => {
-        this._user.set(resp.user);
-        this._token.set(resp.access_token);
-        localStorage.setItem('token', resp.access_token);
-        localStorage.setItem('user', JSON.stringify(resp.user));
-      }),
-      map(() => true),
-      catchError((error: any) => {
-        return of(false); //emitimos un observable con valor falso
-      })
+        //si la respuesta no tiene errores
+        tap(resp => {
+            this._user.set(resp.data.user);
+            this._token.set(resp.data.access_token);
+            localStorage.setItem('token', resp.data.access_token);
+            localStorage.setItem('user', JSON.stringify(resp.data.user));
+        }),
+        map(() => true),
+        catchError((error: any) => {
+            return of(false);
+        })
     );
-  }
+}
 
   //esta añadiendo en una de las ramas mias
   checkStatus(): Observable<boolean> {
@@ -120,32 +121,29 @@ export class AuthService {
   }
 
   //registro
-  signUp(data: SignUpRequest):Observable<any>
-  {
+ signUp(data: SignUpRequest): Observable<any> {
     return this.http.post<AuthResponse>(`${baseUrl}/register`, data).pipe(
-    tap(resp => {
-      this._user.set(resp.user);
-      this._token.set(resp.access_token);
-      localStorage.setItem('token', resp.access_token);
-      localStorage.setItem('user', JSON.stringify(resp.user));
+        tap(resp => {
+            this._user.set(resp.data.user);
+            this._token.set(resp.data.access_token);
+            localStorage.setItem('token', resp.data.access_token);
+            localStorage.setItem('user', JSON.stringify(resp.data.user));
+        }),
+        map(() => true),
+        catchError((error: HttpErrorResponse) => {
+            return of(error.error.message);
+        })
+    );
+}
 
-
-    }),
-    map(() => true),
-    catchError((error: HttpErrorResponse) => {
-      return of(error.error.message);
-    })
-  );
-  }
-
-  updateUser(newData: UserRequest, id: number):Observable<UserResponse>{
-    return this.http.put<UserResponse>(`${baseUrl}/user/${id}`,newData).pipe(
-      tap((resp)=>{
-        this._user.set(resp.user);
-        localStorage.setItem('user', JSON.stringify(resp.user));
-      })
-    )
-  }
+  updateUser(newData: UserRequest, id: number): Observable<UserResponse> {
+    return this.http.put<UserResponse>(`${baseUrl}/user/${id}`, newData).pipe(
+        tap((resp) => {
+            this._user.set(resp.data.user);
+            localStorage.setItem('user', JSON.stringify(resp.data.user));
+        })
+    );
+}
 
   deleteUser(){
     return this.http.delete(`${baseUrl}/user/${this._user()?.idUser}`).pipe(

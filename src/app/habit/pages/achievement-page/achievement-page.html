@@ -8,18 +8,18 @@
         @if (achivementsResource.error() && !achivementsResource.isLoading()) {
             <app-error-state role="status" aria-live="polite" (retry)="achivementsResource.reload()"></app-error-state>
         }
-        @if(achivementsResource.hasValue() && achivementsResource.value().completed.length===0){
-            <app-empty-state role="status" aria-live="polite" title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+        @if(achivementsResource.hasValue() && achivementsResource.value().data.completed.length===0){
+            <app-empty-state title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
         }
         
     </div>
     @if (achivementsResource.hasValue()) {
         @if (filterAchievement()=="achieved") {
-            @for (achievement of achivementsResource.value().completed; track achievement.idAchievement) {
+            @for (achievement of achivementsResource.value().data.completed; track achievement.idAchievement)  {
                 <app-achievement-card [achievement]="achievement"></app-achievement-card>
             }
         }@else {
-            @for (achievement of achivementsResource.value().uncompleted; track $index) {
+           @for (achievement of achivementsResource.value().data.uncompleted; track $index) {
                 <app-achievement-uncompleted-card [achievement]="achievement"></app-achievement-uncompleted-card>
             }
         }
