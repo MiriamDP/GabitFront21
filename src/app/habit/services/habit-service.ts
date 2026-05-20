@@ -92,18 +92,22 @@ export class HabitService {
   }
 
   getUserCreatedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/created-by-user`);
-  }
-  getUserPausedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/paused`).pipe(
-      tap(resp => console.log(resp))
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/created-by-user`).pipe(
+        map(resp => resp.data)
     );
-  }
+}
+
+ getUserPausedHabits(): Observable<HabitLibrary[]> {
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/paused`).pipe(
+        map(resp => resp.data)
+    );
+}
 
   getCompletedHabits(): Observable<HabitLibrary[]> {
-    return this.http.get<HabitLibrary[]>(`${baseUrl}/completed`);
-
-  }
+    return this.http.get<ApiResponse<HabitLibrary[]>>(`${baseUrl}/completed`).pipe(
+        map(resp => resp.data)
+    );
+}
 
   deleteHabit(habitId: number) {
     return this.http.delete(`${baseUrl}/${habitId}/delete`).pipe(
@@ -115,7 +119,7 @@ export class HabitService {
   }
 
   leaveHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/leave`, {}).pipe(
+    return this.http.patch(`${baseUrl}/${habitId}/leave`, {}).pipe(
       tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
@@ -124,7 +128,7 @@ export class HabitService {
   }
 
   restartHabit(habitId: number) {
-    return this.http.put(`${baseUrl}/${habitId}/restart`, {}).pipe(
+    return this.http.patch(`${baseUrl}/${habitId}/restart`, {}).pipe(
       tap(() => {
         this.suscribedHabitsCache.set([]);
         this.getUserHabits().subscribe();
@@ -154,7 +158,7 @@ export class HabitService {
   }
 
   suscribeTo(id: number) {
-    return this.http.get(`${baseUrl}/suscribe/${id}`);
+    return this.http.post<ApiResponse<any>>(`${baseUrl}/subscribe/${id}`, {});
   }
 
   editHabitGeneralInfo(habit: Habit, id: number) {
