@@ -1,5 +1,5 @@
 .achievement{
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side),-5px -5px 5px var(--shadow-light);
+    box-shadow: 5px 5px 5px var(--shadow-dark),-5px -5px 5px var(--shadow-light);
     cursor: default;
     background-color: var(--bg-color);
     border-radius: 2em;
@@ -9,6 +9,7 @@
     position: relative;
     transition: transform 1s ease;
     transform-style: preserve-3d;
+    cursor: pointer;
 }
 
 .front{

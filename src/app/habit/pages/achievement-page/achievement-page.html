@@ -3,13 +3,13 @@
 <section class="content">
     <div class="full">
         @if (achivementsResource.isLoading()) {
-            <app-load-spinner message="Cargando logros..."></app-load-spinner>
+            <app-load-spinner role="status" aria-live="polite" message="Cargando logros..."></app-load-spinner>
         }
         @if (achivementsResource.error() && !achivementsResource.isLoading()) {
-            <app-error-state (retry)="achivementsResource.reload()"></app-error-state>
+            <app-error-state role="status" aria-live="polite" (retry)="achivementsResource.reload()"></app-error-state>
         }
         @if(achivementsResource.hasValue() && achivementsResource.value().completed.length===0){
-            <app-empty-state title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+            <app-empty-state role="status" aria-live="polite" title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
         }
         
     </div>

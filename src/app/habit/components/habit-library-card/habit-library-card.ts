@@ -30,9 +30,4 @@ export class HabitLibraryCard {
     this.action.emit({action:'pause',id:this.habit().idHabit})
   }
 
-  show(){
-    console.log('Habito: ',this.habit());
-    console.log('Origen:',this.origin());
-  }
-
 }

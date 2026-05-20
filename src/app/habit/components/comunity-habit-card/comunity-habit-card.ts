@@ -12,8 +12,4 @@ import { LucideHeart, LucideMessageCircle } from '@lucide/angular';
 })
 export class ComunityHabitCard {
   habit = input.required<Habit>();
-
-  conlog(habit: Habit){
-    console.log(habit);
-  }
 }

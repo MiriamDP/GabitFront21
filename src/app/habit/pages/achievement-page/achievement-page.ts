@@ -51,9 +51,4 @@ export class AchievementPage {
     },
   ]
 
-  console(){
-    console.log(this.achivementsResource.value()?.uncompleted);
-  }
-
-
 }

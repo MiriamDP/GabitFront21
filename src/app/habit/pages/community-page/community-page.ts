@@ -93,7 +93,6 @@ export class CommunityPage {
   filtersSelected(filters: Filter) {
     this.filters.set(filters);
     this.totalPages.set(0);
-    console.log('Vamos a llamar a onPageChange');
     this.onPageChange(1);
   }
 }

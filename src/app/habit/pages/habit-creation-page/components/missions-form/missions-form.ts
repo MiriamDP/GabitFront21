@@ -9,7 +9,7 @@ import { ErrorMessageInput } from "@shared/components/error-message-input/error-
   standalone: true,
   imports: [ReactiveFormsModule, PluralPipe, LucideSquareX, ErrorMessageInput, LucideArrowRight],
   templateUrl: './missions-form.html',
-  styleUrls: ['./missions-form.css','../../../../../shared/styles/forms.css'],
+  styleUrls: ['./missions-form.css','../../../../../shared/styles/forms.css','../../../../../shared/styles/accesibility.css'],
 
 })
 export class MissionsForm {
@@ -19,6 +19,7 @@ export class MissionsForm {
   private fb=inject(FormBuilder);
   expandedLevels:boolean[]=[];
   submit=output<boolean>();
+  missionUpdateMessage='';
 
   get levelFormGroups(): FormGroup[] {
     return this.levelDetails.controls as FormGroup[];
@@ -31,6 +32,7 @@ export class MissionsForm {
   getMissionsLevelArray(levelIndex: number):FormArray{
     return this.missionsForm.at(levelIndex) as FormArray
   }
+
   getMissionsLevelArrayFormGroup(levelIndex: number):FormGroup[]{
     return (this.missionsForm.at(levelIndex) as FormArray).controls as FormGroup[]
   }
@@ -39,6 +41,7 @@ export class MissionsForm {
     const missionArrayLevel=this.missionsForm.at(levelIndex) as FormArray;
     missionArrayLevel.push(this.createMissionFormGroup());
     this.expandedLevels[levelIndex] = true;
+    this.missionUpdateMessage=`Misión añadida al nivel ${levelIndex+1}`;
   }
 
   createMissionFormGroup():FormGroup{
@@ -46,13 +49,15 @@ export class MissionsForm {
       description: ['', [Validators.required, Validators.minLength(5)]],
       points: [10, [Validators.required, Validators.min(1)]],
       type: [this.missionTypes[0].value, Validators.required],
-      requirement: [1, [Validators.required, Validators.min(1)]]
+      requirement: [1, [Validators.required, Validators.min(1),Validators.max(10)]]
     })
   }
 
   removeMission(levelIndex: number, missionIndex: number){
     const missionsArray=this.getMissionsLevelArray(levelIndex);
     missionsArray.removeAt(missionIndex);
+    this.missionUpdateMessage=`Misión eliminada del nivel ${levelIndex+1}`;
+
   }
 
   onSubmit(){
