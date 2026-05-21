@@ -28,7 +28,7 @@ export class SignUpForm {
     photo: [null, [imageValidator()]],
     password: ['', [Validators.required, Validators.pattern(this.formUtils.passwordPattern)]],
     password_confirmation: ['', [Validators.required]],
-    terms:[false,[Validators.required]]
+    acceptedPrivacy:[false,[Validators.required]]
   }, {
     validators: [this.formUtils.isFieldOneEqualTwo('password', 'password_confirmation')]
   });

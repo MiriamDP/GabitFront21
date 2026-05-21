@@ -101,7 +101,6 @@ export class HabitService {
     const { page = 1, filter = '' } = params;
 
     let httpParams = new HttpParams().set('page', page).set('filter', filter);
-    console.log('Ruta que se llama: ',`${baseUrl}/library`)
     return this.http.get<ApiPaginatedResponse<HabitLibrary[]>>(`${baseUrl}/library`, { params: httpParams }).pipe(
       tap(resp=>console.log(resp)),
       map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),

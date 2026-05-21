@@ -47,7 +47,7 @@ p, span, input, a{
     font-family: var(--font-body);
 }
 
-p,span, h1,h2,h3,h4,h5,h6{
+p,span, h1,h2,h3,h4,h5,h6, legend{
     cursor: default;
 }
 
