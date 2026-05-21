@@ -5,7 +5,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   selector: 'join-navbar',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './join-navbar.html',
-  styleUrl: './join-navbar.css',
+  styleUrls: ['./join-navbar.css','../../../shared/styles/accesibility.css'],
 })
 export class JoinNavbar {
 

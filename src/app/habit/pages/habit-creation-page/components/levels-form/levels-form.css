@@ -64,7 +64,7 @@
 
 .slider-container .slider-value {
   text-align: center;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 1.15rem;
   font-weight: 700;
   color: #05576B;
@@ -104,7 +104,7 @@
 }
 
 .level-card .level-header .level-number {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 700;
   color: white;

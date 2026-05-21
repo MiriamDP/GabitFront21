@@ -6,14 +6,13 @@
     overflow: hidden;
 }
 
-@media (max-width: 768px) {
+@media (max-height: 900px){
     :host{
-        min-height: fit-content;
         overflow-y: scroll;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     :host{
         min-height: fit-content;
         overflow-y: scroll;

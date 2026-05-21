@@ -7,7 +7,7 @@ import { SignUpRequest } from '@auth/interfaces/sign-up-request';
 import { User } from '@auth/interfaces/user';
 import { UserRequest } from '@auth/interfaces/user-request';
 import { UserResponse } from '@auth/interfaces/user-response';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, map, Observable, of, tap } from 'rxjs';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { environment } from 'src/environments/environment';
 
@@ -21,6 +21,7 @@ type AuthStatus = 'checking' | 'authenticated' | 'not-authenticated';
 export class AuthService {
   private http = inject(HttpClient);
   private habitSvc=inject(HabitService);
+
   private _user = signal<User | null>(JSON.parse(localStorage.getItem('user')??'null'));
   private _token = signal<string | null>(localStorage.getItem('token'));
 
@@ -72,20 +73,13 @@ export class AuthService {
       return of(false);
     }
 
-    //añadir aqui una cache para no hacer peticiones todo el tiempo para el estado
-    //lo ideal seria una cookie que caduque cada cierto tiempo
-    //de forma que si la cookie esta no hace la peticion
-    //pero si no esta la hace
     return this.http.get<AuthResponse>(`${baseUrl}/check-status`, {
       headers: {
         Authorization: `Bearer ${token}`,
       }
     }).pipe(
       tap(resp => {
-        //no se setean el resto porque en la respuesta solo obtenemos true o false
-        // this._user.set(resp.user);
         this._authStatus.set('authenticated');
-        //las seteamos del local storage y no del backend porque en el backend solo obtenemos true o false, podriamos hacerlo desde el backend
         this._token.set(localStorage.getItem('token'));
         this._user.set(JSON.parse(localStorage.getItem('user')??'null'));
       }),
@@ -99,6 +93,17 @@ export class AuthService {
 
   //esta podria ser una peticion get ya que no hay informacion sensible ni hay datos que enviar
   logout() {
+    if(!this.token){
+        this._user.set(null);
+        this._token.set(null);
+        this._authStatus.set('not-authenticated');
+
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+
+        this.habitSvc.publicHabitsCache.set([]);
+        this.habitSvc.suscribedHabitsCache.set([]);
+    }
     return this.http.post(`${baseUrl}/logout`, {}).pipe(
       tap(() => {
         this._user.set(null);

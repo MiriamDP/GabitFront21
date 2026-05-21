@@ -62,7 +62,7 @@
     </div>
     @if (origin()!=='completed') {
         <div class="habit-actions">
-            @if (habit().is_owner) {
+            @if (habit().owner) {
                 <button class="delete" (click)="deleteHabit()">Borrar</button>
             }
             @if (!habit().completed_at) {

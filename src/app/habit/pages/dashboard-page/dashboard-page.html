@@ -1,94 +1,72 @@
-    <header class="dashboard-header">
-        <app-greeting [username]="username"></app-greeting>
-        <create-habit-button></create-habit-button>
-    </header>
+<header class="dashboard-header">
+    <app-greeting [username]="username"></app-greeting>
+    <create-habit-button></create-habit-button>
+</header>
 
-    <section class="stats-grid">
-        <app-stat-card statName="habits" title="Puntos conseguidos"
-            [stat]="statsResource.value()?.total_points ?? 0"
-            [icon]="icons[0]"></app-stat-card>
-        <app-stat-card statName="levels" title="Niveles superados"
-            [stat]="statsResource.value()?.total_completed_levels ?? 0"
-            [icon]="icons[1]"></app-stat-card>
-        <app-stat-card statName="missions" title="Misiones listas"
-            [stat]="statsResource.value()?.total_completed_missions ?? 0"
-            [icon]="icons[2]"></app-stat-card>
-        <app-stat-card statName="streak" title="Hábitos completados"
-            [stat]="statsResource.value()?.total_completed_habits ?? 0"
-            [icon]="icons[3]"></app-stat-card>
-    </section>
+<section class="stats-grid">
+    <app-stat-card statName="habits" title="Puntos conseguidos" [stat]="statsResource.value()?.total_points ?? 0"
+        [icon]="icons[0]"></app-stat-card>
+    <app-stat-card statName="levels" title="Niveles superados"
+        [stat]="statsResource.value()?.total_completed_levels ?? 0" [icon]="icons[1]"></app-stat-card>
+    <app-stat-card statName="missions" title="Misiones completadas"
+        [stat]="statsResource.value()?.total_completed_missions ?? 0" [icon]="icons[2]"></app-stat-card>
+    <app-stat-card statName="streak" title="Hábitos completados"
+        [stat]="statsResource.value()?.total_completed_habits ?? 0" [icon]="icons[3]"></app-stat-card>
+</section>
 
-    @if (habitsResource.isLoading()) {
-        <app-load-spinner message="Cargando tus hábitos"></app-load-spinner>
-    }
+@if (habitsResource.isLoading()) {
+<app-load-spinner message="Cargando tus hábitos"></app-load-spinner>
+}
 
-    @if (habitsResource.error() && !habitsResource.isLoading()) {
-        <app-error-state (retry)="habitsResource.reload()"></app-error-state>
-    }
+@if (habitsResource.error() && !habitsResource.isLoading()) {
+<app-error-state (retry)="habitsResource.reload()"></app-error-state>
+}
 
-    @if (habitsResource.hasValue()) {
-        <div class="habits-section">
+@if (habitsResource.hasValue()) {
+<div class="habits-section">
 
-            @if (habitsResource.value().length === 0) {
-                <div class="empty-state">
-                    <h3>No tienes hábitos aún</h3>
-                    <p>Crea tu primer hábito y comienza tu viaje de crecimiento personal</p>
-                    <button class="btn-create-empty" [routerLink]="['../habit/new']">
-                        Crear mi primer hábito
-                    </button>
-                </div>
-            } @else {
-                <div class="habits-content">
-                    <div class="section-header">
-                        <h2 class="section-title">Mis Hábitos</h2>
-                        <p class="section-subtitle">{{ habitsResource.value().length | habitCounter }}</p>
-                    </div>
-
-                    <div class="search-bar">
-                        <input type="text" class="search-input"
-                            placeholder="Buscar hábito por nombre..."
-                            [ngModel]="searchTerm()"
-                            (ngModelChange)="onSearchChange($event)" />
-                    </div>
-
-                    @if (filteredHabits().length === 0) {
-                        <div class="no-results">
-                            <p>No se han encontrado hábitos con "{{ searchTerm() }}"</p>
-                        </div>
-                    } @else {
-                        <div class="habits-grid">
-                            @for (habit of paginatedHabits(); track habit.idHabit) {
-                                <app-habit-progress-card [habit]="habit"></app-habit-progress-card>
-                            }
-                        </div>
-
-                        @if (totalPages() > 1) {
-                            <nav class="pagination" aria-label="Paginación de hábitos">
-                                <button class="page-btn page-nav"
-                                    (click)="prevPage()"
-                                    [disabled]="currentPage() === 1"
-                                    aria-label="Página anterior">
-                                    ‹
-                                </button>
-
-                                @for (page of pages(); track page) {
-                                    <button class="page-btn"
-                                        [class.active]="page === currentPage()"
-                                        (click)="goToPage(page)">
-                                        {{ page }}
-                                    </button>
-                                }
-
-                                <button class="page-btn page-nav"
-                                    (click)="nextPage()"
-                                    [disabled]="currentPage() === totalPages()"
-                                    aria-label="Página siguiente">
-                                    ›
-                                </button>
-                            </nav>
-                        }
-                    }
-                </div>
-            }
+    @if (habitsResource.value().habits.length === 0) {
+    <app-empty-state title="No tienes hábitos aún"
+        subtitle="Crea tu primer hábito y comienza tu viaje de crecimiento personal"></app-empty-state>
+    } @else {
+    <div class="habits-content">
+        <div class="section-header">
+            <h2 class="section-title">Mis Hábitos</h2>
+            <p class="section-subtitle">{{ habitsResource.value().total | habitCounter }}</p>
         </div>
+
+        <app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
+
+        @if (searchUrlParam()) {
+        <p aria-live="polite">Mostrando resultados para {{searchUrlParam()}}</p>
+        }
+        <section aria-labelledby="habits-publics">
+            <h2 class="sr-only" id="habits-publics">Tus hábitos en progreso</h2>
+            <div class="full">
+                @if (habitsResource.isLoading()) {
+                <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
+                }
+
+                @if (habitsResource.error() && !habitsResource.isLoading()) {
+                <app-error-state (retry)="habitsResource.reload()"></app-error-state>
+                }
+            </div>
+            @if(habitsResource.hasValue()){
+            @if (habitsResource.value().habits.length===0) {
+            <app-empty-state title="No hay hábitos públicos"
+                subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
+            }@else {
+            <ul class="content">
+                @for (habit of habitsResource.value().habits; track habit.idHabit) {
+                <app-habit-progress-card [habit]="habit"></app-habit-progress-card>
+
+                }
+            </ul>
+            }
+            }
+        </section>
+        <app-pagination [pages]="totalPages()" [currentPage]="currentPageParam()" (pageChange)="onPageChange($event)"></app-pagination>
+    </div>
     }
+</div>
+}

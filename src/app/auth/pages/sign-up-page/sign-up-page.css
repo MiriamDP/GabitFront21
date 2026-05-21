@@ -1,10 +1,7 @@
 :host {
     display: flex;
     flex-direction: column;
-    width: 100%;
     min-height: 100vh;
-    font-family: 'Epilogue', sans-serif;
-    overflow: hidden;
 }
 
 main {
@@ -13,7 +10,6 @@ main {
     flex: 1;
     align-items: center;
     justify-content: center;
-    background-color: var(--bg-color-light);
     padding: 2rem;
     position: relative;
 }
@@ -80,14 +76,14 @@ main {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 480px;
+    max-width: 900px;
 }
 
 /* ── Error banner ── */
 .error-banner {
     position: relative;
     z-index: 1;
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     border-radius: 1rem;
     padding: 0.75rem 1.25rem;
     margin-top: 1rem;
@@ -104,7 +100,7 @@ main {
     .path-line--right {
         display: none;
     }
-
+    
 }
 
 @media (max-width: 480px) {
@@ -112,4 +108,17 @@ main {
         padding: 1.5rem;
     }
     
+}
+
+
+/* ── Accesibilidad ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .path-dot {
+        animation-duration: 8s;
+    }
+
+    .path-line {
+        animation-duration: 10s;
+    }
 }

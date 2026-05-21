@@ -72,7 +72,7 @@
 }
 
 .modal-content h2 {
-  font-family: var(--titles);
+  font-family: var(--font-accent);
   font-size: 1.45rem;
   color: var(--primary-color-900);
   margin: 0 0 0.3rem 0;
@@ -80,7 +80,7 @@
 }
 
 .modal-subtitle {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--primary-color-300);
   margin: 0 0 1.25rem 0;
@@ -93,7 +93,7 @@
   margin-bottom: 1.5rem;
   border-radius: 14px;
   background: linear-gradient(145deg, #eef5f5, #e2eaea);
-  font-family: var(--titles);
+  font-family: var(--font-accent);
   font-size: 1.15rem;
   color: var(--primary-color);
   box-shadow:
@@ -108,7 +108,7 @@
   color: #fff;
   border: none;
   border-radius: 14px;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;

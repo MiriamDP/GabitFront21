@@ -55,7 +55,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
   color: #64748B;
@@ -77,7 +77,7 @@
 }
 
 .creation-date {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   color: #64748B;
   font-weight: 500;

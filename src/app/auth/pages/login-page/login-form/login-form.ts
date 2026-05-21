@@ -8,17 +8,14 @@ import { RouterLink } from '@angular/router';
   selector: 'login-form',
   imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink],
   templateUrl: './login-form.html',
-  styleUrl: './login-form.css',
+  styleUrls: ['./login-form.css','../../../../shared/styles/accesibility.css'],
 })
 export class LoginForm implements OnChanges {
+  private fb = inject(FormBuilder);
 
   resetPassword = input<boolean>();
   isLoading = input.required();
-
-  private fb = inject(FormBuilder);
   formUtils = FormUtils;
-
-  // Toggle ver/ocultar contraseña
   showPassword = signal(false);
 
   loginForm: FormGroup = this.fb.group({

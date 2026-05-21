@@ -60,7 +60,6 @@ export class EditLevelHabit {
   }
 
   onSubmit(){
-    console.log(this.levelsForm.controls);
     this.levelsForm.markAllAsTouched();
     if(this.levelsForm.valid){
       let editedLevels=HabitEditMapper.levelsToEditRequest(this.levelsForm);

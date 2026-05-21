@@ -3,31 +3,32 @@
 <section class="content">
     <div class="full">
         @if(habitsResource.isLoading()){
-            <app-load-spinner message="Cargando hábitos..."></app-load-spinner>
+            <app-load-spinner aria-live="polite" role="status" message="Cargando hábitos..."></app-load-spinner>
         }
         @if(habitsResource.error() && !habitsResource.isLoading()){
-            <app-error-state (retry)="habitsResource.reload()"></app-error-state>
+            <app-error-state aria-live="polite" role="status" (retry)="habitsResource.reload()"></app-error-state>
         }
         @if (message()) {
-            <app-message-result [submitMessage]="message()"></app-message-result>
+            <app-message-result aria-live="polite" [submitMessage]="message()"></app-message-result>
         }
-        @if(habitsResource.hasValue() && habitsResource.value().length===0){
+        @if(habitsResource.hasValue() && habitsResource.value().habits.length===0){
             @if (searchHabit()==='completed') {
-                <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+                <app-empty-state aria-live="polite" role="status" title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
             }@else if (searchHabit()==='created') {
-                <app-empty-state title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
+                <app-empty-state aria-live="polite" role="status" title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
             }@else if (searchHabit()==='paused') {
-                <app-empty-state title="No tienes hábitos pausados actualmente" subtitle="Cuando pauses algún hábito aparecerá aquí" [showNewButton]="false"></app-empty-state>
+                <app-empty-state aria-live="polite" role="status" title="No has pausado ningún hábito todavía" subtitle="" [showNewButton]="false"></app-empty-state>
             }
         }
     </div>
     @if(habitsResource.hasValue()){
-        @for (habit of habitsResource.value(); track habit.idHabit) {
+        @for (habit of habitsResource.value().habits; track habit.idHabit) {
             <app-habit-library-card [habit]="habit" (action)="changeHabit($event)" [origin]="searchHabit()"></app-habit-library-card>
         }
     }
 </section>
+<app-pagination [pages]="totalPages()" [currentPage]="currentPageParam()" (pageChange)="onPageChange($event)"></app-pagination>
 
 @if (showModal()) {
-    <app-modal-delete-confirmation (close)="closeModal($event)" (deleteItem)="deleteConfirm($event)" [title]="habitTitle()" [id]="idHabitToDelete()"></app-modal-delete-confirmation>
+    <app-modal-delete-confirmation role="dialog" aria-modal="true" (close)="closeModal($event)" (deleteItem)="deleteConfirm($event)" [title]="habitTitle()" [id]="idHabitToDelete()"></app-modal-delete-confirmation>
 }
