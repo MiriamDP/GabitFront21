@@ -16,10 +16,6 @@ export class HabitProgressCard {
 
   habit=input.required<HabitSuscribed>();
 
-  print(){
-    console.log(this.habit());
-  }
-
   getCurrentLevelPercentage(): number {
     const total = this.habit().current_level_missions ?? 0;
     const completed = this.habit().current_level_completed ?? 0;

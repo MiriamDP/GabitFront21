@@ -11,7 +11,7 @@ import { LucideDynamicIcon, LucideLogOut } from '@lucide/angular';
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive, UserNavbar, LucideDynamicIcon, LucideLogOut],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
+  styleUrls: ['./navbar.css','../../../shared/styles/accesibility.css'],
   host:{
     '[class.open]':'isOpen'
   }

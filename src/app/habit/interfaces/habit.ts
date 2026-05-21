@@ -51,5 +51,5 @@ export interface Subscription {
 export interface HabitLibrary extends Habit {
     leave_date: Date | null | string,
     completed_at: Date | null | string,
-    is_owner?: boolean,
+    // is_owner?: boolean,
 }

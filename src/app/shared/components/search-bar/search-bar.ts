@@ -5,7 +5,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   selector: 'app-search-bar',
   imports: [ReactiveFormsModule],
   templateUrl: './search-bar.html',
-  styleUrl: './search-bar.css',
+  styleUrls: ['./search-bar.css','../../../shared/styles/accesibility.css'],
 })
 export class SearchBar {
   searchFilter=output<string>();

@@ -6,7 +6,7 @@
     inset 4px 4px 8px rgba(174, 188, 188, 0.5),
     inset -4px -4px 8px rgba(255, 255, 255, 0.8);
   margin-top: 2rem;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .comments-header {
@@ -31,7 +31,7 @@
   font-size: 1.05rem;
   font-weight: 600;
   margin: 0;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .comments-header .total {
@@ -54,7 +54,7 @@
     inset -3px -3px 6px rgba(255, 255, 255, 0.8);
   resize: vertical;
   min-height: 60px;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: #374151;
   box-sizing: border-box;
@@ -69,7 +69,7 @@
 
 .comment-form textarea::placeholder {
   color: #9ca3af;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .form-footer {
@@ -82,7 +82,7 @@
 .char-count {
   font-size: 0.75rem;
   color: #9ca3af;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .char-count.near-limit {
@@ -103,7 +103,7 @@
   color: #6366f1;
   font-weight: 600;
   font-size: 0.875rem;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -154,7 +154,7 @@
     -3px -3px 6px rgba(255, 255, 255, 0.8);
   position: relative;
   animation: fade-slide-in 0.3s ease;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .comment-avatar {
@@ -169,7 +169,7 @@
   font-weight: 600;
   font-size: 0.95rem;
   flex-shrink: 0;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   overflow: hidden;
 }
 
@@ -196,13 +196,13 @@
 .comment-meta strong {
   font-size: 0.875rem;
   color: #374151;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .comment-meta time {
   font-size: 0.75rem;
   color: #9ca3af;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .comment-content {
@@ -212,7 +212,7 @@
   line-height: 1.5;
   word-wrap: break-word;
   white-space: pre-wrap;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 .delete-btn {
@@ -251,7 +251,7 @@
   font-size: 0.9rem;
   padding: 1.5rem 1rem;
   font-style: italic;
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
 }
 
 @keyframes fade-slide-in {

@@ -5,8 +5,10 @@
     align-items: center;
 }
 
-.filter-text{
+.filter-btn{
     display: flex;
+    font-weight: 600;
+    font-size: 1rem;
     align-items: center;
     gap: 0.5rem;
     border: none;

@@ -3,56 +3,136 @@
     <legend>Forma parte del camino.</legend>
 
     <div class="form-group">
-        <input type="text" placeholder="Nombre de usuario"
-            required formControlName="username">
-        <app-error-message-input [formGroup]="signUpForm" fieldName="username"></app-error-message-input>
+        <label class="sr-only" for="username">Nombre de usuario</label>
+        <input id="username" type="text" placeholder="Nombre de usuario" required formControlName="username" [attr.aria-invalid]="
+                    signUpForm.get('username')?.invalid &&
+                    signUpForm.get('username')?.touched
+                    " aria-describedby="username-error">
+        <app-error-message-input id="username-error" aria-live="polite" [formGroup]="signUpForm" fieldName="username"></app-error-message-input>
     </div>
 
     <div class="form-group">
-        <input type="email" placeholder="Email"
-            required formControlName="email">
-        <app-error-message-input [formGroup]="signUpForm" fieldName="email"></app-error-message-input>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" type="email" placeholder="Email" required formControlName="email" [attr.aria-invalid]="
+                    signUpForm.get('username')?.invalid &&
+                    signUpForm.get('username')?.touched
+                    " aria-describedby="username-error">
+        <app-error-message-input id="email-error" aria-live="polite" [formGroup]="signUpForm" fieldName="email"></app-error-message-input>
+    </div>
+
+
+
+    <div class="form-group">
+        <div class="input-wrapper">
+            <label class="sr-only" for="password">Contraseña</label>
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" placeholder="Contraseña" required
+                formControlName="password" [attr.aria-invalid]="
+                        signUpForm.get('password')?.invalid &&
+                        signUpForm.get('password')?.touched
+                        " aria-describedby="password-error">
+            <button type="button" class="toggle-password" (click)="togglePassword()" [attr.aria-label]="
+                        showPassword()
+                        ? 'Ocultar contraseña'
+                        : 'Mostrar contraseña'
+                        " [attr.aria-pressed]="showPassword()">
+                @if(showPassword()) {
+                <!-- Ojo tachado: ocultar -->
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+                } @else {
+                <!-- Ojo: mostrar -->
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                }
+            </button>
+        </div>
+        <app-error-message-input id="password-error" aria-live="polite" [formGroup]="signUpForm"
+            fieldName="password"></app-error-message-input>
     </div>
 
     <div class="form-group">
-        <input type="password" placeholder="Contraseña"
-            required formControlName="password">
-        <app-error-message-input [formGroup]="signUpForm" fieldName="password"></app-error-message-input>
-    </div>
+        <div class="input-wrapper">
+            <label class="sr-only" for="password_confirmation">Confirmar contraseña</label>
+            <input id="password_confirmation" [type]="showPasswordConfirm() ? 'text' : 'password'"
+                placeholder="Confirmar contraseña" required formControlName="password_confirmation" [attr.aria-invalid]="
+                        signUpForm.get('password_confirmation')?.invalid &&
+                        signUpForm.get('password_confirmation')?.touched
+                        " aria-describedby="password-confirm-error">
+            <button type="button" class="toggle-password" (click)="togglePassword(true)" [attr.aria-label]="
+                        showPasswordConfirm()
+                        ? 'Ocultar contraseña'
+                        : 'Mostrar contraseña'
+                        " [attr.aria-pressed]="showPasswordConfirm()">
+                @if(showPasswordConfirm()) {
+                <!-- Ojo tachado: ocultar -->
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+                } @else {
+                <!-- Ojo: mostrar -->
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                }
+            </button>
+        </div>
 
-    <div class="form-group">
-        <input type="password" placeholder="Confirmar contraseña"
-            required formControlName="password_confirmation">
-        <app-error-message-input [formGroup]="signUpForm" fieldName="password_confirmation"></app-error-message-input>
+
+        <app-error-message-input id="password-confirm-error" aria-live="polite" [formGroup]="signUpForm"
+            fieldName="password_confirmation"></app-error-message-input>
     </div>
 
     @if(signUpForm.errors && signUpForm.touched && signUpForm.get('password_confirmation')?.touched) {
-        <span>Ambas contraseñas deben ser iguales</span>
+    <span aria-live="polite" class="row">Ambas contraseñas deben ser iguales</span>
     }
 
     <!-- Foto al final -->
     <div class="form-group">
-        <input #fileInput type="file" placeholder="Foto de perfil" accept="image/*"
-            (change)="onFileSelected($event)">
-        <app-error-message-input [formGroup]="signUpForm" fieldName="photo"></app-error-message-input>
+        <label class="sr-only" for="photo">Foto de perfil</label>
+        <input id="photo" #fileInput type="file" placeholder="Foto de perfil" accept="image/*" (change)="onFileSelected($event)" [attr.aria-invalid]="
+                    signUpForm.get('photo')?.invalid &&
+                    signUpForm.get('photo')?.touched
+                    " aria-describedby="photo-error">
+        <app-error-message-input id="photo-error" aria-live="polite" [formGroup]="signUpForm" fieldName="photo"></app-error-message-input>
     </div>
 
+    <div class="photo-preview">
     @if(signUpForm.controls['photo'].valid && signUpForm.controls['photo'].value !== null) {
-        <div class="photo-preview">
-            <img [src]="previewUrl()" alt="Preview foto de perfil">
-            <button type="button" class="btn-clear-photo" (click)="clearPhoto(fileInput)">
-                Quitar foto
-            </button>
-        </div>
+        <img [src]="previewUrl()" alt="Preview foto de perfil">
+        <button type="button" class="btn-clear-photo" (click)="clearPhoto(fileInput)">
+            Quitar foto
+        </button>
+    }@else{
+        <svg lucideUser aria-hidden="true"></svg>
     }
+</div>
 
-    <button
-        [disabled]="signUpForm.invalid || signUpForm.errors || isLoading()"
+    <div class="form-group-check row">
+        <label class="sr-only" for="photo">Terminos y condiciones. Privacidad</label>
+        <input type="checkbox" required formControlName="acceptedPrivacy">
+        <label>He leído y acepto las <a routerLink="/privacy-terms" target="_blank">politicas de privacidad</a> y los <a
+                routerLink="/use-terms" target="_blank">términos de uso de la aplicacion.</a> </label>
+        <app-error-message-input [formGroup]="signUpForm" fieldName="acceptedPrivacy"></app-error-message-input>
+    </div>
+
+    <button class="row" [disabled]="signUpForm.invalid || signUpForm.errors || isLoading()"
         [class.dis]="signUpForm.invalid || signUpForm.errors || isLoading()">
         Únete
     </button>
 
-    <p class="login-link">
+    <p class="login-link row">
         ¿Ya tienes cuenta? <a routerLink="/join/login">Inicia sesión</a>
     </p>
 

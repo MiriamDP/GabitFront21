@@ -1,6 +1,5 @@
 :host {
     display: flex;
-    /* Esto activa el modo "Lado a Lado" */
     width: 100%;
 }
 
@@ -9,26 +8,62 @@ h1 {
 }
 
 .card {
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
+    border-radius: 2em;
+    height: fit-content;
+    padding: 2em;
+    display: grid;
+    grid-template-columns: 65% 35%;
+    gap: 1rem;
+    align-items: center;
+    justify-items: center;
+    /* flex-direction: row; */
+    /* align-items: center; */
+    box-shadow: 5px 5px 5px var(--shadow-dark), -5px -5px 5px var(--shadow-light);
+    width: 100%;
+}
+.form {
     border-radius: 2em;
     height: fit-content;
     padding: 2em;
     display: flex;
     gap: 1rem;
     flex-direction: column;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side), -5px -5px 5px var(--shadow-light-light-side);
+    width: 100%;
+    border: none;
+}
+
+.image-preview{
+    max-width: 250px; 
+    border-radius: 50%;
+}
+
+.user-avatar {
+  width: 250px;
+  height: 250px;
+  max-width: 250px;
+  max-height: 250px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 6rem;
+  flex-shrink: 0;
 }
 
 input {
     color: var(--primary-color);
     outline: none;
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     width: 100%;
     height: 3rem;
     border: none;
     border-radius: 2em;
     padding: 0 2em;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side) inset, -5px -5px 5px var(--shadow-light-light-side) inset;
+    box-shadow: 5px 5px 5px var(--shadow-dark) inset, -5px -5px 5px var(--shadow-light) inset;
 }
 
 button {
@@ -41,10 +76,11 @@ button {
     font-size: 1.2rem;
     align-self: center;
     border: none;
-    box-shadow: 5px 5px 5px var(--shadow-light-dark-side), -10px -10px 10px var(--shadow-light-light-side);
+    box-shadow: 5px 5px 5px var(--shadow-dark), -10px -10px 10px var(--shadow-light);
     cursor: pointer;
     transition: box-shadow 0.35s, background-color 0.35s;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
+    grid-column: 1/-1;
 }
 
 button:hover {
@@ -82,22 +118,16 @@ label {
     }
 }
 
-.main-content {
-    flex: 1;
-    padding: 2rem 3rem;
-    overflow-y: auto;
-    max-height: 100vh;
+.photo{
     display: flex;
     flex-direction: column;
-    align-items: center;
-}
+    border: none;
 
-.card {
-    width: 100%;
 }
 
 .btn-delete {
-    width: 30%;
+    width: 100%;
+    height: 3rem;
     background-color: transparent;
     padding: 0.6em;
     color: #c0392b;
@@ -106,11 +136,11 @@ label {
     font-size: 0.85rem;
     align-self: center;
     border: 2px solid #c0392b;
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
     cursor: pointer;
     box-shadow:
-        4px 4px 8px var(--shadow-light-dark-side),
-        -4px -4px 8px var(--shadow-light-light-side);
+        4px 4px 8px var(--shadow-light),
+        -4px -4px 8px var(--shadow-light);
     transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
     margin-top: 3rem;
 }
@@ -121,11 +151,45 @@ label {
     box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
 }
 
-input[type="file"]::file-selector-button {
-    display: none;
+.btn-restore{
+    width: 100%;
+    height: 3rem;
+    background-color: transparent;
+    padding: 0.6em;
+    color: var(--text-light);
+    border-radius: 1rem;
+    font-weight: bold;
+    font-size: 0.85rem;
+    align-self: center;
+    border: 2px solid var(--text-light);
+    font-family: var(--font-body);
+    cursor: pointer;
+    box-shadow:
+        4px 4px 8px var(--shadow-light),
+        -4px -4px 8px var(--shadow-light);
+    transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
+    margin-top: 3rem;
 }
+
+.btn-photo{
+    display: flex;
+    gap: 1.25rem;
+}
+
 
 input[type="file"]{
     align-content: center;
     color: var(--primary-color);
 }
+
+input[type="file"]::after{
+    content: ' Elige una imagen de perfil';
+    position: absolute;
+    font-size: 1rem;
+    height: 1.25rem;
+}
+
+input[type="file"]::file-selector-button {
+    display: none;
+}
+

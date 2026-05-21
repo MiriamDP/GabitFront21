@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ErrorMessagePhoto } from './error-message-photo';
+import { Navbar } from './navbar';
 
-describe('ErrorMessagePhoto', () => {
-  let component: ErrorMessagePhoto;
-  let fixture: ComponentFixture<ErrorMessagePhoto>;
+describe('Navbar', () => {
+  let component: Navbar;
+  let fixture: ComponentFixture<Navbar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ErrorMessagePhoto]
+      imports: [Navbar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ErrorMessagePhoto);
+    fixture = TestBed.createComponent(Navbar);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

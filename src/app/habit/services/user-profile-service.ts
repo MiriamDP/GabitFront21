@@ -27,6 +27,9 @@ export class UserProfileService {
     if(newData.value.photo===null){
       newUser.photo=this.authSvc.user()?.photo!;
     }
+    if(newData.value.photo===''){
+      newUser.photo=null;
+    }
 
     newUser.idUser=this.authSvc.user()?.idUser!;
     return newUser;

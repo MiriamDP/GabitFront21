@@ -4,12 +4,13 @@ import { ErrorMessageInput } from '@shared/components/error-message-input/error-
 import { FormUtils } from '@utils/form-utils';
 import { imageValidator } from '@shared/validators/image.validator';
 import { RouterLink } from '@angular/router';
+import { LucideUser } from '@lucide/angular';
 
 @Component({
   selector: 'sign-up-form',
-  imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink],
+  imports: [ReactiveFormsModule, ErrorMessageInput, RouterLink,LucideUser],
   templateUrl: './sign-up-form.html',
-  styleUrl: './sign-up-form.css',
+  styleUrls: ['./sign-up-form.css','../../../../shared/styles/accesibility.css'],
 })
 export class SignUpForm {
 
@@ -18,13 +19,16 @@ export class SignUpForm {
   previewUrl = signal('');
   submitForm = output<FormGroup>();
   isLoading = input.required();
+  showPassword = signal(false);
+  showPasswordConfirm = signal(false);
 
   signUpForm: FormGroup = this.fb.group({
     username: ['', [Validators.required]],
     email: ['', [Validators.required, Validators.pattern(this.formUtils.emailPattern)]],
     photo: [null, [imageValidator()]],
     password: ['', [Validators.required, Validators.pattern(this.formUtils.passwordPattern)]],
-    password_confirmation: ['', [Validators.required]]
+    password_confirmation: ['', [Validators.required]],
+    acceptedPrivacy:[false,[Validators.required]]
   }, {
     validators: [this.formUtils.isFieldOneEqualTwo('password', 'password_confirmation')]
   });
@@ -53,6 +57,14 @@ export class SignUpForm {
     control?.markAsTouched();
     control?.updateValueAndValidity();
     this.previewUrl.set('');
+  }
+
+  togglePassword(confirm: boolean=false) {
+    if(confirm){
+      this.showPasswordConfirm.set(!this.showPasswordConfirm());
+    }else{
+      this.showPassword.set(!this.showPassword());
+    }
   }
 
   onSubmit() {

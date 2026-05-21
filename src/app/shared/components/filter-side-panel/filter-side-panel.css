@@ -1,17 +1,18 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
   z-index: 99;
 }
 
-h1, h2{
+h1,
+h2 {
   font-weight: 200;
   color: var(--primary-color);
 }
 
-svg{
-    color: var(--error);
+svg {
+  color: var(--error);
 }
 
 .side-panel {
@@ -27,42 +28,50 @@ svg{
   flex-direction: column;
   gap: 2rem;
   z-index: 100;
-  .side-panel__header{
+
+  .side-panel__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 }
 
-.filter-section{
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .side-panel.open {
   right: 0px;
 }
 
-.checkbox-input{
-    display: flex;
-    gap: 1rem;
+.checkbox-input {
+  display: flex;
+  gap: 1rem;
+  cursor: pointer;
 }
 
-label{
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    svg{
-        color: var(--primary-color);
-    }
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  svg {
+    color: var(--primary-color);
+  }
 }
 
-input[type="checkbox"]{
-    accent-color: var(--primary-color);
+label:hover{
+  color: var(--primary-color)
 }
 
-.close{
+input[type="checkbox"] {
+  accent-color: var(--primary-color);
+}
+
+.close {
   cursor: pointer;
 }
 
@@ -91,4 +100,3 @@ button:active {
   transform: translateY(0);
   box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
 }
-

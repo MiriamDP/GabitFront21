@@ -11,7 +11,7 @@ import { Category, CategoryResponse } from '../interfaces/category';
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 import { HabitCreationRequest } from '../interfaces/habit-creation-request';
 import { ApiPaginatedResponse } from '@shared/interfaces/api-paginated-response';
-import { HabitPaginated } from '../interfaces/habit-paginated';
+import { HabitPaginated, HabitSubscribedPaginated } from '../interfaces/habit-paginated';
 import { Params } from '@shared/interfaces/params';
 
 const baseUrl = `${environment.baseUrl}/habits`;
@@ -26,6 +26,8 @@ export class HabitService {
   publicHabitsCache = signal([]);
   suscribedHabitsCache = signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
   categoriesCache = signal<Category[]>([]);
+  refreshLibrary=signal(0);
+
 
   getUserHabits(): Observable<HabitSuscribed[]> {
     if (this.suscribedHabitsCache().length > 0) {
@@ -37,6 +39,16 @@ export class HabitService {
         this.suscribedHabitsCache.set(resp); //tras obtener los datos seteamos la cache
       })
     );
+  }
+
+  getUserHabitsFiltered(params: Params):Observable<HabitSubscribedPaginated> {
+    const { page = 1, search = '', categories = [] } = params;
+
+    let httpParams = new HttpParams().set('page', page).set('search', search);
+    return this.http.get<ApiPaginatedResponse<HabitSuscribed[]>>(`${baseUrl}`, { params: httpParams }).pipe(
+      tap(resp=>console.log(resp)),
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
+    )
   }
 
   getUserStats(): Observable<UserStats> {
@@ -51,7 +63,7 @@ export class HabitService {
     );
   }
 
-  getAllPublicHabits(params: Params) {
+  getAllPublicHabits(params: Params):Observable<HabitPaginated> {
     const { page = 1, search = '', categories = [] } = params;
 
     let httpParams = new HttpParams().set('page', page).set('search', search);
@@ -62,13 +74,7 @@ export class HabitService {
 
 
     return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`, { params: httpParams }).pipe(
-      tap(resp => console.log('Datos del backend: ', resp)),
-      map(resp => ({ habits: resp.data, pages: resp.meta.last_page })),
-      tap(resp => {
-        console.log('Datos transformados', resp);
-      }
-      ),
-
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
     )
   }
 
@@ -83,12 +89,22 @@ export class HabitService {
     );
   }
 
-  getHabitsByFilter(filter: string) {
+  getHabitsByFilter(filter: string):Observable<HabitLibrary[]> {
     switch (filter) {
       case 'created': return this.getUserCreatedHabits(); break;
       case 'paused': return this.getUserPausedHabits(); break;
       default: return this.getCompletedHabits();
     }
+  }
+
+  getUserHabitsLibrary(params: Params) {
+    const { page = 1, filter = '' } = params;
+
+    let httpParams = new HttpParams().set('page', page).set('filter', filter);
+    return this.http.get<ApiPaginatedResponse<HabitLibrary[]>>(`${baseUrl}/library`, { params: httpParams }).pipe(
+      tap(resp=>console.log(resp)),
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
+    )
   }
 
   getUserCreatedHabits(): Observable<HabitLibrary[]> {

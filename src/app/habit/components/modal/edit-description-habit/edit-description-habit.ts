@@ -68,7 +68,6 @@ export class EditDescriptionHabit {
       this.habitSvc.editHabitGeneralInfo(habitEdited, this.id).subscribe({
         next:()=>{
           this.submit.emit(true);
-          console.log('Se ha actualizado correctamente');
         },
         error:()=>{
           console.log('Ha ocurrido un error')

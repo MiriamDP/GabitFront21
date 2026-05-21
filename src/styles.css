@@ -4,24 +4,30 @@
 
 :root{
     
-    --titles: "Caprasimo", serif;
-    --bodycopy: "Epilogue", sans-serif;
+    --font-body: 'Epilogue', sans-serif;
+    --font-accent: "Caprasimo", serif;
+    
     --primary-color: #05576B;
     --primary-color-300: #6b9fb0;
     --primary-color-700: #043e4e;
     --primary-color-900: #021c24;
+    --accent-color: #f19191;
+    
     --text-white: white;
-    --font-accent: "Caprasimo", serif;
-    --bg-color-light: #e8efef;
-    --shadow-light-light-side: #fff;
-    --shadow-light-dark-side: slategray;
     --text-light: #64748B;
     --text-dark: var(var(--primary-color-900));
     --error: #DC2626;
+    --success: #16a83b;
+    
+    
     --shadow-dark: rgba(163, 177, 198, 0.5);
     --shadow-light: rgba(255, 255, 255, 0.8);
+
     --button-hover: #0E3B47;
-    --font-body: 'Epilogue', sans-serif;
+    --button-disabled:  #64748B;
+    
+    
+    --bg-color: #e8efef;
 }
 
 *{
@@ -32,11 +38,17 @@
 
 
 h1,h2,h3,h4,h5,h6{
-    font-family: var(--titles);
+    font-family: var(--font-accent);
+    color: var(--primary-color);
+    cursor: default;
 }
 
 p, span, input, a{
-    font-family: var(--bodycopy);
+    font-family: var(--font-body);
+}
+
+p,span, h1,h2,h3,h4,h5,h6, legend{
+    cursor: default;
 }
 
 li{
@@ -48,5 +60,5 @@ a{
 }
 
 body{
-    background-color: #e8efef;
+    background-color: var(--bg-color);
 }

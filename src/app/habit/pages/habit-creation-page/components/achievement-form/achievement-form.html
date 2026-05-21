@@ -4,10 +4,10 @@
         <p class="step-description">Crea hitos importantes que motiven a los usuarios. Puedes asociar cada logro al
             hábito completo, a un nivel o a una misión específica.</p>
 
-        <button type="button" class="btn-add" (click)="addAchievement()">+ Añadir logro</button>
+        <button type="button" class="btn-add" (click)="addAchievement()" title="Añadir logro">+ Añadir logro</button>
 
         @if (achievementsForm.length===0) {
-        <app-empty-state title="No has añadido ningún logro todavía"
+        <app-empty-state aria-live="polite" title="No has añadido ningún logro todavía"
             subtitle="Los logros son opcionales pero hacen el hábito más motivador."
             [showNewButton]="false"></app-empty-state>
         }
@@ -15,8 +15,8 @@
             @for (achievement of getAchievementsFormGroup(); track $index) {
             <div class="achievement-card" [formGroupName]="$index">
                 <div class="achievement-header">
-                        <button type="button" class="btn-remove-icon" (click)="removeAchievement($index)" title="Eliminar logro">
-                            <svg lucideSquareX class="danger" [size]="32"></svg>
+                        <button type="button" class="btn-remove-icon" (click)="removeAchievement($index)" title="Eliminar logro"  [attr.aria-label]="'Eliminar logro ' + (achievement.get('name')?.value || ($index + 1))">
+                            <svg lucideSquareX class="danger" [size]="32" aria-hidden="true"></svg>
                         </button>
                 </div>
                 <div class="achievement-body">
@@ -26,17 +26,19 @@
                         <div class="achievement-icon-input">
 
                             @if (openIcons()===$index) {
-                                <div class="icon-grid">
-                                    <div class="close-icon"><svg lucideX (click)="openIcons.set(null)"></svg></div>
+                                <div class="icon-grid" role="listbox" aria-label="Selector de iconos" [attr.aria-expanded]="openIcons() === $index">
+                                    <button type="button" role="option" class="close-icon" title="Cerrar iconos" aria-label="Cerrar selector de iconos"   ><svg lucideX (click)="openIcons.set(null)" aria-hidden="true"></svg></button>
                                     @for (icon of icons; track icon.key) {
-                                        <div class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key">
-                                            <svg [lucideIcon]="icon.value" class="icon" [size]="16"></svg>
-                                        </div>
+                                        <button type="button" class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key" [attr.aria-selected]="achievement.get('icon')?.value === icon.key"
+  [attr.aria-label]="'Seleccionar icono ' + icon.key">
+                                            <svg [lucideIcon]="icon.value" class="icon" [size]="16" aria-hidden="true"></svg>
+                                        </button>
                                     }
                                 </div>
                             }
                             @if (achievement.get('icon')?.value) {
-                                <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set($index)"></svg>
+                                <svg class="iconSelected" [lucideIcon]="getSelectedIcon(achievement)"  [size]="32" (click)="openIcons.set($index)" aria-hidden="true"   tabindex="0"
+  role="button" [attr.aria-label]="'Cambiar icono del logro'"></svg>
                             }
                         </div>
 
@@ -45,15 +47,15 @@
                     <div class="form-group">
                         <label [for]="'achievementName' + $index" class="form-label-sm">Nombre del logro</label>
                         <input [id]="'achievementName' + $index" type="text" formControlName="name"
-                            class="form-input-sm" placeholder="Ej: Racha de 30 días">
-                            <app-error-message-input [formGroup]="achievement" fieldName="name" ></app-error-message-input>
+                            class="form-input-sm" placeholder="Ej: Racha de 30 días" [attr.aria-invalid]="achievement.get('name')?.invalid && achievement.get('name')?.touched" aria-describedby="'name-error-' + $index">
+                            <app-error-message-input [id]="'name-error-' + $index" aria-live="polite" [formGroup]="achievement" fieldName="name" ></app-error-message-input>
                     </div>
                     <div class="form-group">
                         <label [for]="'achievementDesc' + $index" class="form-label-sm">Descripción</label>
                         <textarea [id]="'achievementDesc' + $index" formControlName="description"
                             class="form-textarea-sm" rows="2"
-                            placeholder="Describe qué significa conseguir este logro..."></textarea>
-                        <app-error-message-input [formGroup]="achievement" fieldName="description" ></app-error-message-input>
+                            placeholder="Describe qué significa conseguir este logro..." [attr.aria-invalid]="achievement.get('description')?.invalid && achievement.get('description')?.touched" aria-describedby="'desc-error-' + $index"></textarea>
+                        <app-error-message-input [id]="'desc-error-' + $index" aria-live="polite" [formGroup]="achievement" fieldName="description" ></app-error-message-input>
 
                     </div>
                     <div class="form-group">
@@ -66,7 +68,7 @@
                         </select>
                     </div>
                     @if (achievement.get('associationType')?.value==='level') {
-                    <div class="form-group">
+                    <div class="form-group" >
                         <label [for]="'achievementLevel' + $index" class="form-label-sm">Nivel</label>
                         <select [id]="'achievementLevel' + $index" formControlName="idLevel"
                             class="form-select-sm">
@@ -119,5 +121,5 @@
             }
         </div>
     </div>
-    <button class="btn-submit" (click)="onSubmit()" type="button"> <svg lucideSave></svg><span>Guardar habito</span></button>
+    <button class="btn-submit" (click)="onSubmit()" type="button"> <svg lucideSave aria-hidden="true"></svg><span>Guardar habito</span></button>
 </div>

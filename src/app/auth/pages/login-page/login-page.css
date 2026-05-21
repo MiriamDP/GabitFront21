@@ -1,8 +1,6 @@
 :host {
     display: flex;
-    width: 100%;
     min-height: 100vh;
-    font-family: 'Epilogue', sans-serif;
 }
 
 main {
@@ -10,7 +8,6 @@ main {
     flex: 1;
     align-items: center;
     justify-content: center;
-    background-color: var(--bg-color-light);
     padding: 2rem;
     position: relative;
     overflow: hidden;
@@ -109,7 +106,7 @@ main {
 .error-banner {
     position: relative;
     z-index: 1;
-    background-color: var(--bg-color-light);
+    background-color: var(--bg-color);
     border-radius: 1rem;
     padding: 0.75rem 1.25rem;
     margin-top: 1rem;
@@ -121,10 +118,6 @@ main {
     width: 100%;
 }
 
-/* ── Responsive ── */
-@media (max-width: 480px) {
-    main { padding: 1.5rem; }
-}
 
 /* ── Wrapper card + error ── */
 .form-wrapper {
@@ -136,4 +129,23 @@ main {
     width: 100%;
     max-width: 480px;
     gap: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    main { padding: 1.5rem; }
+}
+
+
+
+/* ── Accesibilidad ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .particle {
+        animation-duration: 8s;
+    }
+
+    .sparkle {
+        animation-duration: 10s;
+    }
 }

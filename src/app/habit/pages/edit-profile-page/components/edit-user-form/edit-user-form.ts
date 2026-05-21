@@ -9,22 +9,28 @@ import { FormUtils } from '@utils/form-utils';
   selector: 'app-edit-user-form',
   imports: [ErrorMessageInput,ReactiveFormsModule],
   templateUrl: './edit-user-form.html',
-  styleUrl: './edit-user-form.css',
+  styleUrls: ['./edit-user-form.css','../../../../../shared/styles/accesibility.css'],
 })
 export class EditUserForm {
   private fb = inject(FormBuilder);
-  formUtils = FormUtils; //se inyecta la libreria de utilidades para los formularios
+  formUtils = FormUtils; 
   previewUrl=signal('');
-  submitForm=output<FormGroup>(); //señal para emitir
+  submitForm=output<FormGroup>();
   isLoading=input.required();
   user=input.required<User|null>();
   reset=input.required<boolean>();
+  photoDeleted=signal(false);
+  deleteActualPhoto=output<boolean>();
+
   userEffect=effect(()=>{
     this.editUserForm.patchValue({
       username: this.user()?.username,
       email: this.user()?.email,
-    })
-  })
+    });
+
+    this.previewUrl.set(this.user()?.photo??'');
+  });
+
   resetEffect=effect(()=>{
     this.reset();
 
@@ -38,11 +44,12 @@ export class EditUserForm {
     });
     this.editUserForm.get('photo')?.setValue(null);
 
-    this.previewUrl.set('');
+    this.previewUrl.set(user.photo??'');
+    
   })
   
   editUserForm: FormGroup = this.fb.group({
-    username: [''], //validacion asincrona que indique que ya esta cogido o no el username
+    username: [''],
     email: ['', [Validators.pattern(this.formUtils.emailPattern)]],
     photo: [null,[imageValidator()]],
   })
@@ -65,11 +72,34 @@ export class EditUserForm {
   
   }
 
+  deletePhoto(){
+    this.editUserForm.get('photo')?.setValue('');
+    this.editUserForm.get('photo')?.markAsDirty();
+    this.editUserForm.get('photo')?.markAsTouched();
+    this.editUserForm.get('photo')?.updateValueAndValidity();
+    this.previewUrl.set('');
+    this.photoDeleted.set(true);
+  }
+  resetPhoto(){
+    this.editUserForm.get('photo')?.setValue(null);
+    this.editUserForm.get('photo')?.markAsDirty();
+    this.editUserForm.get('photo')?.markAsTouched();
+    this.editUserForm.get('photo')?.updateValueAndValidity();
+    this.previewUrl.set(this.user()?.photo??'');
+
+    this.photoDeleted.set(false);
+  }
+
   onSubmit() {
     this.editUserForm.markAllAsTouched();
 
+    console.log(this.editUserForm.value)
+
     if (this.editUserForm.valid) {
       this.submitForm.emit(this.editUserForm);
+      if(this.photoDeleted()){
+        this.deleteActualPhoto.emit(true);
+      }
     }
 
     return;

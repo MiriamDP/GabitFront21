@@ -20,7 +20,7 @@ export const habitRoutes: Routes = [
             icon:'trophy'
         }},
         {path: 'library', component: LibraryPage, data:{
-            title: 'Biblioteca de habitos',
+            title: 'Biblioteca de hábitos',
             icon:'archive'
         }},
         {path: 'community', component: CommunityPage, data:{

@@ -9,14 +9,14 @@ import { LucideChevronLeft, LucideChevronRight } from "@lucide/angular";
 })
 export class Pagination {
   currentPage=input<number>(1);
-  current=linkedSignal(()=>this.currentPage());
+  // current=linkedSignal(()=>this.currentPage());
   pages=input(0);
 
   pageChange=output<number>();
 
   visiblePages=computed(()=>{
     const total=this.pages();
-    const current=this.current();
+    const current=this.currentPage();
     const delta=2;
 
     const start=Math.max(1, current-delta);
