@@ -1,9 +1,4 @@
-/* ============================================
-   PASO 2: NIVELES
-   Slider y tarjetas de nivel neumórficas
-   ============================================ */
 
-/* --- Slider neumórfico (canal hundido + thumb elevado) --- */
 .slider-container {
   padding: 1.5rem;
   background: #F0F6F6;
@@ -77,7 +72,6 @@
   letter-spacing: 0.3px;
 }
 
-/* --- Tarjetas de nivel --- */
 .levels-configuration {
   display: flex;
   flex-direction: column;
@@ -85,7 +79,6 @@
   margin-top: 1.5rem;
 }
 
-/* Tarjeta de nivel: pastilla elevada con header de color */
 .level-card {
   background: #F0F6F6;
   border: none;

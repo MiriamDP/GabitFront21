@@ -31,12 +31,6 @@ export class HabitCreationPage {
     '#F97316', '#F59E0B', '#EF4444', '#64748B'
   ];
 
-    missionTypes = [
-      { value: 'daily', label: 'Diaria' },
-      { value: 'weekly', label: 'Semanal' },
-      { value: 'unique', label: 'Única' }
-    ];
-
   habitForm=this.fb.group({
     general:this.fb.group({
     name:['',[Validators.required,Validators.minLength(3),Validators.maxLength(50)]],

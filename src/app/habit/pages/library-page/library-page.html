@@ -16,6 +16,8 @@
                 <app-empty-state title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
             }@else if (searchHabit()==='created') {
                 <app-empty-state title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
+            }@else if (searchHabit()==='paused') {
+                <app-empty-state title="No tienes hábitos pausados actualmente" subtitle="Cuando pauses algún hábito aparecerá aquí" [showNewButton]="false"></app-empty-state>
             }
         }
     </div>

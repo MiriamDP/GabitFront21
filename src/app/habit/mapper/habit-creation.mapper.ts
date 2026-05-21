@@ -33,9 +33,8 @@ export class HabitCreationMapper{
                     levelNumber: l+1,
                     name: missionGroup.get('name')?.value,
                     description: missionGroup.get('description')?.value,
-                    icon: missionGroup.get('icon')?.value ?? 'check',
                     points: missionGroup.get('points')?.value,
-                    type: missionGroup.get('type')?.value ,
+                    type: missionGroup.get('type')?.value ?? 'check',
                     achievements:[],
                 }
                 levels.at(l)?.missions.push(mission);
@@ -50,7 +49,6 @@ export class HabitCreationMapper{
                 name: achievementGroup.get('name')?.value,
                 description: achievementGroup.get('description')?.value,
                 icon: achievementGroup.get('icon')?.value,
-                type: achievementGroup.get('associationType')?.value,
                 level: achievementGroup.get('idLevel')?.value ?? null,
                 levelMission: achievementGroup.get('idMissionLevel')?.value ?? null,
                 mission: achievementGroup.get('idMission')?.value ?? null

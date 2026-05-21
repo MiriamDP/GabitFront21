@@ -1,9 +1,14 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()" [formArray]="levelsForm">
-        <div class="close-btn">
-            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+        <div class="close-btn" (click)="onClose()">
+            <svg lucideSquareX [size]="22"></svg>
         </div>
-        <h1>Editar niveles</h1>
+
+        <div class="modal-header">
+            <h1>Editar niveles</h1>
+            <p>Modifica los niveles de progresión de tu hábito</p>
+        </div>
+
         @if (levelsResource.isLoading()) {
             <app-load-spinner message="Obteniendo niveles..."></app-load-spinner>
         }
@@ -15,6 +20,7 @@
                 <span>Nivel</span>
                 <span>Nombre</span>
                 <span>Descripción</span>
+                <span></span>
             </div>
             @for (level of levelsForm.controls; track level) {
             <form [formGroupName]="$index">
@@ -27,10 +33,10 @@
                         </div>
                     <div>
                         <input type="text" formControlName="description"
-                            class="form-input-sm" placeholder="Ej: Comienza a forjar tu habito">
+                            class="form-input-sm" placeholder="Ej: Comienza a forjar tu hábito">
 
                     </div>
-                    <svg lucideCircleMinus title="Eliminar misión" (click)="deleteLevel($index)"></svg>
+                    <svg lucideCircleMinus title="Eliminar nivel" (click)="deleteLevel($index)"></svg>
             </form>
             }
             <button type="button" class="btn-add-small" (click)="addLevel()">+ Añadir nivel</button>

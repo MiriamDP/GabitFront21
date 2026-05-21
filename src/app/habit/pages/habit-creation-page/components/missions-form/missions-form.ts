@@ -13,7 +13,6 @@ import { ErrorMessageInput } from "@shared/components/error-message-input/error-
 
 })
 export class MissionsForm {
-  @Input({required: true}) missionTypes!:{value: string,label: string}[]; 
   @Input({required:true}) levelDetails!:FormArray;
   @Input({required:true}) missionsForm!:FormArray;
   private fb=inject(FormBuilder);
@@ -45,8 +44,6 @@ export class MissionsForm {
     return this.fb.group({
       description: ['', [Validators.required, Validators.minLength(5)]],
       points: [10, [Validators.required, Validators.min(1)]],
-      type: [this.missionTypes[0].value, Validators.required],
-      requirement: [1, [Validators.required, Validators.min(1)]]
     })
   }
 

@@ -51,6 +51,16 @@
   align-items: center;
 }
 
+.habit-social {
+  margin-left: auto;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.habit-social:empty {
+  display: none;
+}
+
 .habit-icon {
   width: 70px;
   height: 70px;
@@ -231,12 +241,72 @@ lucide-icon {
 
 @media (max-width: 480px) {
   .habit-header {
-    padding: 1.25rem;
+    padding: 1rem;
+    border-radius: 18px;
+    box-shadow: 6px 6px 14px rgba(163, 177, 198, 0.45),
+                -6px -6px 14px rgba(255, 255, 255, 0.85);
+    margin-bottom: 1rem;
+  }
+
+  /* Apilar acciones verticalmente para que no se corten */
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .back-button,
+  .suscribe-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8125rem;
+    margin-bottom: 0;
+    box-shadow: 3px 3px 6px rgba(163, 177, 198, 0.35),
+                -3px -3px 6px rgba(255, 255, 255, 0.75);
+  }
+
+  .back-button svg,
+  .suscribe-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* En mobile: icono arriba a la izquierda + like arriba a la derecha, título ocupa todo el ancho debajo */
+  .habit-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "icon social"
+      "title title";
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 1rem;
   }
 
   .habit-icon {
-    width: 56px;
-    height: 56px;
+    grid-area: icon;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    box-shadow: 5px 5px 10px rgba(163, 177, 198, 0.4),
+                -5px -5px 10px rgba(255, 255, 255, 0.8);
+  }
+
+  .title-content {
+    grid-area: title;
+  }
+
+  .habit-social {
+    grid-area: social;
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .habit-icon svg {
+    width: 32px;
+    height: 32px;
   }
 
   .icon-text {
@@ -244,23 +314,23 @@ lucide-icon {
   }
 
   .habit-name {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    line-height: 1.25;
   }
 
-  .actions {
-    gap: 0.5rem;
+  .habit-description {
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
-  .back-button,
-  .suscribe-btn {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.75rem;
-    flex: 0 1 auto;
+  .habit-category {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    padding: 0.4rem 0.7rem;
   }
 
-  .back-button svg,
-  .suscribe-btn svg {
-    width: 14px;
-    height: 14px;
+  .edit {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
   }
 }
