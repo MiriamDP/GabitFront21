@@ -2,8 +2,8 @@ import { Component, effect, inject, linkedSignal, signal } from '@angular/core';
 import { FilterButtons } from '../../components/filter-buttons/filter-buttons';
 import { HabitService } from '../../services/habit-service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { firstValueFrom, Observable, of } from 'rxjs';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { firstValueFrom, map, Observable, of, tap } from 'rxjs';
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
 import { HabitLibraryCard } from '../../components/habit-library-card/habit-library-card';
 import { ModalDeleteConfirmation } from '@shared/components/modal-delete-confirmation/modal-delete-confirmation';
@@ -12,10 +12,11 @@ import { MessageResult } from '@shared/components/message-result/message-result'
 import { LucideBookmarkCheck, LucideBookUser, LucidePause } from '@lucide/angular';
 import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
 import { ErrorState } from "@shared/components/error-state/error-state";
+import { Pagination } from "@shared/components/pagination/pagination";
 
 @Component({
   selector: 'app-library-page',
-  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult, ErrorState],
+  imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult, ErrorState, Pagination],
   templateUrl: './library-page.html',
   styleUrls: ['../../../shared/styles/page-style-layout.css'] 
 })
@@ -30,6 +31,8 @@ export class LibraryPage {
   habitTitle=signal('');
   idHabitToDelete=signal(-1);
   message=signal('');
+  totalPages = signal(0);
+
 
   navigateEffect=effect(()=>{
     
@@ -55,25 +58,36 @@ export class LibraryPage {
 
     },
   ]
+  
+  currentPageParam = toSignal(this.activatedRoute.queryParamMap.pipe(
+    map(params => (params.get('page') ? +params.get('page')! : 1)),
+    map(page => isNaN(page) ? 1 : page),
+  ), {
+    initialValue: 1
+  });
 
   habitsResource=rxResource({
-    params:()=>({query: this.searchHabit(), refresh: this.refresh()}),
+    params:()=>({filter: this.searchHabit(), refresh: this.refresh(), page: this.currentPageParam()}),
     stream:({params})=>{
-      if(!params.query) return of([]);
-      this.router.navigate(['/my-gabit/library'],{queryParams:{query: params.query}})
-      return this.habitSvc.getHabitsByFilter(params.query);
-      // return this.habitSvc.getUserCreatedHabits()
+
+      if(!params.filter) return of({habits: [],pages:0, total:0});
+      this.router.navigate(['/my-gabit/library'],{queryParams:{filter: params.filter, page: params.page}})
+      return this.habitSvc.getUserHabitsLibrary(params).pipe(
+        tap(resp=>this.totalPages.set(resp.pages))
+      );
     }
   })
 
+
   changeHabit(actionData: any){
+    console.log('cambiamos');
     let action$:Observable<any>|undefined;
     switch(actionData.action){
       case 'delete': {
         if(this.showModal()===false){
           this.idHabitToDelete.set(actionData.id);
           this.showModal.set(true);
-          const habit=this.habitsResource.value()?.find(h=>h.idHabit===actionData.id)
+          const habit=this.habitsResource.value()?.habits?.find(h=>h.idHabit===actionData.id)
           this.habitTitle.set('¿Estas seguro que quieres borrar el habito: '+(habit?.name??'')+'?');
         }else{
           action$=this.habitSvc.deleteHabit(actionData.id);
@@ -115,5 +129,14 @@ export class LibraryPage {
       this.changeHabit(actionData);
     }
   }
+
+    onPageChange(page: number) {
+      let params = { page: page };
+
+      this.router.navigate([], {
+        queryParams: params,
+      });
+  
+    }
 
 }

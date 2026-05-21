@@ -26,6 +26,8 @@ export class HabitService {
   publicHabitsCache = signal([]);
   suscribedHabitsCache = signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
   categoriesCache = signal<Category[]>([]);
+  refreshLibrary=signal(0);
+
 
   getUserHabits(): Observable<HabitSuscribed[]> {
     if (this.suscribedHabitsCache().length > 0) {
@@ -87,12 +89,23 @@ export class HabitService {
     );
   }
 
-  getHabitsByFilter(filter: string) {
+  getHabitsByFilter(filter: string):Observable<HabitLibrary[]> {
     switch (filter) {
       case 'created': return this.getUserCreatedHabits(); break;
       case 'paused': return this.getUserPausedHabits(); break;
       default: return this.getCompletedHabits();
     }
+  }
+
+  getUserHabitsLibrary(params: Params) {
+    const { page = 1, filter = '' } = params;
+
+    let httpParams = new HttpParams().set('page', page).set('filter', filter);
+    console.log('Ruta que se llama: ',`${baseUrl}/library`)
+    return this.http.get<ApiPaginatedResponse<HabitLibrary[]>>(`${baseUrl}/library`, { params: httpParams }).pipe(
+      tap(resp=>console.log(resp)),
+      map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
+    )
   }
 
   getUserCreatedHabits(): Observable<HabitLibrary[]> {
