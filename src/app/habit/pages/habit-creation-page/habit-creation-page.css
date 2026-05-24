@@ -34,7 +34,7 @@
 }
 
 .creation-header .page-title {
-  font-family: 'Caprasimo', serif;
+  font-family: var(--font-accent);
   font-size: 2.25rem;
   font-weight: 700;
   color: var(--primary-color);
@@ -45,17 +45,17 @@
 .creation-header .btn-cancel {
   background-color: var(--bg-color);
   border: none;
-  color: #5B7A82;
+  color: var(--form-description);
   padding: 0.65rem 1.5rem;
   border-radius: 12px;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   box-shadow:
-    4px 4px 8px rgba(163, 177, 198, 0.5),
-    -4px -4px 8px rgba(255, 255, 255, 0.8);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
 }
 
 .creation-header .btn-cancel:hover {
@@ -66,8 +66,8 @@
 .creation-header .btn-cancel:active {
   transform: translateY(0);
   box-shadow:
-    inset 3px 3px 6px rgba(163, 177, 198, 0.5),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
 }
 
 @media (max-width: 768px) {

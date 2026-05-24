@@ -23,7 +23,7 @@
           [disabled]="!canSubmit()"
           (click)="submit()"
         >
-          <svg lucideSend class="send-icon"></svg>
+          <svg lucideSend class="send-icon" aria-hidden="true"></svg>
           {{ submitting() ? 'Enviando…' : 'Comentar' }}
         </button>
       </div>
@@ -41,34 +41,7 @@
   @if (commentsResource.hasValue()) {
     <ul class="comments-list">
       @for (comment of visibleComments(); track comment.idComment) {
-        <li class="comment-item">
-          <div class="comment-avatar">
-            @if (comment.user.avatarUrl) {
-              <img [src]="comment.user.avatarUrl" [alt]="comment.user.username" class="avatar-image">
-            } @else {
-              <span>{{ comment.user.username.charAt(0).toUpperCase() }}</span>
-            }
-          </div>
-
-          <div class="comment-body">
-            <div class="comment-meta">
-              <strong>{{ comment.user.username }}</strong>
-              <time>{{ formatDate(comment.createdAt) }}</time>
-            </div>
-            <p class="comment-content">{{ comment.content }}</p>
-          </div>
-
-          @if (canDelete(comment)) {
-            <button
-              type="button"
-              class="delete-btn"
-              (click)="delete(comment.idComment)"
-              aria-label="Eliminar comentario"
-            >
-              <svg lucideTrash2 class="trash-icon"></svg>
-            </button>
-          }
-        </li>
+        <app-comment-card [comment]="comment" [user]="this.currentUser()!" (deleteComment)="delete($event)"></app-comment-card>
       } @empty {
         <li class="empty-msg">Aún no hay comentarios. ¡Sé el primero!</li>
       }

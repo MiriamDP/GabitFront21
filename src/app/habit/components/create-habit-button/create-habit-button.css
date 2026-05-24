@@ -28,6 +28,10 @@ svg{
   display: none;
 }
 
+svg, span{
+  cursor: pointer;
+}
+
 @media(min-width: 1001px) and (max-width:1300px){
 
   .btn-create{

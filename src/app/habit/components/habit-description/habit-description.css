@@ -2,9 +2,9 @@
   background: var(--bg-color);
   border-radius: 24px;
   padding: 2rem;
-  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6),
-              -12px -12px 24px rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+              -6px -6px 12px var(--shadow-light);
+  border: 1px solid var(--shadow-light);
   margin-bottom: 2rem;
 }
 
@@ -20,24 +20,24 @@
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-              -6px -6px 12px rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+              -6px -6px 12px var(--shadow-light);
   transition: all 0.2s ease;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   margin-bottom: 1.5rem;
 }
 
 .back-button:hover {
   transform: translateY(-2px);
-  background-color: #0E3B47;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
-              -8px -8px 16px rgba(255, 255, 255, 0.9);
+  background-color: var(--button-hover);
+  box-shadow: 8px 8px 16px var(--shadow-dark),
+              -8px -8px 16px var(--shadow-light);
 }
 
 .back-button:active {
   transform: translateY(0);
-  box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
-              -4px -4px 8px rgba(255, 255, 255, 0.7);
+  box-shadow: 4px 4px 8px var(--shadow-dark),
+              -4px -4px 8px var(--shadow-light);
 }
 
 .back-button svg {
@@ -59,8 +59,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5),
-              -8px -8px 16px rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+              -6px -6px 12px var(--shadow-light);
   transition: transform 0.2s ease;
 }
 
@@ -71,7 +71,7 @@
 .habit-icon svg {
   width: 40px;
   height: 40px;
-  color: white;
+  color: var(--text-white);
   stroke-width: 2.25;
 }
 
@@ -85,13 +85,6 @@
   min-width: 0;
 }
 
-lucide-icon {
-  color: whitesmoke;
-  width: 24px;
-  height: 24px;
-  display: inline-block;
-}
-
 .habit-name {
   font-family: var(--font-accent);
   font-size: 2rem;
@@ -102,9 +95,9 @@ lucide-icon {
 }
 
 .habit-description {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  color: #64748B;
+  color: var(--text-light);
   margin: 0 0 0.75rem 0;
   line-height: 1.6;
 }
@@ -117,14 +110,14 @@ lucide-icon {
   background: var(--bg-color);
   border-radius: 14px;
   border: 2px solid transparent;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--primary-color);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4),
-              inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+  box-shadow: inset 4px 4px 8px var(--shadow-dark),
+              inset -4px -4px 8px var(--shadow-light);
 }
 
 .actions {
@@ -144,18 +137,18 @@ lucide-icon {
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-              -6px -6px 12px rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+              -6px -6px 12px var(--shadow-light);
   transition: all 0.2s ease;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   margin-bottom: 1.5rem;
 }
 
 .suscribe-btn:hover {
   transform: translateY(-2px);
   background-color: rgb(58, 5, 128);
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.6),
-              -8px -8px 16px rgba(255, 255, 255, 0.9);
+  box-shadow: 8px 8px 16px var(--shadow-dark),
+              -8px -8px 16px var(--shadow-light);
 }
 
 .edit{
@@ -218,8 +211,8 @@ lucide-icon {
     font-size: 0.8125rem;
     white-space: nowrap;
     margin-bottom: 1rem;
-    box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4),
-                -4px -4px 8px rgba(255, 255, 255, 0.8);
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
   }
 
   .back-button svg,
@@ -262,5 +255,11 @@ lucide-icon {
   .suscribe-btn svg {
     width: 14px;
     height: 14px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .habit-header{
+    border: none;
   }
 }

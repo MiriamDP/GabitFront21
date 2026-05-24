@@ -3,9 +3,8 @@
   border-radius: 24px;
   padding: 1.75rem;
   transition: all 0.3s ease;
-  box-shadow: 12px 12px 24px var(--shadow-dark), 
-              -12px -12px 24px var(--shadow-light);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark), 
+              -6px -6px 12px var(--shadow-light);
 }
 
 /*-------HEADER---------*/
@@ -81,3 +80,12 @@
   align-items: center;
 }
 
+@media (prefers-color-scheme: dark){
+  .habit-name, .category-name {
+    color: var(--primary-color);
+  }
+
+  .habit-description{
+    color:var(--text-white);
+  }
+}

@@ -9,7 +9,6 @@ import { LucideDynamicIcon, LucideSquareX } from '@lucide/angular';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
 import { AVAILABLE_COLORS } from '@shared/interfaces/available-colors';
-import { HabitCreationMapper } from 'src/app/habit/mapper/habit-creation.mapper';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 
 @Component({

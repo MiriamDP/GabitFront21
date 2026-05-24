@@ -16,10 +16,10 @@
 }
 
 .mission-level-section .mission-level-header .mission-level-title {
-  font-family: 'Caprasimo', serif;
+  font-family: var(--font-accent);
   font-size: 1.4rem;
   font-weight: 700;
-  color: #05576B;
+  color: var(--primary-color);
   margin: 0;
 }
 
@@ -60,7 +60,7 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
-  color: #05576B;
+  color: var(--primary-color);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -70,7 +70,7 @@
 }
 
 details {
-  color: #05576B;
+  color: var(--primary-color);
   font-family: var(--font-body);
   font-size: 1rem;
   position: relative;

@@ -25,15 +25,15 @@
 .category-card svg {
   width: 28px;
   height: 28px;
-  color: #05576B;
+  color: var(--primary-color);
   transition: transform 0.25s ease;
 }
 
 .category-card .category-name {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
-  color: #0E3B47;
+  color: var(--button-hover);
   text-align: center;
 }
 
@@ -57,7 +57,7 @@
 }
 
 .category-card.selected .category-name {
-  color: #05576B;
+  color: var(--primary-color);
   font-weight: 700;
 }
 

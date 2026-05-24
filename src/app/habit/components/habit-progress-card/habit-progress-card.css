@@ -121,3 +121,16 @@
   .habit-badge{ display: none;}
   .habit-footer {display: none;}
 }
+
+
+@media (prefers-color-scheme: dark){
+  .habit-name, .habit-description, .stat-text, .category-name{
+    color: var(--text-white);
+  }
+}
+
+@media (prefers-color-scheme: dark){
+  .progress-label{
+    color: var(--primary-color-300);
+  }
+}

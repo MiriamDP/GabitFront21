@@ -2,9 +2,9 @@
   background: var(--bg-color);
   border-radius: 24px;
   padding: 2rem;
-  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
-              -12px -12px 24px rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark), 
+              -6px -6px 12px var(--shadow-light);
+  border: 1px solid var(--shadow-light);
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -25,9 +25,9 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-700) 100%);
-  color: #ffffff;
+  color: var(--text-white);
   border-radius: 12px;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
@@ -48,7 +48,7 @@
 }
 
 .level-title {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1.75rem;
   font-weight: 800;
   color: var(--primary-color-900);
@@ -70,8 +70,8 @@
   padding: 1.5rem;
   background: var(--bg-color);
   border-radius: 18px;
-  box-shadow: 8px 8px 16px rgba(163, 177, 198, 0.5), 
-              -8px -8px 16px rgba(255, 255, 255, 0.8);
+  box-shadow: 8px 8px 16px var(--shadow-dark), 
+              -8px -8px 16px var(--shadow-light);
   transition: transform 0.2s ease;
 }
 
@@ -97,7 +97,7 @@
 
 .stat-icon.missions {
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-700) 100%);
-  color: #ffffff;
+  color: var(--text-white);
   box-shadow: 4px 4px 8px rgba(5, 87, 107, 0.3);
 }
 
@@ -109,19 +109,19 @@
 }
 
 .stat-label {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #64748B;
+  color: var(--text-light);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .stat-value {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5rem;
   font-weight: 800;
-  color: #021D24;
+  color: var(--primary-color-900);
   line-height: 1;
   display: flex;
   align-items: baseline;
@@ -142,7 +142,7 @@
 }
 
 .stat-sublabel {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: #94A3B8;
   font-weight: 500;
@@ -162,7 +162,7 @@
 }
 
 .progress-title {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
   color: var(--primary-color-900);
@@ -171,7 +171,7 @@
 }
 
 .progress-percentage {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--primary-color);
@@ -184,8 +184,8 @@
   border-radius: 8px;
   overflow: hidden;
   position: relative;
-  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.4), 
-              inset -3px -3px 6px rgba(255, 255, 255, 0.7);
+  box-shadow: inset 3px 3px 6px var(--shadow-dark), 
+              inset -3px -3px 6px var(--shadow-light);
 }
 
 .progress-bar-fill {
@@ -206,8 +206,8 @@
   background: var(--bg-color);
   border-radius: 18px;
   animation: fadeIn 0.3s ease;
-  box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.4), 
-              -6px -6px 12px rgba(255, 255, 255, 0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark), 
+              -6px -6px 12px var(--shadow-light);
   border-left: 4px solid #059669;
 }
 
@@ -234,7 +234,7 @@
 }
 
 .status-text {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--primary-color-900);
@@ -326,5 +326,15 @@
 
   .progress-bar-container {
     height: 12px;
+  }
+}
+
+@media(prefers-color-scheme: dark){
+  .stat-value, .status-text, .level-title{
+    color: var(--primary-color);
+  }
+
+  .level-detail-card{
+    border: none;
   }
 }

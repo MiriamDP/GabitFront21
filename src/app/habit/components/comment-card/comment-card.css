@@ -1,0 +1,143 @@
+.comment-item {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: var(--bg-color);
+  border-radius: 12px;
+  box-shadow:
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
+  position: relative;
+  animation: fade-slide-in 0.3s ease;
+  font-family: var(--font-body);
+}
+
+.comment-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+.comment-avatar .avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.comment-meta strong {
+  font-size: 0.875rem;
+  color: #374151;
+  font-family: var(--font-body);
+}
+
+.comment-meta time {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-family: var(--font-body);
+}
+
+.comment-content {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  font-family: var(--font-body);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  height: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  color: var(--like);
+  background: rgba(225, 29, 72, 0.08);
+}
+
+.trash-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  padding: 1.5rem 1rem;
+  font-style: italic;
+  font-family: var(--font-body);
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .comments-section {
+    padding: 1rem;
+  }
+
+  .comment-item {
+    padding: 0.75rem;
+  }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-color-scheme: dark){
+  .comment-meta strong{
+    color: var(--primary-color);
+  }
+  .comment-content{
+    color: var(--text-white);
+  }
+}

@@ -14,20 +14,46 @@
     --accent-color: #f19191;
     
     --text-white: white;
+    --text-black: black;
     --text-light: #64748B;
-    --text-dark: var(var(--primary-color-900));
+    --form-description: #5b7a82;
+    --text-dark: var(--primary-color-900);
     --error: #DC2626;
     --success: #16a83b;
+    --like: #e11d48;
     
     
     --shadow-dark: rgba(163, 177, 198, 0.5);
     --shadow-light: rgba(255, 255, 255, 0.8);
 
     --button-hover: #0E3B47;
-    --button-disabled:  #64748B;
+    --button-disabled:  var(--text-light);
     
     
     --bg-color: #e8efef;
+
+    /*Para la tarjeta de achievement-uncompleted*/
+    --color-surface: #d8dee4;
+    --color-surface-2: #c5ccd3;
+    --color-border-soft: rgba(120, 130, 145, 0.4);
+    
+    /* GLASS */
+    --glass-highlight: rgba(255, 255, 255, 0.35);
+    --glass-top-light: rgba(255, 255, 255, 0.25);
+    
+    /* SHADOWS */
+    --achivement-shadow-dark: rgba(120, 130, 145, 0.5);
+    --achivement-shadow-light: rgba(255, 255, 255, 0.55);
+    --shadow-small-dark: rgba(120, 130, 145, 0.3);
+    --shadow-small-light: rgba(255, 255, 255, 0.6);
+
+    /* ICON */
+    --icon-bg: rgba(255, 255, 255, 0.4);
+    --icon-color: #5b6878;
+
+    /*SPINNER*/
+    --spinner-track: rgba(5, 87, 107, 0.1);
+    --spinner-active: var(--primary-color);
 
 }
 
@@ -72,9 +98,6 @@ body{
     --primary-color-900: #043e4e; /*Equivale a primary-700*/
     --accent-color: #f19191;
     
-    --text-white: white;
-    --text-light: #64748B;
-    --text-dark: var(var(--primary-color-900));
     --error: #DC2626;
     --success: #16a83b;
     
@@ -85,5 +108,34 @@ body{
     --button-disabled:  #64748B;
     
     --bg-color: #3b3d3d;
+
+
+
+    /*Achivement uncumpleted card*/
+        --color-surface: #394047;
+    --color-surface-2: #2d343b;
+
+    --color-text-primary: #e2e8f0;
+    --color-text-secondary: #b6c0cc;
+
+    --color-border-soft: rgba(255,255,255,0.08);
+
+    --glass-highlight: rgba(255,255,255,0.05);
+    --glass-top-light: rgba(255,255,255,0.03);
+
+    --shadow-inset-dark: rgba(0,0,0,0.45);
+    --shadow-inset-light: rgba(255,255,255,0.04);
+
+    --shadow-small-dark: rgba(0,0,0,0.35);
+    --shadow-small-light: rgba(255,255,255,0.03);
+
+    --icon-bg: rgba(255,255,255,0.05);
+    --icon-color: #d4dde7;
 }
+}
+ 
+@media (prefers-color-scheme: dark){
+  .habit-name, .habit-description, .stat-text, .category-name{
+    color: var(--text-white);
+  }
 }

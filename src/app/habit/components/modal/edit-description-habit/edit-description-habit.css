@@ -87,11 +87,11 @@ button{
 .category-card svg {
   width: 28px;
   height: 28px;
-  color: #05576B;
+  color: var(--primary-color);
 }
 
 .category-card .category-name {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
   color: #021D24;
@@ -105,12 +105,12 @@ button{
 
 .category-card.selected {
   background: white;
-  border-color: #05576B;
+  border-color: var(--primary-color);
   box-shadow: 0 4px 12px rgba(5, 87, 107, 0.15);
 }
 
 .category-card.selected .category-name {
-  color: #05576B;
+  color: var(--primary-color);
 }
 
 /* --- Color picker --- */
@@ -149,7 +149,7 @@ button{
 }
 
 .color-option.selected {
-  border-color: #05576B;
+  border-color: var(--primary-color);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transform: scale(1.05);
 }

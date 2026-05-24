@@ -7,7 +7,7 @@ import { LucideLock } from '@lucide/angular';
   selector: 'app-achievement-uncompleted-card',
   imports: [RouterLink, LucideLock],
   templateUrl: './achievement-uncompleted-card.html',
-  styleUrl: './achievement-uncompleted-card.css',
+  styleUrls: ['./achievement-uncompleted-card.css','../../../shared/styles/accesibility.css'],
 })
 export class AchievementUncompletedCard {
   @Input() achievement!:Achievement;

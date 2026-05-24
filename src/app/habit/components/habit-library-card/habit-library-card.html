@@ -1,5 +1,4 @@
 <div class="habit-card" [style.border-left]="'4px solid ' + habit().color">
-
     <div class="habit-header">
         <div class="habit-category">
             <span class="category-name">{{ habit().category?.name || 'General' }}</span>
@@ -33,29 +32,27 @@
 
     <div class="habit-stats">
         <div class="stat-item">
-            <!-- <lucide-icon name="chart-column-big" size="16"></lucide-icon> -->
             <span class="stat-text">{{ habit().total_levels  || 0 | plural:'nivel':'niveles'}}</span>
         </div>
         <div class="stat-item">
-            <!-- <lucide-icon name="circle-check-big" size="16"></lucide-icon> -->
             <span class="stat-text">{{ habit().total_missions || 0 | plural:'misión':'misiones'}}</span>
         </div>
     </div>
 
     <div class="habit-footer">
         <span class="creation-date">
-            <svg lucideCalendar1></svg>
+            <svg lucideCalendar1 aria-hidden="true"></svg>
             Añadido el {{ habit().created_at | date: 'longDate':'es-ES' }}
         </span>
         @if (habit().leave_date && !habit().completed_at) {
             <span class="creation-date">
-                <svg lucidePause></svg>
+                <svg lucidePause aria-hidden="true"></svg>
                 Pausado el {{ habit().leave_date | date: 'longDate':'es-ES' }}
             </span>
         }
         @if (habit().completed_at) {
             <span class="creation-date">
-                <svg lucideAward></svg>
+                <svg lucideAward aria-hidden="true"></svg>
                 Completado el {{ habit().completed_at | date: 'longDate':'es-ES' }}
             </span>
         }

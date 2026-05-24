@@ -1,7 +1,6 @@
-import { Component, computed, inject, Input, input } from '@angular/core';
+import { Component, computed, inject, Input } from '@angular/core';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { Level } from '../../interfaces/habit';
-import { LucideStar, LucideListCheck, LucideListChecks, LucideDynamicIcon, LucideCircleCheck, LucideTarget, LucideChevronDown, LucideChevronUp } from "@lucide/angular";
+import { LucideStar, LucideListChecks, LucideDynamicIcon, LucideCircleCheck, LucideTarget, LucideChevronDown, LucideChevronUp } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-level-progress',

@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 1.1rem;
   color: #64748B;
@@ -43,7 +43,7 @@
 }
 
 .progress-indicator .progress-step .step-label {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   color: #64748B;
@@ -52,15 +52,15 @@
 }
 
 .progress-indicator .progress-step.active .step-circle {
-  background: #05576B;
-  border-color: #05576B;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
   color: white;
   box-shadow: 0 4px 12px rgba(5, 87, 107, 0.3);
   transform: scale(1.05);
 }
 
 .progress-indicator .progress-step.active .step-label {
-  color: #05576B;
+  color: var(--primary-color);
 }
 
 .progress-indicator .progress-step.completed .step-circle {

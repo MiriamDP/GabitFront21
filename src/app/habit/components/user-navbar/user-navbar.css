@@ -40,7 +40,7 @@
 .user-name {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #05576B; /* Variable directa por seguridad */
+  color: var(--primary-color);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;

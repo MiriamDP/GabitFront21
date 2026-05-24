@@ -1,0 +1,23 @@
+<li class="comment-item">
+    <div class="comment-avatar">
+        @if (comment().user.avatarUrl) {
+        <img [src]="comment().user.avatarUrl" [alt]="comment().user.username" class="avatar-image">
+        } @else {
+        <span>{{ comment().user.username.charAt(0).toUpperCase() }}</span>
+        }
+    </div>
+
+    <div class="comment-body">
+        <div class="comment-meta">
+            <strong>{{ comment().user.username }}</strong>
+            <time>{{ comment().createdAt | relativeDate }}</time>
+        </div>
+        <p class="comment-content">{{ comment().content }}</p>
+    </div>
+
+    @if (canDelete(comment())) {
+    <button type="button" class="delete-btn" (click)="delete()" aria-label="Eliminar comentario">
+        <svg lucideTrash2 class="trash-icon" aria-hidden="true"></svg>
+    </button>
+    }
+</li>

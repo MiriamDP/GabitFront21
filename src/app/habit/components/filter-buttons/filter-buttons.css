@@ -26,6 +26,7 @@
   }
 }
 
+
 .spacer{
   margin-left: auto;
   position: relative;
@@ -47,5 +48,16 @@
     .text-title{
       display: none;
     }
+  }
+}
+
+@media(prefers-color-scheme: dark){
+  .title{
+    color: var(--text-light);
+  }
+
+  .selected{
+    border-bottom: solid 3px var(--primary-color);
+    color: var(--primary-color);
   }
 }

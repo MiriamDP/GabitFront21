@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { CreateHabitButton } from "../create-habit-button/create-habit-button";
 import { ButtonNavFilter } from '@shared/interfaces/button-nav-filter';
 import { LucideDynamicIcon } from "@lucide/angular";
