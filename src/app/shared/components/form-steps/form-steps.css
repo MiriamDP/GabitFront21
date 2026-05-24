@@ -25,7 +25,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: 3px solid #D4E6F2;
   display: flex;
   align-items: center;

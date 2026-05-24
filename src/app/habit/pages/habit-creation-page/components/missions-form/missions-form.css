@@ -30,25 +30,25 @@
 }
 
 .mission-card {
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: none;
   border-radius: 16px;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.25s ease;
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.55),
-    -5px -5px 10px rgba(255, 255, 255, 0.85);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
 }
 
 .mission-card:hover {
   transform: translateY(-1px);
   box-shadow:
-    7px 7px 14px rgba(174, 188, 188, 0.65),
-    -7px -7px 14px rgba(255, 255, 255, 0.95);
+    7px 7px 14px var(--shadow-dark),
+    -7px -7px 14px var(--shadow-light);
 }
 
 .mission-card .mission-header {
-  background: rgba(60, 156, 180, 0.08);
+  background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%);
   padding: 0.875rem 1.25rem;
   display: flex;
   justify-content: space-between;
@@ -79,15 +79,15 @@ details {
 
 details summary {
   padding: 0.875rem 1.125rem;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
   list-style: none;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.5),
-    -3px -3px 6px rgba(255, 255, 255, 0.85);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 details summary::-webkit-details-marker {
@@ -113,28 +113,13 @@ details summary:hover {
 details[open] summary {
   margin-bottom: 1rem;
   box-shadow:
-    inset 3px 3px 6px rgba(174, 188, 188, 0.5),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
   transform: translateY(0);
 }
 
 details summary span {
-  color: #05576B;
-}
-
-/* --- Mensaje de error del FormArray --- */
-.mission-level-section > p,
-p[style*="red"] {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: #9B1426;
-  margin-top: 1rem;
-  padding: 0.875rem 1.125rem;
-  background: rgba(155, 20, 38, 0.08);
-  border-radius: 12px;
-  box-shadow:
-    inset 2px 2px 4px rgba(155, 20, 38, 0.08),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+  color: var(--primary-color);
 }
 
 fieldset{
@@ -142,5 +127,29 @@ fieldset{
 }
 
 .error-global{
-  color: #9B1426;
+  color: var(--error-box);
+}
+
+.empty-missions {
+  font-size: 0.9rem;
+  background: rgba(155, 20, 38, 0.08);
+  border-radius: 12px;
+  padding: 0.875rem 1.125rem;
+  text-align: center;
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  color: var(--error-box);
+  box-shadow:
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--error-box);
+  font-size: 0.95rem;
+}
+
+@media (prefers-color-scheme: dark){
+  .empty-missions{
+    color: var(--error);
+  }
+  .mission-card .mission-header .mission-number{
+    color: var(--primary-color-900);
+  }
 }

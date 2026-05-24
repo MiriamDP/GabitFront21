@@ -6,25 +6,25 @@
 /* --- Slider neumórfico (canal hundido + thumb elevado) --- */
 .slider-container {
   padding: 1.5rem;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 16px;
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.5),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
 }
 
 .slider-container .form-slider {
   width: 100%;
   height: 8px;
   border-radius: 4px;
-  background: #F0F6F6;
+  background: var(--bg-color);
   outline: none;
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
   box-shadow:
-    inset 2px 2px 4px rgba(174, 188, 188, 0.65),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
 }
 
 .slider-container .form-slider::-webkit-slider-thumb {
@@ -36,18 +36,18 @@
   background: linear-gradient(135deg, #3C9CB4 0%, #05576B 100%);
   cursor: pointer;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.65),
-    -3px -3px 6px rgba(255, 255, 255, 0.95),
-    inset 1px 1px 2px rgba(255, 255, 255, 0.3);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light),
+    inset 1px 1px 2px var(--shadow-dark);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .slider-container .form-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
   box-shadow:
-    4px 4px 8px rgba(174, 188, 188, 0.75),
-    -4px -4px 8px rgba(255, 255, 255, 1),
-    inset 1px 1px 2px rgba(255, 255, 255, 0.3);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light),
+    inset 1px 1px 2px var(--shadow-dark);
 }
 
 .slider-container .form-slider::-moz-range-thumb {
@@ -58,8 +58,8 @@
   cursor: pointer;
   border: none;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.65),
-    -3px -3px 6px rgba(255, 255, 255, 0.95);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
   transition: transform 0.2s ease;
 }
 
@@ -87,21 +87,21 @@
 
 /* Tarjeta de nivel: pastilla elevada con header de color */
 .level-card {
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: none;
   border-radius: 16px;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.25s ease;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.9);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .level-card:hover {
   transform: translateY(-2px);
   box-shadow:
-    8px 8px 16px rgba(174, 188, 188, 0.65),
-    -8px -8px 16px rgba(255, 255, 255, 0.95);
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
 }
 
 .level-card .level-header {
@@ -114,7 +114,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 700;
-  color: white;
+  color: var(--text-white);
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }

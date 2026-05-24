@@ -8,7 +8,7 @@
 
 
 .achievement-card {
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: none;
   border-radius: 16px;
   overflow: hidden;
@@ -16,15 +16,15 @@
   position: relative;
   margin-bottom: 1rem;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.9);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .achievement-card:hover {
   transform: translateY(-3px);
   box-shadow:
-    8px 8px 16px rgba(242, 214, 57, 0.25),
-    -8px -8px 16px rgba(255, 255, 255, 0.95);
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
 }
 
 .achievement-card .achievement-header {
@@ -68,20 +68,20 @@
   cursor: pointer;
   color: var(--primary-color);
   padding: 0.625rem;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 12px;
   box-sizing: content-box;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.55),
-    -3px -3px 6px rgba(255, 255, 255, 0.9);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 .iconSelected:hover {
   transform: translateY(-1px);
   box-shadow:
-    4px 4px 8px rgba(174, 188, 188, 0.65),
-    -4px -4px 8px rgba(255, 255, 255, 0.95);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
 }
 
 
@@ -92,7 +92,7 @@
   flex-wrap: wrap;
   width: 300px;
   gap: 6px;
-  background-color: #F0F6F6;
+  background-color: var(--bg-color);
   max-height: 240px;
   overflow-y: auto;
   position: absolute;
@@ -101,8 +101,8 @@
   left: 0;
   margin-top: 0.5rem;
   box-shadow:
-    8px 8px 20px rgba(174, 188, 188, 0.7),
-    -8px -8px 20px rgba(255, 255, 255, 0.95);
+    8px 8px 20px var(--shadow-dark),
+    -8px -8px 20px var(--shadow-light);
   border: none;
 }
 
@@ -126,13 +126,13 @@
   margin-bottom: 6px;
   color: var(--error);
   cursor: pointer;
-  transition: transform 0.2s ease;
+  background-color: var(--bg-color);
+  border: none;
 }
 
-.close-icon:hover {
+.close-icon svg:hover {
   transform: scale(1.15);
 }
-
 
 .icon-item {
   display: flex;
@@ -143,7 +143,7 @@
   cursor: pointer;
   border: none;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
-  background: #F0F6F6;
+  background: var(--bg-color);
 }
 
 .icon-item svg {
@@ -155,14 +155,14 @@
 .icon-item:hover {
   transform: translateY(-1px);
   box-shadow:
-    2px 2px 4px rgba(174, 188, 188, 0.5),
-    -2px -2px 4px rgba(255, 255, 255, 0.85);
+    2px 2px 4px var(--shadow-dark),
+    -2px -2px 4px var(--shadow-light);
 }
 
 .icon-item.selected {
   box-shadow:
-    inset 2px 2px 4px rgba(174, 188, 188, 0.6),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
   transform: translateY(0);
 }
 

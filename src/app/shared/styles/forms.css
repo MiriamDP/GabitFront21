@@ -94,15 +94,16 @@
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--button-hover);
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: none;
   border-radius: 12px;
   padding: 0.875rem 1.125rem;
   transition: box-shadow 0.25s ease;
   box-sizing: border-box;
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.55),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+
 }
 
 .form-input::placeholder,
@@ -123,8 +124,8 @@
 .form-select-sm:focus {
   outline: none;
   box-shadow:
-    inset 5px 5px 10px rgba(174, 188, 188, 0.7),
-    inset -5px -5px 10px rgba(255, 255, 255, 1),
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light),
     0 0 0 2px rgba(60, 156, 180, 0.3);
 }
 
@@ -173,17 +174,17 @@
   cursor: pointer;
   padding: 1rem 1.25rem;
   border-radius: 14px;
-  background: #F0F6F6;
+  background: var(--bg-color);
   box-shadow:
-    inset 3px 3px 6px rgba(174, 188, 188, 0.5),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
   transition: box-shadow 0.25s ease;
 }
 
 .checkbox-label:hover {
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.65),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
 }
 
 .checkbox-label .form-checkbox {
@@ -198,7 +199,7 @@
 .checkbox-label .checkbox-text {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: #0E3B47;
+  color: var(--primary-color-900);
   line-height: 1.5;
 }
 
@@ -256,14 +257,14 @@
   padding: 0.875rem 1.75rem;
   font-size: 1rem;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.85);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .btn-add:not(:disabled):hover {
   box-shadow:
-    8px 8px 16px rgba(174, 188, 188, 0.65),
-    -8px -8px 16px rgba(255, 255, 255, 0.95);
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
 }
 
 .btn-add-small {
@@ -273,8 +274,8 @@
   font-size: 0.875rem;
   border-radius: 12px;
   box-shadow:
-    4px 4px 8px rgba(174, 188, 188, 0.55),
-    -4px -4px 8px rgba(255, 255, 255, 0.85);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
 }
 
 .btn-primary {
@@ -283,18 +284,18 @@
   padding: 0.875rem 2rem;
   font-size: 1rem;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.85);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .btn-secondary {
-  background: #F0F6F6;
+  background: var(--bg-color);
   color: var(--primary-color);
   padding: 0.875rem 2rem;
   font-size: 1rem;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.85);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .btn-secondary:not(:disabled):hover {
@@ -307,8 +308,8 @@
   padding: 0.875rem 2rem;
   font-size: 1rem;
   box-shadow:
-    6px 6px 12px rgba(174, 188, 188, 0.55),
-    -6px -6px 12px rgba(255, 255, 255, 0.85);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 
@@ -317,7 +318,7 @@
   height: 36px;
   min-width: 36px;
   border-radius: 10px;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border: none;
   color: var(--form-description);
   font-size: 1.2rem;
@@ -327,8 +328,8 @@
   justify-content: center;
   transition: color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.5),
-    -3px -3px 6px rgba(255, 255, 255, 0.85);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 .btn-remove-icon:hover {
@@ -339,8 +340,8 @@
 .btn-remove-icon:active {
   transform: translateY(0);
   box-shadow:
-    inset 2px 2px 4px rgba(174, 188, 188, 0.5),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
 }
 
 .btn-remove-icon svg {
@@ -370,8 +371,8 @@
   letter-spacing: 0.3px;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
   box-shadow:
-    8px 8px 16px rgba(174, 188, 188, 0.55),
-    -8px -8px 16px rgba(255, 255, 255, 0.9);
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
 }
 
 .btn-submit span {
@@ -382,8 +383,8 @@
 .btn-submit:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow:
-    10px 10px 20px rgba(174, 188, 188, 0.65),
-    -10px -10px 20px rgba(255, 255, 255, 0.95);
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light);
 }
 
 .btn-submit:active:not(:disabled) {
@@ -417,11 +418,11 @@
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.5rem;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 14px;
   box-shadow:
-    inset 3px 3px 6px rgba(174, 188, 188, 0.4),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
 }
 
 .form-actions .spacer {
@@ -429,18 +430,17 @@
 }
 
 .empty-state,
-.empty-missions,
 .loading-message {
   padding: 2rem;
   text-align: center;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 16px;
   margin-top: 1.5rem;
   font-family: var(--font-body);
   color: var(--form-description);
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.45),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
 }
 
 .empty-state {
@@ -453,7 +453,6 @@
   line-height: 1.6;
 }
 
-.empty-missions,
 .loading-message {
   font-size: 0.95rem;
 }
@@ -530,4 +529,15 @@
   .checkbox-label .checkbox-text {
     font-size: 0.9rem;
   }
+}
+
+@media (prefers-color-scheme: dark){
+  input[type="text"], .form-textarea, .form-textarea-sm, input[type="number"],.form-select, .form-select-sm{
+    color: var(--primary-color);
+  }
+
+  .checkbox-label .checkbox-text{
+    color: var(--text-light);
+  }
+  
 }

@@ -12,6 +12,7 @@
             [showNewButton]="false"></app-empty-state>
         }
         <div class="achievements-list" [formArray]="achievementsForm">
+        <div class="achievements-list" [formArray]="achievementsForm">
             @for (achievement of getAchievementsFormGroup(); track $index) {
             <div class="achievement-card" [formGroupName]="$index">
                 <div class="achievement-header">
@@ -27,10 +28,10 @@
 
                             @if (openIcons()===$index) {
                                 <div class="icon-grid" role="listbox" aria-label="Selector de iconos" [attr.aria-expanded]="openIcons() === $index">
-                                    <button type="button" role="option" class="close-icon" title="Cerrar iconos" aria-label="Cerrar selector de iconos"   ><svg lucideX (click)="openIcons.set(null)" aria-hidden="true"></svg></button>
+                                    <button type="button" role="option" class="close-icon" title="Cerrar iconos" aria-label="Cerrar selector de iconos"><svg lucideSquareX (click)="openIcons.set(null)" aria-hidden="true"></svg></button>
                                     @for (icon of icons; track icon.key) {
                                         <button type="button" class="icon-item" (click)="achievement.patchValue({icon: icon.key}); openIcons.set(null)" [class.selected]="achievement.get('icon')?.value===icon.key" [attr.aria-selected]="achievement.get('icon')?.value === icon.key"
-  [attr.aria-label]="'Seleccionar icono ' + icon.key">
+  [attr.aria-label]="'Seleccionar icono ' + icon.key" [title]="icon.key">
                                             <svg [lucideIcon]="icon.value" class="icon" [size]="16" aria-hidden="true"></svg>
                                         </button>
                                     }
