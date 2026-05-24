@@ -1,5 +1,5 @@
 .habit-card {
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 24px;
   padding: 1.75rem;
   transition: all 0.3s ease;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.85rem;
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 14px;
   box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
 }

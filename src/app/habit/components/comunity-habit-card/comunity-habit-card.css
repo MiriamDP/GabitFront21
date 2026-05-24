@@ -18,7 +18,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.75rem;
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 600;

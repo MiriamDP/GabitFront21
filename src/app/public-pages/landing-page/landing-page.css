@@ -348,6 +348,7 @@ footer {
 
 footer h2{
     font-size: 2rem;
+    color: var(--text-white);
 }
 
 .footer_contacto {

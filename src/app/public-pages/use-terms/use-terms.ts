@@ -5,7 +5,7 @@ import { Navbar } from '../components/navbar/navbar';
   selector: 'app-use-terms',
   imports: [Navbar],
   templateUrl: './use-terms.html',
-  styleUrl: './use-terms.css',
+  styleUrl: '../../shared/styles/terms-policy.css',
 })
 export class UseTerms {
 

@@ -14,7 +14,7 @@
   max-width: 950px;
   margin: 2rem auto;
   padding: 2.5rem;
-  background-color: #e8efef;
+  background-color: var(--bg-color);
   border-radius: 2rem;
   box-shadow:
     10px 10px 20px rgba(163, 177, 198, 0.5),
@@ -43,7 +43,7 @@
 }
 
 .creation-header .btn-cancel {
-  background-color: #e8efef;
+  background-color: var(--bg-color);
   border: none;
   color: #5B7A82;
   padding: 0.65rem 1.5rem;

@@ -25,7 +25,7 @@ export class LoginForm implements OnChanges {
 
   submitForm = output<FormGroup>();
 
-  ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(): void {
     if (this.resetPassword()) {
       this.loginForm.get('password')?.reset();
     }

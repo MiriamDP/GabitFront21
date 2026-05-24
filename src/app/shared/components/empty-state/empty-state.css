@@ -1,7 +1,7 @@
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 20px;
   box-shadow: inset 6px 6px 12px rgba(163,177,198,0.5), inset -6px -6px 12px rgba(255,255,255,0.8);
   margin-top: 2rem;
