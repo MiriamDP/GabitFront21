@@ -20,7 +20,6 @@ export interface LevelRequest{
 
 export interface MissionRequest{
     levelNumber: number;
-    name: string,
     description: string,
     points: number,
     type?: string,

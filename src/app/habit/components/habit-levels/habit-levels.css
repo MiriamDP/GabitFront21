@@ -17,6 +17,7 @@
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 2px solid rgba(163, 177, 198, 0.2);
+  
 }
 
 .levels-title {
@@ -49,7 +50,6 @@
   padding-right: 0.60rem;
 }
 
-/* Scrollbar personalizado */
 .levels-list::-webkit-scrollbar {
   width: 8px;
 }

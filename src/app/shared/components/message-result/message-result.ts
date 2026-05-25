@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-message-result',
@@ -8,4 +8,5 @@ import { Component, input } from '@angular/core';
 })
 export class MessageResult {
   submitMessage=input.required<string>();
+  isError = computed(() => /error|fallid|intentalo|inténtalo/i.test(this.submitMessage()));
 }

@@ -31,7 +31,6 @@ export class HabitCreationMapper{
                 const missionGroup=missionsLevel.at(m);
                 let mission:MissionRequest={
                     levelNumber: l+1,
-                    name: missionGroup.get('name')?.value,
                     description: missionGroup.get('description')?.value,
                     points: missionGroup.get('points')?.value,
                     type: missionGroup.get('type')?.value ?? 'check',
