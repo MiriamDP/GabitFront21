@@ -13,8 +13,8 @@
 
 /*Muy sutil*/
 .stat-card:hover {
-  box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.6), 
-              -10px -10px 20px rgba(255, 255, 255, 0.9);
+  box-shadow: 10px 10px 20px var(--shadow-dark), 
+              -10px -10px 20px var(--shadow-light);
 }
 
 .stat-icon {

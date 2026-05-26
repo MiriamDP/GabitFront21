@@ -2,15 +2,15 @@
 
   <div class="level-header" (click)="toggleInfo()">
     <span class="level-badge" [class.completed]="isLevelCompleted()">
-      <svg [lucideIcon]="isLevelCompleted()?icons.check:icons.target"></svg>
+      <svg [lucideIcon]="isLevelCompleted()?icons.check:icons.target" aria-hidden="true"></svg>
       <span class="badge-text">Nivel {{ level().levelNumber }}</span>
     </span>
 
     <h2 class="level-title">{{ level().name }}
       @if(!isOpen){
-        <svg lucideChevronDown class="chevron"></svg>
+        <svg lucideChevronDown class="chevron" aria-hidden="true"></svg>
       }@else{
-        <svg lucideChevronUp class="chevron"></svg>
+        <svg lucideChevronUp class="chevron" aria-hidden="true"></svg>
       }
     </h2>
   </div>
@@ -18,7 +18,7 @@
   <div class="level-stats" [class.open]="isOpen">
     <div class="stat-item">
       <div class="stat-icon points">
-        <svg lucideStar [size]="24"></svg>
+        <svg lucideStar [size]="24" aria-hidden="true"></svg>
       </div>
       <div class="stat-content">
         <span class="stat-label">Puntos ganados</span>
@@ -32,7 +32,7 @@
     </div>
     <div class="stat-item">
       <div class="stat-icon missions" [style.background]="habitColor">
-        <svg lucideListChecks [size]="24"></svg>
+        <svg lucideListChecks [size]="24" aria-hidden="true"></svg>
       </div>
       <div class="stat-content">
         <span class="stat-label">Misiones</span>

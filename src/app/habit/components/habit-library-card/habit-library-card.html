@@ -26,7 +26,7 @@
     </div>
 
     <div class="habit-body">
-        <h3 class="habit-name" [routerLink]="['/my-gabit/habit',habit().idHabit]">{{ habit().name }}</h3>
+        <a class="habit-name" [routerLink]="['/my-gabit/habit',habit().idHabit]">{{ habit().name }}</a>
         <p class="habit-description">{{ habit().description }}</p>
     </div>
 

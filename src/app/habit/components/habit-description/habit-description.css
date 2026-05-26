@@ -152,12 +152,17 @@
 }
 
 .edit{
+  background: none;
+  border: none;
   justify-self: flex-end;
   color: var(--primary-color);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+  span{
+    cursor: pointer;
+  }
 }
 
 .edit:hover{

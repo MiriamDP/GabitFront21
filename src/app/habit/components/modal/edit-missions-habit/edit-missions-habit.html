@@ -1,7 +1,7 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="close-btn">
-            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+            <svg lucideSquareX [size]="32" (click)="onClose()" aria-hidden="true"></svg>
         </div>
         <h1>Editar misiones</h1>
 
@@ -42,7 +42,7 @@
                                                 formControlName="points" class="form-input-sm" min="1" placeholder="10">
                                             <app-error-message-input [formGroup]="mission" fieldName="points"></app-error-message-input>
                                         </div>
-                                        <svg lucideCircleMinus (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión"></svg>
+                                        <svg lucideCircleMinus (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión" aria-hidden="true"></svg>
                                     </div>
                                 }
                             </div>

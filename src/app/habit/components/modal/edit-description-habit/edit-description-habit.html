@@ -1,7 +1,7 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="close-btn">
-            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+            <svg lucideSquareX [size]="32" (click)="onClose()" aria-hidden="true"></svg>
         </div>
         <form [formGroup]="generalInfoForm">
 
@@ -51,7 +51,7 @@
                             [class.selected]="generalInfoForm.get('category')?.value === category.idCategory"
                             (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
                             [style.border-color]="category.color">
-                            <svg [lucideIcon]="category.icon"></svg>
+                            <svg [lucideIcon]="category.icon" aria-hidden="true"></svg>
                             <span class="category-name">{{ category.name }}</span>
                         </div>
                         }
@@ -70,7 +70,7 @@
                             [style.background-color]="color"
                             (click)="generalInfoForm.patchValue({ color: color });generalInfoForm.get('color')?.markAsTouched()">
                             @if (generalInfoForm.get('color')?.value===color) {
-                            <svg lucideCheck></svg>
+                            <svg lucideCheck aria-hidden="true"></svg>
                             }
                         </div>
                         }

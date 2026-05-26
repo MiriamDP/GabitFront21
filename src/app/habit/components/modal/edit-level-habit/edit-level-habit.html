@@ -1,7 +1,7 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()" [formArray]="levelsForm">
         <div class="close-btn">
-            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+            <svg lucideSquareX [size]="32" (click)="onClose()" aria-hidden="true"></svg>
         </div>
         <h1>Editar niveles</h1>
         @if (levelsResource.isLoading()) {
@@ -30,7 +30,7 @@
                             class="form-input-sm" placeholder="Ej: Comienza a forjar tu habito">
 
                     </div>
-                    <svg lucideCircleMinus title="Eliminar misión" (click)="deleteLevel($index)"></svg>
+                    <svg lucideCircleMinus title="Eliminar misión" (click)="deleteLevel($index)" aria-hidden="true"></svg>
             </form>
             }
             <button type="button" class="btn-add-small" (click)="addLevel()">+ Añadir nivel</button>

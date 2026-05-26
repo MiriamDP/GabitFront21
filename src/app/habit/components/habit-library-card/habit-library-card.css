@@ -106,6 +106,9 @@
     }
   }
 }
+.habit-name{
+  font-family: var(--font-accent);
+}
 
 .restart {
   background-color: #059669;

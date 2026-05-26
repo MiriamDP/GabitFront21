@@ -2,23 +2,23 @@
   <!-- Botón de volver -->
    <div class="actions">
      <button class="back-button" [routerLink]="url">
-       <svg lucideChevronLeft></svg>
+       <svg lucideChevronLeft aria-hidden="true"></svg>
        Volver {{btnLabel}}
      </button>
      @if (suscribeButton) {
        <button class="suscribe-btn" (click)="suscribe.emit(habit().idHabit)">
-        <svg lucideCirclePlay></svg>
+        <svg lucideCirclePlay aria-hidden="true"></svg>
         Empezar el hábito</button>
      }
      @if (habitDetail?.subscription?.completed_at===null) {
        @if (leaveButton) {
          <button class="suscribe-btn" (click)="leave.emit(habit().idHabit)">
-          <svg lucidePause></svg>
+          <svg lucidePause aria-hidden="true"></svg>
           Pausar el hábito</button>
        }
        @if (habitDetail?.subscription?.leave_date!==null) {
           <button class="suscribe-btn" (click)="restart.emit(habit().idHabit)">
-          <svg lucideCirclePlay></svg>
+          <svg lucideCirclePlay aria-hidden="true"></svg>
           Reanudar el hábito</button>
        }
      }
@@ -26,7 +26,7 @@
 
   <div class="habit-info">
     <div class="habit-icon" [style.background-color]="habit().color">
-      <svg [lucideIcon]="categoryIconName()"></svg>
+      <svg [lucideIcon]="categoryIconName()" aria-hidden="true"></svg>
     </div>
 
     <div class="title-content">
@@ -44,9 +44,9 @@
     </div>
   </div>
   @if (habit().owner) {
-    <div class="edit" (click)="openEdit()">
-      <svg lucideSquarePen></svg>
+    <button type="button" class="edit" (click)="openEdit()">
+      <svg lucideSquarePen aria-hidden="true"></svg>
       <span>Editar</span>
-    </div>
+    </button>
   }
 </div>
