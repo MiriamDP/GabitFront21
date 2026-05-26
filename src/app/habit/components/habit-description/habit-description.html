@@ -42,6 +42,10 @@
           </span>
       }
     </div>
+
+    <div class="habit-social">
+      <ng-content select="[social]"></ng-content>
+    </div>
   </div>
   @if (habit().owner) {
     <button type="button" class="edit" (click)="openEdit()">

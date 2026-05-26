@@ -15,3 +15,15 @@
     flex-direction: column;
     box-shadow: 5px 5px 5px var(--shadow-light), -5px -5px 5px var(--shadow-light);
 }
+
+.message-text {
+    margin: 0;
+}
+
+.success-text {
+    color: #15803d;
+}
+
+.error-text {
+    color: #b91c1c;
+}

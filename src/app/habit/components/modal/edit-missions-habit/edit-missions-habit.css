@@ -1,9 +1,11 @@
+/* ============================================
+   MODAL EDITAR MISIONES
+   Coherente con el flujo de creación (neumorfismo)
+   ============================================ */
+
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: radial-gradient(ellipse at center, rgba(5, 87, 107, 0.15), rgba(2, 29, 36, 0.55));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -11,109 +13,332 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  padding: 1.5rem;
   animation: overlayIn 0.4s ease;
 }
 
 .modal-content {
-  background-color: white;
+  background: #e8efef;
   border-radius: 28px;
-  padding: 3rem 2.5rem 2.5rem;
-  max-width: 1200px;
-  width: 90vw;
+  padding: 2.5rem 2.5rem 2rem;
+  max-width: 1100px;
+  width: 100%;
+  max-height: 90vh;
   position: relative;
-  overflow: hidden;
+  overflow-y: auto;
   animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.close-btn{
-  color: var(--error);
+/* Scrollbar discreta del modal */
+.modal-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(91, 122, 130, 0.35) transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(91, 122, 130, 0.3);
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 122, 130, 0.5);
+}
+
+/* Quitar glow de focus en los inputs del modal */
+.modal-content .form-input:focus,
+.modal-content .form-textarea:focus,
+.modal-content .form-select:focus,
+.modal-content .form-input-sm:focus,
+.modal-content .form-textarea-sm:focus,
+.modal-content .form-select-sm:focus {
+  box-shadow:
+    inset 5px 5px 10px rgba(174, 188, 188, 0.7),
+    inset -5px -5px 10px rgba(255, 255, 255, 1);
+}
+
+/* Botón cerrar como pastilla neumórfica */
+.close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
   display: flex;
-  justify-content: flex-end;
-  margin: 0.5rem;
-  svg{
-    cursor: pointer;
-  }
-}
-
-summary{
-  color: var(--primary-color);
-  font-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #F0F6F6;
+  color: #5B7A82;
   cursor: pointer;
-  margin-bottom: 1rem;
-}
-.mission-level-title{
-  font-family: var(--font-accent);
-  color: var(--primary-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  box-shadow:
+    4px 4px 8px rgba(174, 188, 188, 0.55),
+    -4px -4px 8px rgba(255, 255, 255, 0.85);
 }
 
-.mission-list{
+.close-btn:hover {
+  color: #C2185B;
+  transform: translateY(-1px);
+}
+
+.close-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 2px 2px 4px rgba(174, 188, 188, 0.5),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+}
+
+.close-btn svg {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+/* Cabecera del modal */
+.modal-header {
+  margin-bottom: 2rem;
+  padding-right: 3rem;
+}
+
+.modal-header h1 {
+  font-family: 'Caprasimo', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #05576B;
+  margin: 0 0 0.5rem 0;
+}
+
+.modal-header p {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 1rem;
+  color: #5B7A82;
+  margin: 0;
+}
+
+/* Contenedor de niveles */
+.missions-container {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
 }
 
-.mission{
-  display: grid;
-  grid-template-columns: 70% 15% 15%;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+/* Cada sección de nivel (acordeón) */
+.mission-level-section {
+  background: #F0F6F6;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow:
+    6px 6px 12px rgba(174, 188, 188, 0.55),
+    -6px -6px 12px rgba(255, 255, 255, 0.9);
 }
 
-.save{
-  margin-top: 1.25rem;
-  margin-right: 0;
-  padding: 0.8rem 1.5rem;
-  background-color: var(--primary-color);
-  color: var(--text-white);
-  border: none;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 1rem;
+/* Details / summary como header del nivel */
+.mission-level-section details {
+  width: 100%;
+}
+
+.mission-level-section details summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
   cursor: pointer;
-  font-family: var(--font-body);
-  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-  transition: all 0.2s ease;
-
+  padding: 0.5rem 0;
+  font-family: var(--bodycopy);
+  font-weight: 600;
+  color: #05576B;
 }
 
-.save:hover {
-  transform: translateY(-2px);
-  background-color: var(--button-hover);
-  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+.mission-level-section details summary::-webkit-details-marker {
+  display: none;
 }
 
-.save:active {
-  transform: translateY(0);
-  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+.mission-level-section details summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.75rem;
+  transition: transform 0.3s ease;
+  color: #3C9CB4;
+  font-size: 1.1rem;
 }
 
-svg{
-  color: var(--error);
+.mission-level-section details[open] summary::before {
+  transform: rotate(90deg);
 }
 
-.error-box{
-  margin-top: 1rem;
-  padding: 1.5rem;
-  border: solid 2px var(--error);
-  border-radius: 10px;
-  color: var(--error)
+.mission-level-section .mission-level-title {
+  font-family: 'Caprasimo', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #05576B;
 }
 
+/* Cabecera de columnas (Descripción / Puntos) */
+.mission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
 
-form{
+.mission-list .mission:first-child {
+  background: transparent;
+  box-shadow: none;
+  padding: 0 0.25rem;
+  margin-bottom: -0.25rem;
+}
+
+.mission-list .mission:first-child p {
+  font-family: var(--bodycopy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5B7A82;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Tarjetas de misión */
+.mission {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 1rem;
+  grid-template-columns: 1fr 130px 44px;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  background: #FAFCFC;
+  border-radius: 14px;
+  box-shadow:
+    4px 4px 8px rgba(174, 188, 188, 0.45),
+    -4px -4px 8px rgba(255, 255, 255, 0.85);
+}
 
-  h2{
-    grid-column: 1/-1;
+.mission svg {
+  color: #C2185B;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  justify-self: center;
+  transition: transform 0.15s ease;
+}
+
+.mission svg:hover {
+  transform: scale(1.15);
+}
+
+/* Mensaje "no hay misiones" */
+.mission-level-section .empty-missions-msg {
+  font-family: var(--bodycopy);
+  font-size: 0.9rem;
+  color: #5B7A82;
+  padding: 1rem 1.25rem;
+  background: #FAFCFC;
+  border-radius: 12px;
+  margin-top: 1rem;
+  box-shadow:
+    inset 2px 2px 4px rgba(174, 188, 188, 0.4),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Botón añadir misión (alineado a la derecha dentro del nivel) */
+.mission-level-section .btn-add-small {
+  margin-top: 1rem;
+}
+
+/* Caja de error general */
+.error-box {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: rgba(194, 24, 91, 0.08);
+  border-radius: 12px;
+  color: #9B1426;
+  font-family: var(--bodycopy);
+  font-size: 0.9rem;
+  box-shadow:
+    inset 2px 2px 4px rgba(155, 20, 38, 0.08),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.error-box p {
+  margin: 0;
+}
+
+/* Botón submit (override del width 100%) */
+.btn-submit {
+  margin-top: 1.5rem;
+}
+
+/* Animaciones */
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { transform: translateY(40px) scale(0.92); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0;
+  }
+
+  .modal-content {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 4rem 1.25rem 2rem;
+  }
+
+  .modal-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .mission-level-section {
+    padding: 1rem 1.125rem;
+  }
+
+  /* Apilar misión: descripción arriba, puntos + borrar abajo */
+  .mission {
+    grid-template-columns: 1fr 44px;
+    grid-template-rows: auto auto;
+    gap: 0.75rem;
+  }
+
+  .mission > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .mission > div:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .mission svg {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Ocultar la fila de cabeceras en mobile (no aporta con la nueva disposición) */
+  .mission-list .mission:first-child {
+    display: none;
   }
 }
 
-@media (max-width:1000px ) {
-  .modal-content{
-    width: 100vw;
-    height: 100vh;
-    overflow: scroll;
-    border-radius: 0;
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 4rem 1rem 1.5rem;
+  }
+
+  .mission-level-section .mission-level-title {
+    font-size: 1.1rem;
   }
 }

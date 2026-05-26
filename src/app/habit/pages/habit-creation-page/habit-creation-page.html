@@ -12,7 +12,7 @@
   }@else if (currentStep()===2) {
     <app-levels-form (submit)="nextStep($event)"  [levelsForm]="levelsForm" [missionForm]="missionsForm"></app-levels-form>
   }@else if (currentStep()===3) {
-    <app-missions-form (submit)="nextStep($event)" [missionTypes]="missionTypes" [levelDetails]="levelDetails" [missionsForm]="missionsForm"></app-missions-form>
+    <app-missions-form [levelDetails]="levelDetails" [missionsForm]="missionsForm" (submit)="nextStep($event)"></app-missions-form>
   }@else if (currentStep()===4) {
     <app-achievement-form (submit)="nextStep($event)" [achievementsForm]="achievementsForm" [levelDetails]="levelDetails" [missionsForm]="missionsForm"></app-achievement-form>
   }

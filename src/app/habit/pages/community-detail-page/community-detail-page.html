@@ -17,16 +17,13 @@
             [suscribeButton]="showSuscriptionBtn()"
             (suscribe)="suscribeToHabit($event)"
             [leaveButton]="showLeaveBtn()">
-        </app-habit-description>
-
-        <!-- Barra de acciones sociales -->
-        <div class="social-bar">
             <app-like-button
+                social
                 [idHabit]="habitResource.value()!.idHabit"
                 [initialLiked]="habitResource.value()!.userHasLiked ?? false"
                 [initialCount]="habitResource.value()!.likesCount ?? 0">
             </app-like-button>
-        </div>
+        </app-habit-description>
 
         <div class="content-grid">
             <aside class="levels-sidebar">

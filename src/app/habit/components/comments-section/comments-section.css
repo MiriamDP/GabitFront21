@@ -185,3 +185,53 @@
   color: var(--text-white);
 }
 }
+
+@media (max-width: 480px) {
+  .comments-section {
+    padding: 0.875rem;
+    margin-top: 1.25rem;
+  }
+
+  .comments-header h3 {
+    font-size: 0.95rem;
+  }
+
+  .comment-form textarea {
+    font-size: 0.85rem;
+    padding: 0.75rem 0.875rem;
+    min-height: 70px;
+  }
+
+  .form-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .send-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .comment-item {
+    gap: 0.625rem;
+    padding: 0.75rem;
+  }
+
+  .comment-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  .comment-content {
+    font-size: 0.85rem;
+  }
+
+  .comment-meta strong {
+    font-size: 0.8rem;
+  }
+
+  .comment-meta time {
+    font-size: 0.7rem;
+  }
+}
