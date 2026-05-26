@@ -27,6 +27,12 @@
             <input type="checkbox" id="owner" (change)="onOwnerChange($event)" [checked]="owner()">
             <label for="owner">Creado por mí</label>
         </div>
+        <h2>Estado de la suscripción</h2>
+        <select class="select" (change)="onSubscriptionChange($event)" [value]="subscription()">
+            <option value="not-subscribed" default>No suscrito</option>
+            <option value="subscribed">Suscrito</option>
+            <option value="all">Todos</option>
+        </select>
     </div>
     <button (click)="apply()">Aplicar filtros</button>
 

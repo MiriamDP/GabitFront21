@@ -110,6 +110,22 @@ button:active {
   box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
 }
 
+.select{
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--primary-color);
+  background: var(--bg-color);
+  border: none;
+  border-radius: 12px;
+  padding: 0.875rem 1.125rem;
+  transition: box-shadow 0.25s ease;
+  box-sizing: border-box;
+  box-shadow:
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+}
+
 @media (prefers-color-scheme: dark){
   .checkbox-input label{
     color: var(--text-white);

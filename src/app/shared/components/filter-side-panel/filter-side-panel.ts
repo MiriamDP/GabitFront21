@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { LucideDynamicIcon, LucideSquareX } from "@lucide/angular";
-import { Filter } from '@shared/interfaces/filter';
+import { Filter, SubscriptionFilter } from '@shared/interfaces/filter';
 import { LoadSpinner } from "../load-spinner/load-spinner";
 
 @Component({
@@ -21,11 +21,13 @@ export class FilterSidePanel {
   filtersSeleted=input<Filter>({});
   selectedCategories:number[]=[];
   owner=signal<boolean>(false);
+  subscription=signal<SubscriptionFilter>('not-subscribed');
 
   filtersEffect=effect(()=>{
     console.log(this.filtersSeleted());
     const categories=this.filtersSeleted()?.categories ?? [];
     this.owner.set(this.filtersSeleted()?.owner??false);
+    this.subscription.set(this.filtersSeleted()?.subscription??'not-subscribed');
     this.selectedCategories=[...categories];
   })
 
@@ -58,11 +60,18 @@ export class FilterSidePanel {
     const checked = (event.target as HTMLInputElement).checked;
     this.owner.set(checked);
   }
+  
+  onSubscriptionChange(event:any){
+    const value = (event.target as HTMLInputElement).value as SubscriptionFilter;
+    this.subscription.set(value);
+
+  }
 
   apply(){
     this.filters.emit({
       categories: this.selectedCategories,
       owner: this.owner(),
+      subscription: this.subscription(),
     });
     this.close();
   }

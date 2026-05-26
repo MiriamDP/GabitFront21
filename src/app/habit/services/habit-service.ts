@@ -64,12 +64,12 @@ export class HabitService {
   }
 
   getAllPublicHabits(params: Params):Observable<HabitPaginated> {
-    const { page = 1, search = '', categories = [], owner=false } = params;
+    const { page = 1, search = '', categories = [], owner=false, subscription='not-subscribed' } = params;
 
     console.log('params: ', params);
     console.log('propietario: ', params.owner);
 
-    let httpParams = new HttpParams().set('page', page).set('search', search).set('owner',owner);
+    let httpParams = new HttpParams().set('page', page).set('search', search).set('owner',owner).set('subscription',subscription);
 
     categories.forEach((c: number) => {
       httpParams = httpParams.append('categories', c);

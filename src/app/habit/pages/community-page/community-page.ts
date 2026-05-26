@@ -82,6 +82,9 @@ export class CommunityPage {
     if (this.filters()?.owner) {
       params = { ...params, owner: this.filters()?.owner };
     }
+    if (this.filters()?.subscription) {
+      params = { ...params, subscription: this.filters()?.subscription };
+    }
     this.router.navigate([], {
       queryParams: params,
     });
