@@ -7,8 +7,6 @@
 }
 
 .card {
-
-    
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 2rem;
@@ -204,7 +202,7 @@ button.dis {
 
 .btn-clear-photo:hover {
     background-color: var(--error);
-    color: white;
+    color: var(--text-white);
     transform: none;
     box-shadow: none;
 }
@@ -212,22 +210,16 @@ button.dis {
 .form-group-check {
     display: flex;
     align-items: center;
-
     gap: 0.75rem;
-
     font-size: 0.9rem;
     color: var(--text-light);
-
     margin-top: 0.5rem;
 }
 .form-group-check input[type="checkbox"] {
     width: 20px;
     height: 20px;
-
     margin-top: 0.2rem;
-
     flex-shrink: 0;
-
     box-shadow: none;
     outline-offset: 2px;
     accent-color: var(--primary-color);

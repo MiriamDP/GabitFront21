@@ -4,7 +4,7 @@ import { Component, Input, output } from '@angular/core';
   selector: 'app-modal-delete-confirmation',
   imports: [],
   templateUrl: './modal-delete-confirmation.html',
-  styleUrl: './modal-delete-confirmation.css',
+  styleUrls: ['./modal-delete-confirmation.css','../../../shared/styles/accesibility.css'],
 })
 export class ModalDeleteConfirmation {
   @Input() title: string = '¿Estás seguro?';

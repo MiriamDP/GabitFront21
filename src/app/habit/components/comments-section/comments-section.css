@@ -1,10 +1,10 @@
 .comments-section {
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 16px;
   padding: 1.5rem;
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.5),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
   margin-top: 2rem;
   font-family: var(--font-body);
 }
@@ -22,9 +22,6 @@
   height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .comments-header h3 {
@@ -48,10 +45,10 @@
   padding: 0.875rem 1rem;
   border-radius: 12px;
   border: none;
-  background: #F0F6F6;
+  background: var(--bg-color);
   box-shadow:
-    inset 3px 3px 6px rgba(174, 188, 188, 0.5),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
   resize: vertical;
   min-height: 60px;
   font-family: var(--font-body);
@@ -63,8 +60,8 @@
 .comment-form textarea:focus {
   outline: none;
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.6),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
 }
 
 .comment-form textarea::placeholder {
@@ -96,10 +93,10 @@
   padding: 0.55rem 1.1rem;
   border-radius: 10px;
   border: none;
-  background: #F0F6F6;
+  background: var(--bg-color);
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.6),
-    -3px -3px 6px rgba(255, 255, 255, 0.9);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
   color: #6366f1;
   font-weight: 600;
   font-size: 0.875rem;
@@ -114,8 +111,8 @@
 
 .send-btn:active:not(:disabled) {
   box-shadow:
-    inset 2px 2px 4px rgba(174, 188, 188, 0.6),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
   transform: translateY(0);
 }
 
@@ -141,108 +138,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
-}
-
-.comment-item {
-  display: flex;
-  gap: 0.875rem;
-  padding: 1rem;
-  background: #F0F6F6;
-  border-radius: 12px;
-  box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.5),
-    -3px -3px 6px rgba(255, 255, 255, 0.8);
-  position: relative;
-  animation: fade-slide-in 0.3s ease;
-  font-family: var(--font-body);
-}
-
-.comment-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.95rem;
-  flex-shrink: 0;
-  font-family: var(--font-body);
-  overflow: hidden;
-}
-
-.comment-avatar .avatar-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.comment-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.comment-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-  flex-wrap: wrap;
-}
-
-.comment-meta strong {
-  font-size: 0.875rem;
-  color: #374151;
-  font-family: var(--font-body);
-}
-
-.comment-meta time {
-  font-size: 0.75rem;
-  color: #9ca3af;
-  font-family: var(--font-body);
-}
-
-.comment-content {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #4b5563;
-  line-height: 1.5;
-  word-wrap: break-word;
-  white-space: pre-wrap;
-  font-family: var(--font-body);
-}
-
-.delete-btn {
-  background: none;
-  border: none;
-  color: #9ca3af;
-  cursor: pointer;
-  padding: 0.35rem;
-  border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
-  flex-shrink: 0;
-  height: fit-content;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.delete-btn:hover {
-  color: #e11d48;
-  background: rgba(225, 29, 72, 0.08);
-}
-
-.trash-icon {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .empty-msg {
@@ -279,6 +174,16 @@
     height: 32px;
     font-size: 0.85rem;
   }
+}
+
+@media (prefers-color-scheme: dark){
+.send-btn {
+  color: #9fa1f1;
+}
+
+.comment-form textarea{
+  color: var(--text-white);
+}
 }
 
 @media (max-width: 480px) {

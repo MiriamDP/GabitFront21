@@ -5,7 +5,7 @@
     </h2>
       <span class="levels-count">{{ levels().length | plural:'nivel':'niveles'}} </span>
       @if (isOwner) {
-        <svg class="edit" lucideEdit (click)="openEdit()">Editar</svg>
+        <svg class="edit" lucideEdit (click)="openEdit()" aria-hidden="true">Editar</svg>
       }
   </div>
 
@@ -25,7 +25,7 @@
                   [class.completed]="level.completed"
                   [class.locked]="!isLevelUnlocked(level)"
                   [class.current]="isCurrentLevel(level)">
-                  <svg [lucideIcon]="getLevelStatusIcon(level)" [size]="12"></svg>
+                  <svg [lucideIcon]="getLevelStatusIcon(level)" [size]="12" aria-hidden="true"></svg>
             </span>
           </div>
     
@@ -47,21 +47,21 @@
   <div class="levels-footer">
     <div class="legend-item">
       <span class="legend-icon completed">
-        <svg lucideCheck [size]="12"></svg>
+        <svg lucideCheck [size]="12" aria-hidden="true"></svg>
       </span>
       <span class="legend-text">Completado</span>
     </div>
 
     <div class="legend-item">
       <span class="legend-icon current">
-        <svg lucideZap [size]="12"></svg>
+        <svg lucideZap [size]="12" aria-hidden="true"></svg>
       </span>
       <span class="legend-text">Nivel actual</span>
     </div>
 
     <div class="legend-item">
       <span class="legend-icon locked">
-        <svg lucideLock [size]="12"></svg>
+        <svg lucideLock [size]="12" aria-hidden="true"></svg>
       </span>
       <span class="legend-text">Bloqueado</span>
     </div>

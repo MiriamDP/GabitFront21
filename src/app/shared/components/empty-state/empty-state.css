@@ -1,9 +1,9 @@
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 20px;
-  box-shadow: inset 6px 6px 12px rgba(163,177,198,0.5), inset -6px -6px 12px rgba(255,255,255,0.8);
+  box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
   margin-top: 2rem;
   font-family: var(--font-body);
 }
@@ -35,13 +35,13 @@
   cursor: pointer;
   font-family: var(--font-body);
   transition: all 0.2s ease;
-  box-shadow: 6px 6px 12px rgba(163,177,198,0.5), -6px -6px 12px rgba(255,255,255,0.8);
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
   background-color: var(--primary-color);
-  color: white;
+  color: var(--text-white);
   border: none;
 }
 
 .btn-create-empty:hover {
-  background-color: #0E3B47;
+  background-color: var(--button-hover);
   transform: translateY(-2px);
 }

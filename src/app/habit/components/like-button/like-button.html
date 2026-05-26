@@ -8,6 +8,6 @@
   (click)="onToggle($event)"
   [attr.aria-label]="liked() ? 'Quitar me gusta' : 'Dar me gusta'"
 >
-  <svg lucideHeart class="heart-icon"></svg>
+  <svg lucideHeart class="heart-icon" aria-hidden="true"></svg>
   <span class="count">{{ count() }}</span>
 </button>

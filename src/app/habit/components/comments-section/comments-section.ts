@@ -1,12 +1,13 @@
 import { Component, input, signal, inject, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { LucideMessageCircle, LucideSend, LucideTrash2 } from '@lucide/angular';
+import { LucideMessageCircle, LucideSend } from '@lucide/angular';
 import { HabitSocialService } from '../../services/habit-social-service';
 import { HabitComment } from '../../interfaces/social';
 import { User } from '@auth/interfaces/user';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { ErrorState } from '@shared/components/error-state/error-state';
+import { CommentCard } from "../comment-card/comment-card";
 
 @Component({
   selector: 'app-comments-section',
@@ -14,10 +15,10 @@ import { ErrorState } from '@shared/components/error-state/error-state';
     FormsModule,
     LucideMessageCircle,
     LucideSend,
-    LucideTrash2,
     LoadSpinner,
     ErrorState,
-  ],
+    CommentCard
+],
   templateUrl: './comments-section.html',
   styleUrl: './comments-section.css',
 })
@@ -89,22 +90,4 @@ export class CommentsSection {
     });
   }
 
-  canDelete(comment: HabitComment): boolean {
-    const user = this.currentUser();
-    return !!user && user.idUser === comment.idUser;
-  }
-
-  formatDate(iso: string): string {
-    const date = new Date(iso);
-    const diffMs = Date.now() - date.getTime();
-    const mins = Math.floor(diffMs / 60000);
-    const hours = Math.floor(diffMs / 3600000);
-    const days = Math.floor(diffMs / 86400000);
-
-    if (mins < 1) return 'ahora';
-    if (mins < 60) return `hace ${mins} min`;
-    if (hours < 24) return `hace ${hours} h`;
-    if (days < 7) return `hace ${days} d`;
-    return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
-  }
 }

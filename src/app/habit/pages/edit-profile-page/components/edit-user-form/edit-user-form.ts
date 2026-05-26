@@ -92,9 +92,6 @@ export class EditUserForm {
 
   onSubmit() {
     this.editUserForm.markAllAsTouched();
-
-    console.log(this.editUserForm.value)
-
     if (this.editUserForm.valid) {
       this.submitForm.emit(this.editUserForm);
       if(this.photoDeleted()){

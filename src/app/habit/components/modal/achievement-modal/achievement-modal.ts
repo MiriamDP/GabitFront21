@@ -6,7 +6,7 @@ import { LucideTrophy, LucideDynamicIcon } from '@lucide/angular';
   selector: 'app-achievement-modal',
   imports: [LucideTrophy, LucideDynamicIcon],
   templateUrl: './achievement-modal.html',
-  styleUrl: './achievement-modal.css',
+  styleUrls: ['./achievement-modal.css','../../../../shared/styles/accesibility.css'],
 })
 export class AchievementModal {
   achievements=input<Achievement[]>();

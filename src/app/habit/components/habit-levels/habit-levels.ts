@@ -1,13 +1,13 @@
-import { Component, inject, Input, input, output, signal } from '@angular/core';
-import { HabitDetail, Level } from '../../interfaces/habit';
+import { Component, inject, Input, output } from '@angular/core';
+import { Level } from '../../interfaces/habit';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { DecimalPipe, NgClass } from '@angular/common';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen } from "@lucide/angular";
+import { LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-levels',
-  imports: [PluralPipe, NgClass, DecimalPipe, LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen],
+  imports: [PluralPipe, NgClass, DecimalPipe, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen],
   templateUrl: './habit-levels.html',
   styleUrl: './habit-levels.css',
 })

@@ -48,7 +48,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--text-white);
   font-weight: bold;
   font-size: 6rem;
   flex-shrink: 0;
@@ -147,7 +147,7 @@ label {
 
 .btn-delete:hover {
     background-color: #c0392b;
-    color: white;
+    color: var(--text-white);
     box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
 }
 

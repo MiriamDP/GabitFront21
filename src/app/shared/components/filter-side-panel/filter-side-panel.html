@@ -2,13 +2,18 @@
     <div class="overlay" (click)="close()">
     </div>
 }
-<aside class="side-panel" [class.open]="open()" role="dialog" aria-modal="true" aria-labelledby="filters-title">
+<aside class="side-panel" [class.open]="open()" role="dialog" aria-modal="true" aria-labelledby="filters-title" tabindex="-1">
     <div class="side-panel__header">
         <h1 id="filters-title">Filtros</h1>
-        <svg lucideSquareX [size]="32" (click)="close()" class="close" aria-hidden="true" aria-label="Cerrar filtros"></svg>
+        <button type="button" class="close" (click)="close()">
+            <svg lucideSquareX [size]="32" aria-hidden="true" aria-label="Cerrar filtros"></svg>
+        </button>
     </div>
     <div class="filter-section">
         <h2>Categorias</h2>
+        @if (categoriesResource.isLoading()) {
+            <app-load-spinner message="Cargando categorías.."></app-load-spinner>
+        }
         @if (categoriesResource.hasValue()) {
             @for (category of categoriesResource.value(); track category.idCategory) {
                 <div class="checkbox-input">
@@ -17,6 +22,17 @@
                 </div>
             }
         }
+        <h2>Creador</h2>
+        <div class="checkbox-input">
+            <input type="checkbox" id="owner" (change)="onOwnerChange($event)" [checked]="owner()">
+            <label for="owner">Creado por mí</label>
+        </div>
+        <h2>Estado de la suscripción</h2>
+        <select class="select" (change)="onSubscriptionChange($event)" [value]="subscription()">
+            <option value="not-subscribed" default>No suscrito</option>
+            <option value="subscribed">Suscrito</option>
+            <option value="all">Todos</option>
+        </select>
     </div>
     <button (click)="apply()">Aplicar filtros</button>
 

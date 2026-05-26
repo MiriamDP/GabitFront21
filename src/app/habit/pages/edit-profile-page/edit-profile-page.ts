@@ -2,8 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import {FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '@auth/services/auth-service';
 import { EditUserForm } from "./components/edit-user-form/edit-user-form";
-import { SignUpRequest } from '@auth/interfaces/sign-up-request';
-import { fileToBase64 } from '@utils/file-convert-utils';
 import { Router } from '@angular/router';
 import { UserProfileService } from '../../services/user-profile-service';
 import { ModalDeleteConfirmation } from '@shared/components/modal-delete-confirmation/modal-delete-confirmation';
@@ -13,7 +11,7 @@ import { MessageResult } from '@shared/components/message-result/message-result'
   selector: 'app-edit-profile-page',
   imports: [ReactiveFormsModule, EditUserForm, ModalDeleteConfirmation,MessageResult],
   templateUrl: './edit-profile-page.html',
-  styleUrl: './edit-profile-page.css',
+  styleUrls: ['./edit-profile-page.css','../../../shared/styles/accesibility.css'],
 })
 export class EditProfilePage {
   private authSvc=inject(AuthService);
@@ -31,8 +29,6 @@ export class EditProfilePage {
   {
     this.isLoading.set(true);
     let userRequest=await this.userProfileSvc.updateValidate(form);
-    console.log('Userrequets: ',userRequest);
-
     this.authSvc.updateUser(userRequest, userRequest.idUser).subscribe({
       next: (resp) => {
         this.isLoading.set(false);

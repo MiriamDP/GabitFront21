@@ -5,9 +5,10 @@
 /* Habit Header */
 .habit-name {
   cursor: pointer;
+  color: var(--text-black);
 
   &:hover {
-    color: var(--primary);
+    color: var(--primary-color);
   }
 }
 
@@ -30,17 +31,12 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.75rem;
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-dark);
-  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.3),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.6);
-}
-
-.stat-item lucide-icon {
-  color: var(--primary);
+  box-shadow: inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
 }
 
 .stat-text {
@@ -76,14 +72,14 @@
   button {
     padding: 0.5rem;
     border-radius: 1rem;
-    color: white;
+    color: var(--text-white);
     border: none;
     cursor: pointer;
-    background-color: var(--primary);
-    box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.5),
-      -6px -6px 12px rgba(255, 255, 255, 0.8);
+    background-color: var(--primary-color);
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+      -6px -6px 12px var(--shadow-light);
     transition: all 0.2s ease;
-    font-family: 'Epilogue', sans-serif;
+    font-family: var(--font-body);
   }
 
   .paused {
@@ -110,6 +106,9 @@
     }
   }
 }
+.habit-name{
+  font-family: var(--font-accent);
+}
 
 .restart {
   background-color: #059669;
@@ -132,5 +131,22 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark){
+  .habit-name{
+    color: var(--primary-color);
+    &:hover{
+      color: var(--primary-color-300);
+    }
+  }
+
+  .category-name{
+    color: var(--primary-color);
+  }
+
+  .habit-description{
+    color: var(--text-white);
   }
 }

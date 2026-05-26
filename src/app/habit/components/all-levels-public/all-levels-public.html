@@ -7,16 +7,15 @@
 
   <div class="levels-list">
     @for (level of levels(); track level.idLevel) {
-        <div class="level-item" [ngClass]="{'selected':currentLevel()===level.idLevel}"
+        <button class="level-item" [ngClass]="{'selected':currentLevel()===level.idLevel}"
              (click)="onLevelClick(level)">
-          
           <div class="level-number">
             {{ level.levelNumber }}
           </div>
           <div class="level-info">
             <h3 class="level-name">{{ level.name || 'Nivel ' + level.levelNumber }}</h3>
           </div>
-        </div>
+        </button>
     }
   </div>
 </div>

@@ -1,6 +1,6 @@
 .habit-detail-container {
   min-height: 100vh;
-  background-color: #F0F6F6;
+  background-color: var(--bg-color);
   padding: 2rem;
   overflow-x: hidden;
 }
@@ -33,7 +33,7 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-700) 100%);
-  color: #ffffff;
+  color: var(--text-white);
   border-radius: 12px;
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -102,5 +102,11 @@
 
   .level-title {
     font-size: 1.2rem;
+  }
+}
+
+@media (prefers-color-scheme: dark){
+  .level-title{
+    color: var(--primary-color);
   }
 }

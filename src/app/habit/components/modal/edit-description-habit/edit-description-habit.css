@@ -18,7 +18,7 @@
 }
 
 .modal-content {
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 28px;
   padding: 2.5rem 2.5rem 2rem;
   max-width: 1100px;
@@ -60,8 +60,8 @@
 .modal-content .form-textarea-sm:focus,
 .modal-content .form-select-sm:focus {
   box-shadow:
-    inset 5px 5px 10px rgba(174, 188, 188, 0.7),
-    inset -5px -5px 10px rgba(255, 255, 255, 1);
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light);
 }
 
 /* Botón cerrar como pastilla neumórfica */
@@ -75,28 +75,28 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #F0F6F6;
+  background: var(--bg-color);
   color: #5B7A82;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   box-shadow:
-    4px 4px 8px rgba(174, 188, 188, 0.55),
-    -4px -4px 8px rgba(255, 255, 255, 0.85);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
 }
 
 .close-btn:hover {
   color: #C2185B;
   transform: translateY(-1px);
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.65),
-    -5px -5px 10px rgba(255, 255, 255, 0.95);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
 }
 
 .close-btn:active {
   transform: translateY(0);
   box-shadow:
-    inset 2px 2px 4px rgba(174, 188, 188, 0.5),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
 }
 
 .close-btn svg {
@@ -145,25 +145,25 @@ form .btn-submit {
   align-items: center;
   gap: 0.625rem;
   padding: 1.25rem 0.75rem;
-  background: #FAFCFC;
+  background: var(--bg-color);
   border: 2px solid transparent;
   border-radius: 16px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.25s ease;
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.4),
-    -5px -5px 10px rgba(255, 255, 255, 0.85);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
 }
 
 .category-card svg {
   width: 28px;
   height: 28px;
-  color: #05576B;
+  color: var(--primary-color);
   transition: transform 0.25s ease;
 }
 
 .category-card .category-name {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
   color: #0E3B47;
@@ -173,8 +173,8 @@ form .btn-submit {
 .category-card:hover {
   transform: translateY(-2px);
   box-shadow:
-    7px 7px 14px rgba(174, 188, 188, 0.5),
-    -7px -7px 14px rgba(255, 255, 255, 0.9);
+    7px 7px 14px var(--shadow-dark),
+    -7px -7px 14px var(--shadow-light);
 }
 
 .category-card:hover svg {
@@ -183,13 +183,13 @@ form .btn-submit {
 
 .category-card.selected {
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.55),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
   transform: translateY(0);
 }
 
 .category-card.selected .category-name {
-  color: #05576B;
+  color: var(--primary-color);
   font-weight: 700;
 }
 
@@ -199,11 +199,11 @@ form .btn-submit {
   grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
   gap: 0.875rem;
   padding: 1.25rem;
-  background: #FAFCFC;
+  background: var(--bg-color);
   border-radius: 16px;
   box-shadow:
-    inset 4px 4px 8px rgba(174, 188, 188, 0.4),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
 }
 
 .color-option {
@@ -218,14 +218,14 @@ form .btn-submit {
   transition: transform 0.2s ease, box-shadow 0.25s ease;
   position: relative;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.5),
-    -3px -3px 6px rgba(255, 255, 255, 0.85);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 .color-option svg {
   width: 22px;
   height: 22px;
-  color: white;
+  color: var(--text-white);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
   stroke-width: 3;
 }
@@ -233,8 +233,8 @@ form .btn-submit {
 .color-option:hover {
   transform: translateY(-2px) scale(1.05);
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.6),
-    -5px -5px 10px rgba(255, 255, 255, 0.9);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
 }
 
 .color-option.selected {
@@ -242,6 +242,14 @@ form .btn-submit {
   box-shadow:
     inset 3px 3px 6px rgba(0, 0, 0, 0.25),
     inset -3px -3px 6px rgba(255, 255, 255, 0.4);
+}
+
+fieldset{
+  border: none;
+}
+
+.btn-submit span{
+    cursor:pointer;
 }
 
 /* Animaciones */
@@ -320,4 +328,10 @@ form .btn-submit {
   .category-card .category-name {
     font-size: 0.7rem;
   }
+}
+
+@media (prefers-color-scheme: dark){
+  .category-card .category-name {
+  color: var(--primary-color);
+}
 }

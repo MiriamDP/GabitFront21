@@ -1,4 +1,4 @@
-<div class="habit-card" [routerLink]="['../habit',habit().idHabit]" [style.border-left]="'4px solid '+ habit().color">
+<a class="habit-card" [routerLink]="['../habit',habit().idHabit]" [style.border-left]="'4px solid '+ habit().color">
 
     <div class="habit-header">
         <div class="habit-category" [style.border-color]="habit().category?.color">
@@ -19,7 +19,7 @@
     <!-- Nivel actual -->
     <div class="habit-level-info">
         <div class="level-badge" [style.background-color]="habit().color + '22'" [style.color]="habit().color">
-            <svg lucideZap></svg>
+            <svg lucideZap aria-hidden="true"></svg>
             <span>Nivel {{ habit().current_level }} de {{ habit().total_levels }}</span>
         </div>
     </div>
@@ -39,6 +39,7 @@
         </div>
         @if(getMissionsRemaining()>0){
             <p class="missions-remaining">
+                <svg lucideLock aria="hidden-true"></svg>
                 <!-- <lucide-icon name="Lock" size="12"></lucide-icon> -->
                 {{ getMissionsRemaining() | missionRemaining}}
             </p>
@@ -46,7 +47,7 @@
 
         @if(getMissionsRemaining()===0 && habit().current_level_missions>0){
         <p class="missions-remaining level-complete">
-            <!-- <lucide-icon name="CircleCheck" size="12"></lucide-icon> -->
+            <svg lucideCircleCheck aria-hidden="true"></svg>
             ¡Nivel completado!
         </p>
         }
@@ -54,10 +55,9 @@
 
     <div class="habit-footer">
         <div class="days-active">
-            <svg lucideCalendar1></svg>
-            <!-- <lucide-icon name="Calendar1" size="14"></lucide-icon> -->
+            <svg lucideCalendar1 aria-hidden="true"></svg>
             <span>{{ habit().days_active | dayCounter}}</span>
         </div>
         <span class="creation-date">Creador: {{ habit().author.username }}</span>
     </div>
-</div>
+</a>

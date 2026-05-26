@@ -4,7 +4,7 @@
     <div class="right-side">
       <span class="missions-count">{{ completedMissions() }} / {{ totalMissions() }}</span>
       @if (isOwner) {
-        <span class="edit" (click)="openModal()"><svg lucideEdit></svg>Editar</span>
+        <span class="edit" (click)="openModal()"><svg lucideEdit aria-hidden="true"></svg>Editar</span>
       }
     </div>
   </div>

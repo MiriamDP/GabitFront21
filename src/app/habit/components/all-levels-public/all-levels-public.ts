@@ -1,4 +1,4 @@
-import { Component, input, Input, linkedSignal, output, signal } from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 import { Level } from '../../interfaces/habit';
 import { NgClass } from '@angular/common';
 import { PluralPipe } from '@shared/pipes/plural-pipe';

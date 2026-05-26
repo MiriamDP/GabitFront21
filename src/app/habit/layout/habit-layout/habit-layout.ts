@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { AuthService } from '@auth/services/auth-service';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Navbar } from "../../components/navbar/navbar";
 import { LucideMenu, LucideX } from '@lucide/angular';
 

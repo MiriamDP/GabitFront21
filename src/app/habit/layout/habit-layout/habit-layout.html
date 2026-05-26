@@ -1,9 +1,9 @@
 <div class="mobile-header">
     <button class="burger-btn" (click)="navbar.toggleMenu()">
         @if(navbar.isOpen){
-            <svg lucideX></svg>
+            <svg lucideX aria-hidden="true"></svg>
         }@else{
-            <svg lucideMenu></svg>
+            <svg lucideMenu aria-hidden="true"></svg>
         }
     </button>
 </div>

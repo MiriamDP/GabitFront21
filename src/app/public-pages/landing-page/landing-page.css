@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
-
 body {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -25,7 +23,7 @@ ul {
 
 nav ul li a {
     text-decoration: none;
-    color: white;
+    color: var(--text-white);
     font-weight: bold;
     margin-right: 50px;
 }
@@ -123,21 +121,19 @@ img {
     0% {
         scale: 1;
         background-color: #074d69;
-        color: white;
+        color: var(--text-white);
         transform: translateX(0);
     }
     50% {
         background-color: var(--accent-color);
-        color: white;
+        color: var(--text-white);
         transform: translateX(250px);
-
     }
     100% {
         scale: 1.25;
         background-color: var(--accent-color);
-        color: white;
+        color: var(--text-white);
         transform: translateX(250px);
-
     }
 }
 
@@ -261,7 +257,7 @@ h1, h2 {
 a.cta {
     padding: 15px 15px;
     font-size: 1rem;
-    color: white;
+    color: var(--text-white);
     background-color: #074d69;
     border: none;
     border-radius: 50px;
@@ -338,7 +334,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: white;
+    color: var(--text-white);
     flex-direction: row;
     width: 100%;
     flex-wrap: wrap;
@@ -348,6 +344,7 @@ footer {
 
 footer h2{
     font-size: 2rem;
+    color: var(--text-white);
 }
 
 .footer_contacto {
@@ -386,7 +383,8 @@ nav ul li a:hover{
 .footer__social div a {
     margin: 5px;
     text-decoration: none;
-    color: white;
+    color: var(--text-white);
+
 }
 
 i {

@@ -1,4 +1,5 @@
-<div class="modal-overlay" (click)="onClose()">
+<div class="modal-overlay" (click)="onClose()"  role="dialog"
+  aria-modal="true">
   <div class="modal-content" (click)="$event.stopPropagation()">
 
     <div class="particles">
@@ -15,7 +16,7 @@
     <div class="trophy-icon-wrapper">
       <div class="trophy-icon-glow"></div>
       <div class="trophy-icon">
-        <svg lucideTrophy></svg>
+        <svg lucideTrophy aria-hidden="true"></svg>
       </div>
     </div>
 
@@ -26,7 +27,7 @@
       <div class="achievement-item">
         @for (achievement of achievements(); track $index) {
             <div class="achievement-item-icon">
-              <svg [lucideIcon]="achievement?.icon ?? 'trophy'"></svg>
+              <svg [lucideIcon]="achievement?.icon ?? 'trophy'" aria-hidden="true"></svg>
             </div>
             <div class="achievement-item-info">
               <h3>{{ achievement?.name }}</h3>
@@ -34,7 +35,7 @@
             </div>
         }
         </div>
-    </div>
+    </div>        
 
     <button class="btn-close" (click)="onClose()">Genial</button>
   </div>

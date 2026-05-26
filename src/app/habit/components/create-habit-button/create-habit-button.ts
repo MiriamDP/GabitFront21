@@ -6,7 +6,7 @@ import { LucidePlus } from "@lucide/angular";
   selector: 'create-habit-button',
   imports: [RouterLink, LucidePlus],
   templateUrl: './create-habit-button.html',
-  styleUrl: './create-habit-button.css',
+  styleUrls: ['./create-habit-button.css','../../../shared/styles/accesibility.css'],
 })
 export class CreateHabitButton {
   @Input() text:string='Crear hábito';

@@ -1,6 +1,6 @@
 import { Component, inject, Input, output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideArrowRight, LucideFile, LucideSquareX } from '@lucide/angular';
+import { LucideArrowRight, LucideSquareX } from '@lucide/angular';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { ErrorMessageInput } from "@shared/components/error-message-input/error-message-input";
 

@@ -9,7 +9,7 @@ import { LucideCalendar1, LucideAward, LucidePause } from '@lucide/angular';
   selector: 'app-habit-library-card',
   imports: [RouterLink, DatePipe, PluralPipe, LucideCalendar1, LucideAward, LucidePause],
   templateUrl: './habit-library-card.html',
-  styleUrls: ['./habit-library-card.css','../../../shared/styles/habit-card.css'],
+  styleUrls: ['./habit-library-card.css','../../../shared/styles/habit-card.css','../../../shared/styles/accesibility.css'],
 
 })
 export class HabitLibraryCard {

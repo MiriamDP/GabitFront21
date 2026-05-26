@@ -1,4 +1,4 @@
-import { Component, Input, input, output, signal } from '@angular/core';
+import { Component, Input, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-form-steps',

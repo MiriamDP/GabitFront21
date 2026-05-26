@@ -1,6 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Level } from '../interfaces/habit';
-import { Mission } from '../interfaces/mission';
 import { Achievement } from '../interfaces/achievement';
 
 @Injectable({
@@ -13,6 +12,7 @@ export class HabitProgressService {
     idLevel: 0,
     levelNumber: 0,
     name: '',
+    description:'',
     completed: false,
     missions: []
   });

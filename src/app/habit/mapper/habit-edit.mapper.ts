@@ -1,7 +1,5 @@
 import { FormArray, FormGroup } from "@angular/forms";
-import { AchievementForm, AchievementRequest, HabitCreationRequest, LevelRequest, MissionRequest } from "../interfaces/habit-creation-request";
-import { Habit, Level } from "../interfaces/habit";
-import { Mission } from "../interfaces/mission";
+import { Habit } from "../interfaces/habit";
 
 export class HabitEditMapper {
     static habitFormToHabitEditRequest(habitForm: FormGroup, id: number): Habit {

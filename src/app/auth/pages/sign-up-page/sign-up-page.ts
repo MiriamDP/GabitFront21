@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { SignUpForm } from "./sign-up-form/sign-up-form";
 import { AuthService } from '@auth/services/auth-service';
 import { FormGroup } from '@angular/forms';

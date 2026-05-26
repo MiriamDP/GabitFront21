@@ -10,10 +10,10 @@
     width: 100%;
     height: 200px;
     border-radius: 2em;
-    background: linear-gradient(135deg, #d8dee4 0%, #c5ccd3 100%);
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
     box-shadow:
-        inset 6px 6px 12px rgba(120, 130, 145, 0.5),
-        inset -6px -6px 12px rgba(255, 255, 255, 0.55);
+        inset 6px 6px 12px var(--achivement-shadow-dark),
+        inset -6px -6px 12px var(--achivement-shadow-light);
     overflow: hidden;
     cursor: default;
 }
@@ -27,7 +27,7 @@
         115deg,
         transparent 0%,
         transparent 35%,
-        rgba(255, 255, 255, 0.35) 50%,
+        var(--glass-highlight) 50%,
         transparent 65%,
         transparent 100%
     );
@@ -45,7 +45,7 @@
     height: 35%;
     background: linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.25) 0%,
+        var(--glass-top-light) 0%,
         transparent 100%
     );
     border-radius: 2em 2em 0 0;
@@ -70,33 +70,33 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
-    border: 2px solid rgba(120, 130, 145, 0.4);
+    background: var(--icon-bg);
+    border: 2px solid var(--color-border-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow:
-        inset 2px 2px 4px rgba(120, 130, 145, 0.3),
-        inset -2px -2px 4px rgba(255, 255, 255, 0.6);
+        inset 2px 2px 4px var(--shadow-small-dark),
+        inset -2px -2px 4px var(--shadow-small-light);
 }
 
 .lock-icon svg {
     width: 28px;
     height: 28px;
-    color: #5b6878;
+    color: var(--icon-color);
     stroke-width: 2.25;
 }
 
 .achievement-pending h2 {
-    color: #4a5566;
-    font-weight: 600;
+    color: var(--color-text-primary);
+    font-weight: 400;
     font-size: 1.05rem;
     margin: 0;
     font-family: var(--font-accent);
 }
 
 .achievement-pending p {
-    color: #6b7585;
+    color: var(--color-text-secondary);
     font-size: 0.875rem;
     margin: 0;
     line-height: 1.4;
@@ -106,17 +106,24 @@
 .see-habit-link {
     align-self: center;
     color: var(--primary-color);
-    font-family: 'Epilogue', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
-    transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    transition: color 0.2s ease, transform 0.15s ease;
 }
 
 .see-habit-link:hover {
-    color: var(--primary-color-700, #0E3B47);
+    color: var(--primary-color-700);
     background: rgba(5, 87, 107, 0.08);
     transform: translateY(-1px);
+}
+
+@media (prefers-color-scheme: dark){
+    .see-habit-link:hover {
+    color: var(--primary-color-300);
+    background: rgba(5, 87, 107, 0.637);
+}
 }

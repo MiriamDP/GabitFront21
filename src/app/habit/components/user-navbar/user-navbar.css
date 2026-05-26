@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--text-white);
   font-weight: bold;
   font-size: 1.1rem;
   flex-shrink: 0;
@@ -40,7 +40,7 @@
 .user-name {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #05576B; /* Variable directa por seguridad */
+  color: var(--primary-color);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;

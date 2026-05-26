@@ -3,13 +3,13 @@ import { HabitSuscribed } from '../../interfaces/habit-suscribed';
 import { DayCounterPipe } from '@shared/pipes/day-counter-pipe';
 import { MissionRemainingPipe } from '@shared/pipes/mission-remaining-pipe';
 import { RouterLink } from '@angular/router';
-import { LucideZap, LucideCalendar1 } from "@lucide/angular";
+import { LucideZap, LucideCalendar1, LucideCircleCheck, LucideLock } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-progress-card',
-  imports: [DayCounterPipe, MissionRemainingPipe, RouterLink, LucideZap, LucideCalendar1],
+  imports: [DayCounterPipe, MissionRemainingPipe, RouterLink, LucideZap, LucideCalendar1, LucideCircleCheck, LucideLock],
   templateUrl: './habit-progress-card.html',
-  styleUrls: ['./habit-progress-card.css','../../../shared/styles/habit-card.css'],
+  styleUrls: ['./habit-progress-card.css','../../../shared/styles/habit-card.css','../../../shared/styles/accesibility.css'],
 
 })
 export class HabitProgressCard {

@@ -9,14 +9,13 @@ import { LucideDynamicIcon, LucideSquareX } from '@lucide/angular';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { inArrayValidator } from '@shared/validators/inArray.validator';
 import { AVAILABLE_COLORS } from '@shared/interfaces/available-colors';
-import { HabitCreationMapper } from 'src/app/habit/mapper/habit-creation.mapper';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 
 @Component({
   selector: 'app-edit-description-habit',
   imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideSquareX],
   templateUrl: './edit-description-habit.html',
-  styleUrls: ['./edit-description-habit.css','../../../../shared/styles/forms.css'],
+  styleUrls: ['./edit-description-habit.css','../../../../shared/styles/forms.css','../../../../shared/styles/accesibility.css'],
 })
 export class EditDescriptionHabit {
   private habitSvc=inject(HabitService);

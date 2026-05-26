@@ -1,7 +1,8 @@
-<div class="modal-overlay" (click)="onClose()">
+<div class="modal-overlay" (click)="onClose()"   role="dialog"
+  aria-modal="true">
     <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="close-btn" (click)="onClose()">
-            <svg lucideSquareX [size]="22"></svg>
+            <svg lucideSquareX [size]="22" aria-hidden="true"></svg>
         </div>
 
         <div class="modal-header">
@@ -45,44 +46,43 @@
 
                 </div>
 
-                <div class="form-group full-width">
-                    <label for="habitCategory" class="form-label">Categoría <span class="required">*</span></label>
-                    @if (categoriesResource.isLoading()) {
-                    <app-load-spinner message="Cargando categorías..."></app-load-spinner>
-                    }
-                    @if (categoriesResource.hasValue()) {
-                    <div class="category-grid">
-                        @for (category of categoriesResource.value(); track category.idCategory) {
-                        <div class="category-card"
-                            [class.selected]="generalInfoForm.get('category')?.value === category.idCategory"
-                            (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
-                            [style.border-color]="category.color">
-                            <svg [lucideIcon]="category.icon"></svg>
-                            <span class="category-name">{{ category.name }}</span>
-                        </div>
-                        }
-                    </div>
-                    <app-error-message-input [formGroup]="generalInfoForm"
-                        fieldName="category"></app-error-message-input>
+            <fieldset class="form-group full-width">
+                <legend for="habitCategory" class="form-label">Categoría <span class="required">*</span></legend>
+                @if (categoriesResource.isLoading()) {
+                <app-load-spinner aria-live="polite" role="status" message="Cargando categorías..."></app-load-spinner>
+                }
+                @if (categoriesResource.hasValue()) {
+                <div class="category-grid">
+                    @for (category of categoriesResource.value(); track category.idCategory) {
+                    <button type="button" class="category-card"
+                        [class.selected]="generalInfoForm.get('category')?.value === category.idCategory"
+                        (click)="generalInfoForm.patchValue({ category: category.idCategory });generalInfoForm.get('category')?.markAsTouched()"
+                        [style.border-color]="category.color">
+                        <svg [lucideIcon]="category.icon" aria-hidden="true"></svg>
+                        <span class="category-name">{{ category.name }}</span>
+                    </button>
                     }
                 </div>
+                <app-error-message-input aria-live="polite" [formGroup]="generalInfoForm" fieldName="category"></app-error-message-input>
+                }
+            </fieldset>
 
-                <div class="form-group full-width">
-                    <label class="form-label">Color del hábito <span class="required">*</span></label>
+                <fieldset class="form-group full-width">
+                    <legend class="form-label">Color del hábito <span class="required">*</span></legend>
                     <p class="form-hint">Elige un color que represente tu hábito</p>
                     <div class="color-picker">
                         @for (color of availableColors; track $index) {
-                        <div class="color-option" [class.selected]="generalInfoForm.get('color')?.value === color"
+                        <button type="button" class="color-option" [class.selected]="generalInfoForm.get('color')?.value === color"
                             [style.background-color]="color"
                             (click)="generalInfoForm.patchValue({ color: color });generalInfoForm.get('color')?.markAsTouched()">
                             @if (generalInfoForm.get('color')?.value===color) {
-                            <svg lucideCheck></svg>
+                                <svg lucideCheck aria-hidden="true"></svg>
                             }
-                        </div>
+                        </button>
                         }
                     </div>
                     <app-error-message-input [formGroup]="generalInfoForm" fieldName="color"></app-error-message-input>
-                </div>
+                </fieldset>
 
                 <button class="btn-submit" (click)="onSubmit()" type="button"><span>Guardar cambios</span></button>
         </form>

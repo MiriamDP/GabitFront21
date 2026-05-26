@@ -13,8 +13,8 @@
 
 /*Muy sutil*/
 .stat-card:hover {
-  box-shadow: 10px 10px 20px rgba(163, 177, 198, 0.6), 
-              -10px -10px 20px rgba(255, 255, 255, 0.9);
+  box-shadow: 10px 10px 20px var(--shadow-dark), 
+              -10px -10px 20px var(--shadow-light);
 }
 
 .stat-icon {
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--text-white);
   box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
   flex-shrink: 0;
 }
@@ -58,4 +58,10 @@
   color: var(--text-light);
   margin: 0.25rem 0 0 0;
   font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark){
+.stat-card {
+  border: none;
+}
 }

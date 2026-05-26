@@ -1,7 +1,7 @@
 <div class="mission-card" [class.completed]="mission().completed">
   <div class="mission-header">
     <span class="mission-points">
-      <svg lucideStar></svg>
+      <svg lucideStar aria-hidden="true"></svg>
       {{ mission().points }} XP
     </span>
   </div>
@@ -16,14 +16,14 @@
           <button  
             class="btn-complete"
             (click)="onCompleteMission()">
-            <svg lucideCheck></svg>
+            <svg lucideCheck aria-hidden="true"></svg>
             Marcar como completada
           </button>
       }
   
       @if (mission().completed) {
           <div class="completed-badge">
-            <svg lucideCheckCheck></svg>
+            <svg lucideCheckCheck aria-hidden="true"></svg>
             <span>¡Completada!</span>
             @if (mission().completed_at) {
                 <span class="completion-date">

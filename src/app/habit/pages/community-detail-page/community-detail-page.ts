@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { of, tap } from 'rxjs';
 import { HabitService } from '../../services/habit-service';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
 import { HabitDescription } from '../../components/habit-description/habit-description';
@@ -46,7 +46,9 @@ export class CommunityDetailPage {
     },
     stream: ({ params }) => {
       if (params.id === '') return of(null);
-      return this.habitSvc.getPublicDetail(params.id);
+      return this.habitSvc.getPublicDetail(params.id).pipe(
+        tap(resp=>resp.userIsSubscribed?this.showSuscriptionBtn.set(true):this.showSuscriptionBtn.set(false))
+      );
     },
   });
 

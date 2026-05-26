@@ -1,15 +1,11 @@
-import { JsonPipe, Plural } from '@angular/common';
-import { Component, effect, inject, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideDynamicIcon, LucideCircleMinus, LucideCirclePlus, LucideSquareX } from '@lucide/angular';
+import { LucideCircleMinus, LucideSquareX } from '@lucide/angular';
 import { ErrorMessageInput } from '@shared/components/error-message-input/error-message-input';
 import { LoadSpinner } from '@shared/components/load-spinner/load-spinner';
-import { AVAILABLE_COLORS } from '@shared/interfaces/available-colors';
-import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { allLevelsHaveMissionValidator } from '@shared/validators/allLevelsHaveMission.validator copy';
-import { inArrayValidator } from '@shared/validators/inArray.validator';
-import { of, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { HabitDetail, Habit, Level } from 'src/app/habit/interfaces/habit';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 import { HabitService } from 'src/app/habit/services/habit-service';
@@ -18,7 +14,7 @@ import { ErrorState } from "@shared/components/error-state/error-state";
 
 @Component({
 	selector: 'app-edit-missions-habit',
-	imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideCircleMinus, LucideCirclePlus, PluralPipe, JsonPipe, LoadSpinner, ErrorState, LucideSquareX],
+	imports: [ErrorMessageInput, LoadSpinner, ReactiveFormsModule, LucideCircleMinus, LoadSpinner, ErrorState, LucideSquareX],
 	templateUrl: './edit-missions-habit.html',
 	styleUrls: ['./edit-missions-habit.css','../../../../shared/styles/forms.css'],
 })
@@ -115,7 +111,6 @@ export class EditMissionsHabit {
     this.missionsForm.markAllAsTouched();
     if (this.missionsForm.valid) {
         let missionsEdited = HabitEditMapper.missionLevelToEditRequest(this.missionsForm, this.levelDetails);
-        console.log(missionsEdited);
         this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({
           next:()=>{
             this.submit.emit(true);

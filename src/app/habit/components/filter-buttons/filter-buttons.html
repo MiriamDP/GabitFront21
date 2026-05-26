@@ -1,18 +1,18 @@
 <div class="header">
-
-        @for (item of buttons(); track $index) {
-            <button type="button" class="title" (click)="query.emit(item.query)" [class.selected]="querySelected()===item.query">
-                <span>
-                    <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
-                </span>
-                <span class="text-title">
-                    {{item.title}}
-                </span>
-            </button>
+    @for (item of buttons(); track $index) {
+    <button type="button" class="title" (click)="query.emit(item.query)"
+        [class.selected]="querySelected()===item.query">
+        <span>
+            <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
+        </span>
+        <span class="text-title">
+            {{item.title}}
+        </span>
+    </button>
+    }
+    <div class="spacer">
+        @if (showNewButton()) {
+        <create-habit-button></create-habit-button>
         }
-        <div class="spacer">
-            @if (showNewButton()) {
-                <create-habit-button></create-habit-button>
-            }
-        </div>
+    </div>
 </div>
