@@ -24,7 +24,6 @@ export class FilterSidePanel {
   subscription=signal<SubscriptionFilter>('not-subscribed');
 
   filtersEffect=effect(()=>{
-    console.log(this.filtersSeleted());
     const categories=this.filtersSeleted()?.categories ?? [];
     this.owner.set(this.filtersSeleted()?.owner??false);
     this.subscription.set(this.filtersSeleted()?.subscription??'not-subscribed');

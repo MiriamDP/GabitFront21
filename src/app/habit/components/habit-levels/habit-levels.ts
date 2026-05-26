@@ -3,7 +3,7 @@ import { Level } from '../../interfaces/habit';
 import { PluralPipe } from '@shared/pipes/plural-pipe';
 import { DecimalPipe, NgClass } from '@angular/common';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { LucideChevronDown, LucideChevronUp, LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen } from "@lucide/angular";
+import { LucideCheck, LucideZap, LucideLock, LucideDynamicIcon, LucideSquarePen } from "@lucide/angular";
 
 @Component({
   selector: 'app-habit-levels',

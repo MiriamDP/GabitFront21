@@ -34,7 +34,6 @@ export class AchievementPage {
   achivementsResource=rxResource({
     params:()=>({filter: this.filterAchievement(), refresh: this.refresh(), page: this.currentPageParam()}),
     stream: ({params})=>{
-      console.log('filtro activo: ',params.filter)
       this.router.navigate(['/my-gabit/achievements'],{queryParams:{filter: params.filter, page: params.page}})
       return this.achievementSvc.getAchievements(params).pipe(
         tap(resp=>this.totalPages.set(resp.meta.last_page))

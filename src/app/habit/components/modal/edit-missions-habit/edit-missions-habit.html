@@ -1,4 +1,5 @@
-<div class="modal-overlay" (click)="onClose()">
+<div class="modal-overlay" (click)="onClose()"  role="dialog"
+  aria-modal="true">
     <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="close-btn">
             <svg lucideSquareX [size]="32" (click)="onClose()" aria-hidden="true"></svg>

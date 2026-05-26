@@ -1,4 +1,5 @@
-<div class="modal-overlay" (click)="onClose()">
+<div class="modal-overlay" (click)="onClose()"  role="dialog"
+  aria-modal="true">
   <div class="modal-content" (click)="$event.stopPropagation()">
 
     <div class="particles">
@@ -34,7 +35,7 @@
             </div>
         }
         </div>
-    </div>
+    </div>        
 
     <button class="btn-close" (click)="onClose()">Genial</button>
   </div>

@@ -12,7 +12,6 @@ export class SearchBar {
   searchControl=new FormControl('');
 
   onEnter(){
-    console.log('Emitir: ',this.searchControl.value);
     this.searchFilter.emit(this.searchControl.value ?? '');
   }
 }

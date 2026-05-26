@@ -6,9 +6,7 @@ import { environment } from 'src/environments/environment';
 import { Habit, HabitDetail, HabitLibrary, HabitPublic } from '../interfaces/habit';
 import { HabitSuscribed } from '../interfaces/habit-suscribed';
 import { UserStats } from '../interfaces/user-stats';
-import { User } from '@auth/interfaces/user';
 import { Category, CategoryResponse } from '../interfaces/category';
-import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 import { HabitCreationRequest } from '../interfaces/habit-creation-request';
 import { ApiPaginatedResponse } from '@shared/interfaces/api-paginated-response';
 import { HabitPaginated, HabitSubscribedPaginated } from '../interfaces/habit-paginated';
@@ -46,7 +44,6 @@ export class HabitService {
 
     let httpParams = new HttpParams().set('page', page).set('search', search);
     return this.http.get<ApiPaginatedResponse<HabitSuscribed[]>>(`${baseUrl}`, { params: httpParams }).pipe(
-      tap(resp=>console.log(resp)),
       map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
     )
   }
@@ -66,17 +63,11 @@ export class HabitService {
   getAllPublicHabits(params: Params):Observable<HabitPaginated> {
     const { page = 1, search = '', categories = [], owner=false, subscription='not-subscribed' } = params;
 
-    console.log('params: ', params);
-    console.log('propietario: ', params.owner);
-
     let httpParams = new HttpParams().set('page', page).set('search', search).set('owner',owner).set('subscription',subscription);
 
     categories.forEach((c: number) => {
       httpParams = httpParams.append('categories', c);
     })
-
-    console.log('Parametros',httpParams);
-
 
     return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`, { params: httpParams }).pipe(
       map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
@@ -107,7 +98,6 @@ export class HabitService {
 
     let httpParams = new HttpParams().set('page', page).set('filter', filter);
     return this.http.get<ApiPaginatedResponse<HabitLibrary[]>>(`${baseUrl}/library`, { params: httpParams }).pipe(
-      tap(resp=>console.log(resp)),
       map(resp => ({ habits: resp.data, pages: resp.meta.last_page, total: resp.meta.total })),
     )
   }
@@ -175,7 +165,6 @@ export class HabitService {
   getPublicDetail(id: string): Observable<HabitPublic> {
     return this.http.get<ApiResponse<HabitPublic>>(`${baseUrl}/public/${id}/detail`).pipe(
       map(resp => resp.data),
-      tap(resp=>console.log(resp))
     );
   }
 

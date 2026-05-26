@@ -15,7 +15,7 @@
 }
 
 .modal-content {
-  background: linear-gradient(145deg, #edf4f4, #e1e8e8);
+  background: var(--bg-color);
   border-radius: 28px;
   padding: 3rem 2.5rem 2.5rem;
   max-width: 440px;
@@ -24,8 +24,8 @@
   position: relative;
   overflow: hidden;
   box-shadow:
-    10px 10px 20px rgba(108, 131, 145, 0.45),
-    -10px -10px 20px rgba(255, 255, 255, 0.9),
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light),
     0 0 60px rgba(5, 87, 107, 0.08);
   animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -72,14 +72,14 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #edf4f4, #e1e8e8);
+  background: var(--bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   box-shadow:
-    inset 4px 4px 8px rgba(108, 131, 145, 0.35),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
   color: var(--primary-color);
   animation: trophyReveal 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
 }
@@ -90,6 +90,7 @@
   color: var(--primary-color-900);
   margin: 0 0 1.25rem 0;
   letter-spacing: -0.02em;
+  font-weight: 500;
   animation: textReveal 0.5s ease 0.3s both;
 }
 
@@ -107,10 +108,10 @@
   text-align: left;
   padding: 1rem 1.25rem;
   border-radius: 16px;
-  background: linear-gradient(145deg, #edf4f4, #e1e8e8);
+  background: var(--bg-color);
   box-shadow:
-    5px 5px 10px rgba(108, 131, 145, 0.35),
-    -5px -5px 10px rgba(255, 255, 255, 0.85);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
   animation: itemSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -123,8 +124,8 @@
 .achievement-item:hover {
   transform: translateX(4px);
   box-shadow:
-    6px 6px 12px rgba(108, 131, 145, 0.4),
-    -6px -6px 12px rgba(255, 255, 255, 0.9);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .achievement-item-icon {
@@ -132,13 +133,13 @@
   height: 44px;
   min-width: 44px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #edf4f4, #e1e8e8);
+  background: var(--bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    inset 3px 3px 6px rgba(108, 131, 145, 0.3),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
   color: var(--primary-color);
 }
 
@@ -160,7 +161,7 @@
 
 .btn-close {
   padding: 0.8rem 2.5rem;
-  background: linear-gradient(145deg, #edf4f4, #e1e8e8);
+  background: var(--bg-color);
   color: var(--primary-color);
   border: none;
   border-radius: 14px;
@@ -170,8 +171,8 @@
   cursor: pointer;
   letter-spacing: 0.03em;
   box-shadow:
-    5px 5px 10px rgba(108, 131, 145, 0.4),
-    -5px -5px 10px rgba(255, 255, 255, 0.85);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
   transition: box-shadow 0.25s ease, transform 0.25s ease;
   animation: textReveal 0.5s ease 0.7s both;
 }
@@ -179,15 +180,15 @@
 .btn-close:hover {
   transform: translateY(-1px);
   box-shadow:
-    6px 6px 12px rgba(108, 131, 145, 0.45),
-    -6px -6px 12px rgba(255, 255, 255, 0.9);
+    6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
 }
 
 .btn-close:active {
   transform: translateY(0);
   box-shadow:
-    inset 3px 3px 6px rgba(108, 131, 145, 0.35),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
 }
 
 .particles {
@@ -249,4 +250,16 @@
 @keyframes particleFly {
   0% { transform: translate(0, 0) scale(1); opacity: 1; }
   100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+@media (prefers-color-scheme: dark){
+  .modal-content h2{
+    color:var(--primary-color);
+  }
+  .achievement-item-info h3{
+    color:var(--primary-color);
+  }
+  .achievement-item-info p{
+    color:var(--primary-color-300);
+  }
 }

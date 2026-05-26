@@ -102,7 +102,6 @@ export class CommunityPage {
   }
 
   filtersSelected(filters: Filter) {
-    console.log('Filtros que llegan', filters);
     this.filters.set(filters);
     this.totalPages.set(0);
     this.onPageChange(1);

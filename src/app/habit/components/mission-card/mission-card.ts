@@ -3,7 +3,6 @@ import { Mission } from '../../interfaces/mission';
 import { DatePipe } from '@angular/common';
 import { HabitService } from '../../services/habit-service';
 import { HabitProgressService } from '../../services/habit-progress-service';
-import { Achievement } from '../../interfaces/achievement';
 import { LucideStar, LucideCheck, LucideCheckCheck } from "@lucide/angular";
 
 @Component({

@@ -111,7 +111,6 @@ export class EditMissionsHabit {
     this.missionsForm.markAllAsTouched();
     if (this.missionsForm.valid) {
         let missionsEdited = HabitEditMapper.missionLevelToEditRequest(this.missionsForm, this.levelDetails);
-        console.log(missionsEdited);
         this.levelSvc.editMissions(missionsEdited, this.habit().idHabit).subscribe({
           next:()=>{
             this.submit.emit(true);

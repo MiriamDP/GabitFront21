@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '@auth/services/auth-service';
 import { Greeting } from '../../components/greeting/greeting';
 import { ActivatedRoute, Router } from '@angular/router';

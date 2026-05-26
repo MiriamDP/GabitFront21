@@ -3,7 +3,7 @@ import { FilterButtons } from '../../components/filter-buttons/filter-buttons';
 import { HabitService } from '../../services/habit-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
-import { firstValueFrom, map, Observable, of, tap } from 'rxjs';
+import { map, Observable, of, tap } from 'rxjs';
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
 import { HabitLibraryCard } from '../../components/habit-library-card/habit-library-card';
 import { ModalDeleteConfirmation } from '@shared/components/modal-delete-confirmation/modal-delete-confirmation';
@@ -80,7 +80,6 @@ export class LibraryPage {
 
 
   changeHabit(actionData: any) {
-    console.log('cambiamos');
     let action$: Observable<any> | undefined;
     switch (actionData.action) {
       case 'delete': {

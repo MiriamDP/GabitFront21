@@ -5,7 +5,7 @@ import { LucideStar } from '@lucide/angular';
   selector: 'app-level-up-modal',
   imports: [LucideStar],
   templateUrl: './level-up-modal.html',
-  styleUrl: './level-up-modal.css',
+  styleUrls: ['./level-up-modal.css','../../../../shared/styles/accesibility.css'],
 })
 export class LevelUpModal {
   @Input() newLevel: number = 0;

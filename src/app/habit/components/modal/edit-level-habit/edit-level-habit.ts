@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideCircleMinus, LucideSquareX } from '@lucide/angular';
 import { tap } from 'rxjs';
-import { HabitDetail, Habit, Level } from 'src/app/habit/interfaces/habit';
+import { HabitDetail, Habit } from 'src/app/habit/interfaces/habit';
 import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
 import { LevelMissionService } from 'src/app/habit/services/level-mission-service';
 import { LoadSpinner } from "@shared/components/load-spinner/load-spinner";
