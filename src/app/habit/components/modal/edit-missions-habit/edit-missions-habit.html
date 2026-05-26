@@ -60,7 +60,7 @@
 
             <button (click)="onSubmit()" class="btn-submit"><span>Guardar cambios</span></button>
 
-            @if (missionsForm.invalid) {
+            @if (missionsForm.invalid && !levelsResource.hasValue()) {
                 <div class="error-box">
                     <p>Hay algún campo inválido. Comprueba que todos los niveles tienen al menos una misión y que todas las misiones tienen puntos y descripción añadidas.</p>
                 </div>

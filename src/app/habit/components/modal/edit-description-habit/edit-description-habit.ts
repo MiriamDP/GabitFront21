@@ -15,7 +15,7 @@ import { HabitEditMapper } from 'src/app/habit/mapper/habit-edit.mapper';
   selector: 'app-edit-description-habit',
   imports: [ErrorMessageInput, LoadSpinner, LucideDynamicIcon, ReactiveFormsModule, LucideSquareX],
   templateUrl: './edit-description-habit.html',
-  styleUrls: ['./edit-description-habit.css','../../../../shared/styles/forms.css'],
+  styleUrls: ['./edit-description-habit.css','../../../../shared/styles/forms.css','../../../../shared/styles/accesibility.css'],
 })
 export class EditDescriptionHabit {
   private habitSvc=inject(HabitService);

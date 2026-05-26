@@ -213,6 +213,10 @@ form > svg:hover {
   margin-top: 0;
 }
 
+.btn-submit span{
+  cursor: pointer;
+}
+
 /* Animaciones */
 @keyframes overlayIn {
   from { opacity: 0; }

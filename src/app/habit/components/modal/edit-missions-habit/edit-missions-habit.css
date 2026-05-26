@@ -272,6 +272,9 @@
 /* Botón submit (override del width 100%) */
 .btn-submit {
   margin-top: 1.5rem;
+  span{
+    cursor: pointer;
+  }
 }
 
 /* Animaciones */

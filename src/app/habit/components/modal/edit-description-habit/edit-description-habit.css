@@ -244,6 +244,14 @@ form .btn-submit {
     inset -3px -3px 6px rgba(255, 255, 255, 0.4);
 }
 
+fieldset{
+  border: none;
+}
+
+.btn-submit span{
+    cursor:pointer;
+}
+
 /* Animaciones */
 @keyframes overlayIn {
   from { opacity: 0; }
