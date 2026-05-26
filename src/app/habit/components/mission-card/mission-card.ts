@@ -33,5 +33,4 @@ export class MissionCard {
         error: (err) => console.error('Error al completar misión:', err)
       });
   }
-
 }

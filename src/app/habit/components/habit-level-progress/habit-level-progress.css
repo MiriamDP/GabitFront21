@@ -385,4 +385,8 @@
   .level-detail-card{
     border: none;
   }
+
+  .progress-title{
+    color: var(--primary-color);
+  }
 }

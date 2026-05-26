@@ -9,7 +9,7 @@
 }
 
 .modal-box {
-  background: white;
+  background: var(--bg-color);
   border-radius: 12px;
   padding: 2rem;
   max-width: 420px;
@@ -24,7 +24,7 @@
 }
 
 .modal-box p {
-  color: #555;
+  color: var(--text-light);
   margin-bottom: 1.5rem;
 }
 

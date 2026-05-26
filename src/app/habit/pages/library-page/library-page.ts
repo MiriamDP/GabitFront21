@@ -18,29 +18,29 @@ import { Pagination } from "@shared/components/pagination/pagination";
   selector: 'app-library-page',
   imports: [FilterButtons, LoadSpinner, HabitLibraryCard, ModalDeleteConfirmation, EmptyState, MessageResult, ErrorState, Pagination],
   templateUrl: './library-page.html',
-  styleUrls: ['../../../shared/styles/page-style-layout.css'] 
+  styleUrls: ['../../../shared/styles/page-style-layout.css']
 })
 export class LibraryPage {
-  private habitSvc=inject(HabitService);
-  private router=inject(Router);
-  private activatedRoute=inject(ActivatedRoute);
-  filterParam=this.activatedRoute.snapshot.queryParamMap.get('filter')??'created';
-  searchHabit=linkedSignal(()=>this.filterParam);
-  refresh=signal(0);
-  showModal=signal(false);
-  habitTitle=signal('');
-  idHabitToDelete=signal(-1);
-  message=signal('');
+  private habitSvc = inject(HabitService);
+  private router = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
+  filterParam = this.activatedRoute.snapshot.queryParamMap.get('filter') ?? 'created';
+  searchHabit = linkedSignal(() => this.filterParam);
+  refresh = signal(0);
+  showModal = signal(false);
+  habitTitle = signal('');
+  idHabitToDelete = signal(-1);
+  message = signal('');
   totalPages = signal(0);
 
 
-  navigateEffect=effect(()=>{
-    
-      this.router.navigate(['/my-gabit/library'],{queryParams:{filter: this.searchHabit()}})
+  navigateEffect = effect(() => {
+
+    this.router.navigate(['/my-gabit/library'], { queryParams: { filter: this.searchHabit() } })
 
   })
 
-  buttons:ButtonNavFilter[]=[
+  buttons: ButtonNavFilter[] = [
     {
       query: "created",
       title: "Creados",
@@ -58,7 +58,7 @@ export class LibraryPage {
 
     },
   ]
-  
+
   currentPageParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params => (params.get('page') ? +params.get('page')! : 1)),
     map(page => isNaN(page) ? 1 : page),
@@ -66,63 +66,91 @@ export class LibraryPage {
     initialValue: 1
   });
 
-  habitsResource=rxResource({
-    params:()=>({filter: this.searchHabit(), refresh: this.refresh(), page: this.currentPageParam()}),
-    stream:({params})=>{
+  habitsResource = rxResource({
+    params: () => ({ filter: this.searchHabit(), refresh: this.refresh(), page: this.currentPageParam() }),
+    stream: ({ params }) => {
 
-      if(!params.filter) return of({habits: [],pages:0, total:0});
-      this.router.navigate(['/my-gabit/library'],{queryParams:{filter: params.filter, page: params.page}})
+      if (!params.filter) return of({ habits: [], pages: 0, total: 0 });
+      this.router.navigate(['/my-gabit/library'], { queryParams: { filter: params.filter, page: params.page } })
       return this.habitSvc.getUserHabitsLibrary(params).pipe(
-        tap(resp=>this.totalPages.set(resp.pages))
+        tap(resp => this.totalPages.set(resp.pages))
       );
     }
   })
 
 
-  changeHabit(actionData: any){
+  changeHabit(actionData: any) {
     console.log('cambiamos');
-    let action$:Observable<any>|undefined;
-    switch(actionData.action){
+    let action$: Observable<any> | undefined;
+    switch (actionData.action) {
       case 'delete': {
-        if(this.showModal()===false){
+        if (this.showModal() === false) {
           this.idHabitToDelete.set(actionData.id);
           this.showModal.set(true);
-          const habit=this.habitsResource.value()?.habits?.find(h=>h.idHabit===actionData.id)
-          this.habitTitle.set('¿Estas seguro que quieres borrar el habito: '+(habit?.name??'')+'?');
-        }else{
-          action$=this.habitSvc.deleteHabit(actionData.id);
+          const habit = this.habitsResource.value()?.habits?.find(h => h.idHabit === actionData.id)
+          this.habitTitle.set('¿Estas seguro que quieres borrar el habito: ' + (habit?.name ?? '') + '?');
+        } else {
+          action$ = this.habitSvc.deleteHabit(actionData.id);
         }
-        break;}
-        case 'restart': action$=this.habitSvc.restartHabit(actionData.id);break;
-        case 'pause': action$=this.habitSvc.leaveHabit(actionData.id);break;
+        break;
       }
-      if(action$){
-        action$?.subscribe(()=>{
+      case 'restart': action$ = this.habitSvc.restartHabit(actionData.id); break;
+      case 'pause': action$ = this.habitSvc.leaveHabit(actionData.id); break;
+    }
+    if (action$) {
+      action$?.subscribe(() => {
         this.showModal.set(false);
-        this.refresh.update(value=>value+1);
-        if(actionData.action==='delete'){
-          this.message.set('Se ha borrado correctamente el habito');
-          setTimeout(()=>{
-            this.message.set('');
-          },3000)
+
+        if (
+          actionData.action === 'delete' &&
+          this.habitsResource.value()?.habits.length === 1 &&
+          this.currentPageParam() > 1
+        ) {
+
+          this.router.navigate([], {
+            queryParams: {
+              page: this.currentPageParam() - 1,
+              filter: this.searchHabit()
+            }
+          });
+
+        } else {
+
+          this.refresh.update(value => value + 1);
+
         }
-        if(actionData.action==='pause'){
-          this.message.set('Se ha pausado correctamente el habito');
-          setTimeout(()=>{
+
+
+        if (actionData.action === 'delete') {
+          this.message.set('Se ha borrado correctamente el hábito');
+          setTimeout(() => {
             this.message.set('');
-          },3000)
+          }, 3000)
+        }
+        this.refresh.update(value => value + 1);
+        if (actionData.action === 'pause') {
+          this.message.set('Se ha pausado correctamente el hábito');
+          setTimeout(() => {
+            this.message.set('');
+          }, 3000)
+        }
+        if (actionData.action === 'restart') {
+          this.message.set('Se ha reanudado correctamente el hábito');
+          setTimeout(() => {
+            this.message.set('');
+          }, 3000)
         }
       })
     }
   }
 
-  closeModal(show:boolean){
+  closeModal(show: boolean) {
     this.showModal.set(show);
   }
 
-  deleteConfirm(id: number|boolean){
-    if(typeof id==="number"){
-      const actionData={
+  deleteConfirm(id: number | boolean) {
+    if (typeof id === "number") {
+      const actionData = {
         action: "delete",
         id: id,
       }
@@ -130,13 +158,13 @@ export class LibraryPage {
     }
   }
 
-    onPageChange(page: number) {
-      let params = { page: page };
+  onPageChange(page: number) {
+    let params = { page: page };
 
-      this.router.navigate([], {
-        queryParams: params,
-      });
-  
-    }
+    this.router.navigate([], {
+      queryParams: params,
+    });
+
+  }
 
 }

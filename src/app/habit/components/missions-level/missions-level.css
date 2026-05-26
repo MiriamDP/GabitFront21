@@ -28,8 +28,8 @@
   background: var(--bg-color);
   padding: 0.4rem 0.85rem;
   border-radius: 14px;
-  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4), 
-              inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+  box-shadow: inset 4px 4px 8px var(--shadow-dark), 
+              inset -4px -4px 8px var(--shadow-light);
 }
 
 .missions-grid {

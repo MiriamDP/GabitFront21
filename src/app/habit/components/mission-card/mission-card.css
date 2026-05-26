@@ -1,4 +1,5 @@
 .mission-card {
+  height: 100%;
   background: var(--bg-color);
   border-radius: 18px;
   padding: 1.5rem;
@@ -82,11 +83,18 @@
   color: var(--primary-color-900);
   margin: 0;
   font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Acciones */
 .mission-actions {
   display: flex;
+  margin-top: auto;
 }
 
 .btn-complete {

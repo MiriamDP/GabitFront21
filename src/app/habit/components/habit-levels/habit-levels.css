@@ -418,4 +418,8 @@
   .levels-container{
     border: none;
   }
+
+  .level-name{
+    color: var(--primary-color-300);
+  }
 }

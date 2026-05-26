@@ -170,6 +170,19 @@
   color: #3C9CB4;
 }
 
+.btn-clear{
+  background: none;
+  border: none;
+}
+
+/*Accesibilidad especifica*/
+.icon-item:focus-visible,
+.btn-clear:focus-visible,
+.close-icon:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
 /*  Responsive  */
 @media (max-width: 768px) {
   .achievements-list {

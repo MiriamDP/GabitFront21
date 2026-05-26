@@ -13,7 +13,7 @@
 }
 
 .modal-content {
-  background: #e8efef;
+  background: var(--bg-color);
   border-radius: 28px;
   padding: 2.5rem 2.5rem 2rem;
   max-width: 1100px;
@@ -55,8 +55,8 @@
 .modal-content .form-textarea-sm:focus,
 .modal-content .form-select-sm:focus {
   box-shadow:
-    inset 5px 5px 10px rgba(174, 188, 188, 0.7),
-    inset -5px -5px 10px rgba(255, 255, 255, 1);
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light);
 }
 
 /* Botón cerrar */
@@ -70,13 +70,13 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #F0F6F6;
+  background: var(--bg-color);
   color: #5B7A82;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   box-shadow:
-    4px 4px 8px rgba(174, 188, 188, 0.55),
-    -4px -4px 8px rgba(255, 255, 255, 0.85);
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
 }
 
 .close-btn:hover {
@@ -104,15 +104,15 @@
 }
 
 .modal-header h1 {
-  font-family: 'Caprasimo', serif;
+  font-family: var(--font-accent);
   font-size: 1.75rem;
   font-weight: 700;
-  color: #05576B;
+  color: var(--primary-color);
   margin: 0 0 0.5rem 0;
 }
 
 .modal-header p {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   color: #5B7A82;
   margin: 0;
@@ -128,7 +128,7 @@
 }
 
 .labels span {
-  font-family: var(--bodycopy);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 700;
   color: #5B7A82;
@@ -144,19 +144,19 @@ form {
   align-items: center;
   padding: 0.875rem 1rem;
   margin-bottom: 0.75rem;
-  background: #F0F6F6;
+  background: var(--bg-color);
   border-radius: 14px;
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.5),
-    -5px -5px 10px rgba(255, 255, 255, 0.85);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
   transition: transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 form:hover {
   transform: translateY(-1px);
   box-shadow:
-    7px 7px 14px rgba(174, 188, 188, 0.6),
-    -7px -7px 14px rgba(255, 255, 255, 0.9);
+    7px 7px 14px var(--shadow-dark),
+    -7px -7px 14px var(--shadow-light);
 }
 
 /* Número del nivel */

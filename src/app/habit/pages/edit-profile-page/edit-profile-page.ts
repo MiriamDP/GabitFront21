@@ -13,7 +13,7 @@ import { MessageResult } from '@shared/components/message-result/message-result'
   selector: 'app-edit-profile-page',
   imports: [ReactiveFormsModule, EditUserForm, ModalDeleteConfirmation,MessageResult],
   templateUrl: './edit-profile-page.html',
-  styleUrl: './edit-profile-page.css',
+  styleUrls: ['./edit-profile-page.css','../../../shared/styles/accesibility.css'],
 })
 export class EditProfilePage {
   private authSvc=inject(AuthService);

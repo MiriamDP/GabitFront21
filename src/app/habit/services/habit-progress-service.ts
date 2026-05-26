@@ -13,6 +13,7 @@ export class HabitProgressService {
     idLevel: 0,
     levelNumber: 0,
     name: '',
+    description:'',
     completed: false,
     missions: []
   });
