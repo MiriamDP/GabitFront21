@@ -23,6 +23,7 @@ export interface HabitPublic extends Habit {
     levels: Level[];
     userHasLiked?: boolean;
     likesCount?: number;
+    userIsSubscribed?: false;
 }
 
 export interface HabitDetail extends Habit {

@@ -64,13 +64,18 @@ export class HabitService {
   }
 
   getAllPublicHabits(params: Params):Observable<HabitPaginated> {
-    const { page = 1, search = '', categories = [] } = params;
+    const { page = 1, search = '', categories = [], owner=false } = params;
 
-    let httpParams = new HttpParams().set('page', page).set('search', search);
+    console.log('params: ', params);
+    console.log('propietario: ', params.owner);
+
+    let httpParams = new HttpParams().set('page', page).set('search', search).set('owner',owner);
 
     categories.forEach((c: number) => {
       httpParams = httpParams.append('categories', c);
     })
+
+    console.log('Parametros',httpParams);
 
 
     return this.http.get<ApiPaginatedResponse<Habit[]>>(`${baseUrl}/public`, { params: httpParams }).pipe(
@@ -169,7 +174,8 @@ export class HabitService {
 
   getPublicDetail(id: string): Observable<HabitPublic> {
     return this.http.get<ApiResponse<HabitPublic>>(`${baseUrl}/public/${id}/detail`).pipe(
-      map(resp => resp.data)
+      map(resp => resp.data),
+      tap(resp=>console.log(resp))
     );
   }
 

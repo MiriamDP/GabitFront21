@@ -1,13 +1,14 @@
-import { Component, effect, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 import { HabitService } from 'src/app/habit/services/habit-service';
 import { LucideDynamicIcon, LucideSquareX } from "@lucide/angular";
 import { Filter } from '@shared/interfaces/filter';
+import { LoadSpinner } from "../load-spinner/load-spinner";
 
 @Component({
   selector: 'app-filter-side-panel',
-  imports: [LucideSquareX,LucideDynamicIcon],
+  imports: [LucideSquareX, LucideDynamicIcon, LoadSpinner],
   templateUrl: './filter-side-panel.html',
   styleUrls: ['./filter-side-panel.css','../../../shared/styles/accesibility.css'],
 })
@@ -19,9 +20,12 @@ export class FilterSidePanel {
   filters=output<Filter>();
   filtersSeleted=input<Filter>({});
   selectedCategories:number[]=[];
+  owner=signal<boolean>(false);
 
   filtersEffect=effect(()=>{
+    console.log(this.filtersSeleted());
     const categories=this.filtersSeleted()?.categories ?? [];
+    this.owner.set(this.filtersSeleted()?.owner??false);
     this.selectedCategories=[...categories];
   })
 
@@ -50,9 +54,15 @@ export class FilterSidePanel {
 
   }
 
+  onOwnerChange(event:any){
+    const checked = (event.target as HTMLInputElement).checked;
+    this.owner.set(checked);
+  }
+
   apply(){
     this.filters.emit({
-      categories: this.selectedCategories
+      categories: this.selectedCategories,
+      owner: this.owner(),
     });
     this.close();
   }

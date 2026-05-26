@@ -3,4 +3,5 @@ export interface Params {
     search?: string,
     categories?: number[],
     filter?: string,
+    owner?: boolean,
 }

@@ -11,6 +11,9 @@
     </div>
     <div class="filter-section">
         <h2>Categorias</h2>
+        @if (categoriesResource.isLoading()) {
+            <app-load-spinner message="Cargando categorías.."></app-load-spinner>
+        }
         @if (categoriesResource.hasValue()) {
             @for (category of categoriesResource.value(); track category.idCategory) {
                 <div class="checkbox-input">
@@ -19,6 +22,11 @@
                 </div>
             }
         }
+        <h2>Creador</h2>
+        <div class="checkbox-input">
+            <input type="checkbox" id="owner" (change)="onOwnerChange($event)" [checked]="owner()">
+            <label for="owner">Creado por mí</label>
+        </div>
     </div>
     <button (click)="apply()">Aplicar filtros</button>
 

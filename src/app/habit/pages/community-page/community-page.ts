@@ -18,7 +18,7 @@ import { Filter } from '@shared/interfaces/filter';
   selector: 'app-community-page',
   imports: [ComunityHabitCard, LoadSpinner, EmptyState, ErrorState, Pagination, SearchBar, LucideSlidersVertical, FilterSidePanel],
   templateUrl: './community-page.html',
-  styleUrls: ['./community-page.css', '../../../shared/styles/page-style-layout.css','../../../shared/styles/accesibility.css']
+  styleUrls: ['./community-page.css', '../../../shared/styles/page-style-layout.css', '../../../shared/styles/accesibility.css']
 
 })
 export class CommunityPage {
@@ -41,13 +41,18 @@ export class CommunityPage {
   });
 
   filters = signal<Filter>({}); //tiene que estar aqui porque se necesita para el categorierUrlParam
-  
+
   categoriesUrlParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params => {
       const categories = params.getAll('categories');
       return categories.map(Number);
     }),
-    tap(resp => this.filters.set({ categories: resp }))
+    tap(resp => {
+      this.filters.update(prev => ({
+        ...prev,
+        categories: resp ?? []
+      }));
+    })
   ), {
     initialValue: []
   });
@@ -57,7 +62,7 @@ export class CommunityPage {
   showFilter = signal(false);
 
   habitsResource = rxResource({
-    params: () => ({ page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [] }),
+    params: () => ({ page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [], owner: this.filters()?.owner ?? false }),
 
     stream: ({ params }) => {
       return this.habitSvc.getAllPublicHabits(params).pipe(
@@ -73,6 +78,9 @@ export class CommunityPage {
     }
     if (this.filters()?.categories?.length !== 0) {
       params = { ...params, categories: this.filters()?.categories };
+    }
+    if (this.filters()?.owner) {
+      params = { ...params, owner: this.filters()?.owner };
     }
     this.router.navigate([], {
       queryParams: params,
@@ -91,6 +99,7 @@ export class CommunityPage {
   }
 
   filtersSelected(filters: Filter) {
+    console.log('Filtros que llegan', filters);
     this.filters.set(filters);
     this.totalPages.set(0);
     this.onPageChange(1);
