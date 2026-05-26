@@ -5,110 +5,84 @@
 
         <div class="missions-container">
             @for (level of levelFormGroups; track $index; let levelIndex=$index) {
-            <div class="mission-level-section" role="region" [attr.aria-labelledby]="'levelTitle' + levelIndex">
-                <div class="mission-level-header">
-                    <h3 class="mission-level-title" [id]="'levelTitle' + levelIndex">{{ level.get('name')?.value }} -
-                        Nivel {{ levelIndex + 1 }}</h3>
-                    <button type="button" class="btn-add-small" (click)="addMission(levelIndex)">+ Añadir
-                        misión</button>
-                </div>
-                @if (getMissionsInALevel(levelIndex)===0) {
-                <p aria-live="polite" class="empty-missions">No hay misiones. Debes añadir al menos una misión</p>
-                }
-                @if (getMissionsInALevel(levelIndex)!==0) {
-                <details [open]="expandedLevels[levelIndex]">
-                    <summary>
-                        <span>
-                            Mostrar {{ getMissionsInALevel(levelIndex) |plural:'misión':'misiones' }} añadidas <span
-                                class="sr-only">al nivel {{levelIndex+1}}</span>
-                        </span>
-                    </summary>
-                    @for (mission of getMissionsLevelArrayFormGroup(levelIndex); track $index; let missionIndex=$index)
-                    {
-
-                    <div [formArrayName]="levelIndex" class="missions-list">
-                        <div class="mission-card" [formGroupName]="missionIndex">
-                            <div class="mission-header">
-                                <span class="mission-number">Misión {{ missionIndex + 1 }}</span>
-                                <button type="button" class="btn-remove-icon"
-                                    (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión"
-                                    [attr.aria-label]="'Eliminar misión ' + (missionIndex + 1)">
-                                    <svg lucideSquareX aria-hidden="true"></svg>
-                                </button>
-                            </div>
-                            <fieldset class="mission-body">
-                                <legend class="sr-only">
-                                    Configuración misión {{ missionIndex + 1 }}
-                                </legend>
-
-                                <div class="form-group">
-                                    <label [for]="'missionDesc' + levelIndex + missionIndex"
-                                        class="form-label-sm">Descripción de la
-                                        misión</label>
-                                    <input [id]="'missionDesc' + levelIndex + missionIndex" type="text"
-                                        formControlName="description" class="form-input-sm"
-                                        placeholder="Ej: Completar 3 sesiones esta semana" [attr.aria-invalid]="
-                    mission.get('description')?.invalid &&
-                    mission.get('description')?.touched
-                    " [attr.aria-describedby]="'missionDescError' + levelIndex + missionIndex">
-                                    <app-error-message-input  aria-live="polite" [id]="'missionDescError' + levelIndex + missionIndex"
-                                        [formGroup]="mission" fieldName="description"></app-error-message-input>
-                                </div>
-
-                                <div class="form-group-inline">
-                                    <div class="form-group flex-1">
-                                        <label [for]="'missionPoints' + levelIndex + missionIndex"
-                                            class="form-label-sm">Puntos</label>
-                                        <input [id]="'missionPoints' + levelIndex + missionIndex" type="number"
-                                            formControlName="points" class="form-input-sm" min="1" placeholder="10" [attr.aria-invalid]="
-                    mission.get('points')?.invalid &&
-                    mission.get('points')?.touched
-                    " [attr.aria-describedby]="'missionPointsError' + levelIndex + missionIndex">
-                                        <app-error-message-input aria-live="polite" [id]="'missionPointsError' + levelIndex + missionIndex" [formGroup]="mission"
-                                            fieldName="points"></app-error-message-input>
-                                    </div>
-
-                                    <div class="form-group flex-1">
-                                        <label [for]="'missionType' + levelIndex + missionIndex"
-                                            class="form-label-sm">Tipo</label>
-                                        <select [id]="'missionType' + levelIndex + missionIndex" formControlName="type"
-                                            class="form-select-sm" [attr.aria-invalid]="
-                    mission.get('missionType')?.invalid &&
-                    mission.get('missionType')?.touched
-                    " [attr.aria-describedby]="'missionTypeError' + levelIndex + missionIndex">
-                                            @for (type of missionTypes; track $index) {
-                                            <option [value]="type.value">{{ type.label }}</option>
-                                            }
-                                        </select>
-                                    </div>
-                                    <div class="form-group flex-1">
-                                        <label [for]="'missionReq' + levelIndex + missionIndex"
-                                            class="form-label-sm">Cantidad</label>
-                                        <input [id]="'missionReq' + levelIndex + missionIndex" type="number"
-                                            formControlName="requirement" class="form-input-sm" min="1" max="10" placeholder="1">
-                                        <app-error-message-input [formGroup]="mission"
-                                            fieldName="requirement"></app-error-message-input>
-                                    </div>
-                                </div>
-                            </fieldset>
-                        </div>
+                <div class="mission-level-section" role="region" [attr.aria-labelledby]="'levelTitle' + levelIndex">
+                    <div class="mission-level-header">
+                        <h3 class="mission-level-title" [id]="'levelTitle' + levelIndex">{{ level.get('name')?.value }} - Nivel {{ levelIndex + 1 }}</h3>
+                        <button type="button" class="btn-add-small" (click)="addMission(levelIndex)">+ Añadir misión</button>
                     </div>
+                    @if (getMissionsInALevel(levelIndex)===0) {
+                        <p aria-live="polite" class="empty-missions">No hay misiones. Debes añadir al menos una misión</p>
                     }
-                </details>
-                }
-            </div>
+                    @if (getMissionsInALevel(levelIndex)!==0) {
+                        <details [open]="expandedLevels[levelIndex]">
+                            <summary>
+                                <span>
+                                    Mostrar {{ getMissionsInALevel(levelIndex) |plural:'misión':'misiones' }} añadidas
+                                    <span class="sr-only">al nivel {{levelIndex+1}}</span>
+                                </span>
+                            </summary>
+                            @for (mission of getMissionsLevelArrayFormGroup(levelIndex); track $index; let missionIndex=$index) {
+                                <div [formArrayName]="levelIndex" class="missions-list">
+                                    <div class="mission-card" [formGroupName]="missionIndex">
+                                        <div class="mission-header">
+                                            <span class="mission-number">Misión {{ missionIndex + 1 }}</span>
+                                            <button type="button" class="btn-remove-icon"
+                                                (click)="removeMission(levelIndex, missionIndex)" title="Eliminar misión"
+                                                [attr.aria-label]="'Eliminar misión ' + (missionIndex + 1)">
+                                                <svg lucideSquareX aria-hidden="true"></svg>
+                                            </button>
+                                        </div>
+                                        <fieldset class="mission-body">
+                                            <legend class="sr-only">
+                                                Configuración misión {{ missionIndex + 1 }}
+                                            </legend>
+
+                                            <div class="form-group">
+                                                <label [for]="'missionDesc' + levelIndex + missionIndex"
+                                                    class="form-label-sm">Descripción de la misión</label>
+                                                <input [id]="'missionDesc' + levelIndex + missionIndex" type="text"
+                                                    formControlName="description" class="form-input-sm"
+                                                    placeholder="Ej: Completar 3 sesiones esta semana"
+                                                    [attr.aria-invalid]="mission.get('description')?.invalid && mission.get('description')?.touched"
+                                                    [attr.aria-describedby]="'missionDescError' + levelIndex + missionIndex">
+                                                <app-error-message-input aria-live="polite"
+                                                    [id]="'missionDescError' + levelIndex + missionIndex"
+                                                    [formGroup]="mission" fieldName="description"></app-error-message-input>
+                                            </div>
+
+                                            <div class="form-group-inline">
+                                                <div class="form-group flex-1">
+                                                    <label [for]="'missionPoints' + levelIndex + missionIndex"
+                                                        class="form-label-sm">Puntos</label>
+                                                    <input [id]="'missionPoints' + levelIndex + missionIndex" type="number"
+                                                        formControlName="points" class="form-input-sm" min="1" placeholder="10"
+                                                        [attr.aria-invalid]="mission.get('points')?.invalid && mission.get('points')?.touched"
+                                                        [attr.aria-describedby]="'missionPointsError' + levelIndex + missionIndex">
+                                                    <app-error-message-input aria-live="polite"
+                                                        [id]="'missionPointsError' + levelIndex + missionIndex"
+                                                        [formGroup]="mission" fieldName="points"></app-error-message-input>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            }
+                        </details>
+                    }
+                </div>
             }
             @if (missionsForm.invalid && missionsForm.touched) {
-            @if (missionsForm.hasError('missingMission')) {
-            <div aria-live="polite">
-                <p class="error-global" role="alert" aria-live="assertive">Todos los niveles deben tener al menos una
-                    misión</p>
-            </div>
-            }
+                @if (missionsForm.hasError('missingMission')) {
+                    <div aria-live="polite">
+                        <p class="error-global" role="alert" aria-live="assertive">Todos los niveles deben tener al menos una misión</p>
+                    </div>
+                }
             }
 
-            <button class="btn-submit" (click)="onSubmit()" type="button"><span>Siguiente paso</span><svg
-                    lucideArrowRight></svg></button>
+            <button class="btn-submit" (click)="onSubmit()" type="button">
+                <span>Siguiente paso</span>
+                <svg lucideArrowRight></svg>
+            </button>
 
         </div>
     </div>

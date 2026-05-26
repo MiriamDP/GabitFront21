@@ -1,8 +1,14 @@
 <div class="modal-overlay" (click)="onClose()">
     <div class="modal-content" (click)="$event.stopPropagation()">
-        <div class="close-btn">
-            <svg lucideSquareX [size]="32" (click)="onClose()"></svg>
+        <div class="close-btn" (click)="onClose()">
+            <svg lucideSquareX [size]="22"></svg>
         </div>
+
+        <div class="modal-header">
+            <h2 class="step-title">Editar información general</h2>
+            <p class="step-description">Actualiza el nombre, descripción, categoría y color de tu hábito</p>
+        </div>
+
         <form [formGroup]="generalInfoForm">
 
                 <div class="form-group">
@@ -11,11 +17,11 @@
                         placeholder="Ej: Leer 30 minutos diarios" maxlength="50" minlength="3">
                     <app-error-message-input [formGroup]="generalInfoForm" fieldName="name"></app-error-message-input>
                 </div>
-                
+
                 @if (!habit().visibility) {
                     <div class="form-group">
-                        <label for="habitName" class="form-label">Visibilidad</label>
-                        
+                        <label for="habitVisibility" class="form-label">Visibilidad</label>
+
                         <label class="checkbox-label">
                             <input type="checkbox" formControlName="isPublic" class="form-checkbox">
                             <span class="checkbox-text"><strong>Hacer público</strong> - Otros usuarios podrán ver y usar
@@ -25,12 +31,12 @@
                         </div>
                     }@else{
                     <div class="form-group">
-                        <label for="habitName" class="form-label">Visibilidad. No se puede cambiar a privada</label>
-                        <label class="checkbox-label"><span>Este hábito es público</span></label>
+                        <label for="habitVisibility" class="form-label">Visibilidad</label>
+                        <label class="checkbox-label"><span class="checkbox-text">Este hábito es <strong>público</strong> y no se puede cambiar a privado</span></label>
                     </div>
                 }
 
-                <div class="form-group">
+                <div class="form-group full-width">
                     <label for="habitDescription" class="form-label">Descripción <span class="required">*</span></label>
                     <textarea id="habitDescription" formControlName="description" class="form-textarea"
                         placeholder="Describe tu hábito y por qué es importante para ti..." rows="4" minlength="10"
@@ -39,7 +45,7 @@
 
                 </div>
 
-                <div class="form-group">
+                <div class="form-group full-width">
                     <label for="habitCategory" class="form-label">Categoría <span class="required">*</span></label>
                     @if (categoriesResource.isLoading()) {
                     <app-load-spinner message="Cargando categorías..."></app-load-spinner>
@@ -61,7 +67,7 @@
                     }
                 </div>
 
-                <div class="form-group">
+                <div class="form-group full-width">
                     <label class="form-label">Color del hábito <span class="required">*</span></label>
                     <p class="form-hint">Elige un color que represente tu hábito</p>
                     <div class="color-picker">

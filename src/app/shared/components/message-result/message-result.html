@@ -1,5 +1,5 @@
     @if(submitMessage()){
-        <div class="card-message">
-            <p>{{submitMessage()}}</p>
+        <div class="card-message" [class.error-message]="isError()" [class.success-message]="!isError()">
+            <p class="message-text" [class.error-text]="isError()" [class.success-text]="!isError()">{{submitMessage()}}</p>
         </div>
     }
