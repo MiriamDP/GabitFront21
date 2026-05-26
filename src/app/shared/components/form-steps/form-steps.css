@@ -38,7 +38,8 @@
 }
 
 .progress-indicator .progress-step .step-circle .check-icon {
-  color: white;
+    color: var(--text-white);
+
   font-size: 1.3rem;
 }
 
@@ -54,7 +55,8 @@
 .progress-indicator .progress-step.active .step-circle {
   background: var(--primary-color);
   border-color: var(--primary-color);
-  color: white;
+    color: var(--text-white);
+
   box-shadow: 0 4px 12px rgba(5, 87, 107, 0.3);
   transform: scale(1.05);
 }
@@ -66,7 +68,7 @@
 .progress-indicator .progress-step.completed .step-circle {
   background: #056B3B;
   border-color: #056B3B;
-  color: white;
+  color: var(--text-white);
 }
 
 .progress-indicator .progress-step.completed .step-label {

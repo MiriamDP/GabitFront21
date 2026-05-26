@@ -72,7 +72,7 @@
   button {
     padding: 0.5rem;
     border-radius: 1rem;
-    color: white;
+    color: var(--text-white);
     border: none;
     cursor: pointer;
     background-color: var(--primary-color);

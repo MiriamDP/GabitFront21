@@ -169,16 +169,16 @@ form > div:first-child {
   border-radius: 50%;
   background: linear-gradient(135deg, #3C9CB4 0%, #05576B 100%);
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.55),
-    -3px -3px 6px rgba(255, 255, 255, 0.85);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 form > div:first-child span {
   font-family: var(--titles);
   font-size: 1.2rem;
   font-weight: 700;
-  color: white;
-  font-family: 'Caprasimo', serif;
+  color: var(--text-white);
+  font-family: var(--font-accent);
 }
 
 /* Iconos de borrar */

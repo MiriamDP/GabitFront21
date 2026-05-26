@@ -202,7 +202,7 @@ button.dis {
 
 .btn-clear-photo:hover {
     background-color: var(--error);
-    color: white;
+    color: var(--text-white);
     transform: none;
     box-shadow: none;
 }

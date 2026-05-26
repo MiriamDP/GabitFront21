@@ -23,7 +23,7 @@ ul {
 
 nav ul li a {
     text-decoration: none;
-    color: white;
+    color: var(--text-white);
     font-weight: bold;
     margin-right: 50px;
 }
@@ -121,21 +121,19 @@ img {
     0% {
         scale: 1;
         background-color: #074d69;
-        color: white;
+        color: var(--text-white);
         transform: translateX(0);
     }
     50% {
         background-color: var(--accent-color);
-        color: white;
+        color: var(--text-white);
         transform: translateX(250px);
-
     }
     100% {
         scale: 1.25;
         background-color: var(--accent-color);
-        color: white;
+        color: var(--text-white);
         transform: translateX(250px);
-
     }
 }
 
@@ -259,7 +257,7 @@ h1, h2 {
 a.cta {
     padding: 15px 15px;
     font-size: 1rem;
-    color: white;
+    color: var(--text-white);
     background-color: #074d69;
     border: none;
     border-radius: 50px;
@@ -336,7 +334,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: white;
+    color: var(--text-white);
     flex-direction: row;
     width: 100%;
     flex-wrap: wrap;
@@ -385,7 +383,8 @@ nav ul li a:hover{
 .footer__social div a {
     margin: 5px;
     text-decoration: none;
-    color: white;
+    color: var(--text-white);
+
 }
 
 i {

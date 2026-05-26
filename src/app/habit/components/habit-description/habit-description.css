@@ -14,7 +14,7 @@
   gap: 0.5rem;
   padding: 0.8rem 1.5rem;
   background: var(--primary-color);
-  color: white;
+  color: var(--text-white);
   border: none;
   border-radius: 50px;
   font-weight: 600;
@@ -141,7 +141,7 @@
   gap: 0.5rem;
   padding: 0.8rem 1.5rem;
   background: rgb(103, 9, 226);
-  color: white;
+  color: var(--text-white);
   border: none;
   border-radius: 50px;
   font-weight: 600;

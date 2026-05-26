@@ -218,14 +218,14 @@ form .btn-submit {
   transition: transform 0.2s ease, box-shadow 0.25s ease;
   position: relative;
   box-shadow:
-    3px 3px 6px rgba(174, 188, 188, 0.5),
-    -3px -3px 6px rgba(255, 255, 255, 0.85);
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
 }
 
 .color-option svg {
   width: 22px;
   height: 22px;
-  color: white;
+  color: var(--text-white);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
   stroke-width: 3;
 }
@@ -233,8 +233,8 @@ form .btn-submit {
 .color-option:hover {
   transform: translateY(-2px) scale(1.05);
   box-shadow:
-    5px 5px 10px rgba(174, 188, 188, 0.6),
-    -5px -5px 10px rgba(255, 255, 255, 0.9);
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
 }
 
 .color-option.selected {

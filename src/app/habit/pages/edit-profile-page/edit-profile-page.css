@@ -27,6 +27,6 @@ h1 {
 
 .btn-delete:hover {
     background-color: #c0392b;
-    color: white;
+    color: var(--text-white);
     box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
 }

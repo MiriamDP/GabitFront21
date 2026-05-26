@@ -47,7 +47,7 @@
 .btn-confirm {
   padding: 0.6rem 1.5rem;
   background: #c0392b;
-  color: white;
+  color: var(--text-white);
   border: none;
   border-radius: 8px;
   cursor: pointer;
