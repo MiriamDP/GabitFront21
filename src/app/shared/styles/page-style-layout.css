@@ -1,8 +1,7 @@
-h1{
-    margin-bottom: 1rem;
-    color: var(--primary-color);
+h1 {
+  margin-bottom: 1rem;
+  color: var(--primary-color);
   font-size: 2.5rem;
-
 }
 
 .content {
@@ -12,27 +11,27 @@ h1{
   margin-top: 1.5rem;
 }
 
-.full{
-  grid-column:1/-1;
+.full {
+  grid-column: 1/-1;
 }
 
-@media (min-width: 769px) and (max-width: 1000px){
+@media (min-width: 769px) and (max-width: 1000px) {
 
-  h1{
+  h1 {
     margin-top: 0.5rem;
-    margin-left: 3rem
+    margin-left: 3rem;
   }
 
 }
 
 /*Moviles pequeños en horizontal*/
-@media(max-width:768px){
-  h1{
+@media(max-width:768px) {
+  h1 {
     margin-top: 0.5rem;
-    margin-left: 3rem
+    margin-left: 3rem;
   }
 
-  .content{
+  .content {
     display: flex;
     flex-direction: column;
   }
