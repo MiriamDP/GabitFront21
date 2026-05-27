@@ -8,37 +8,33 @@
 
 .card {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
 }
 
-.row{
-    grid-column: 1/-1;
+.row {
+    grid-column: 1 / -1;
 }
 
-button.row{
+button.row {
     justify-self: center;
 }
 
-
-/* ── Título ── */
 legend {
     font-family: var(--font-accent);
     font-size: 2rem;
     color: var(--primary-color);
     margin-bottom: 0.5rem;
     line-height: 1.2;
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
 }
 
-/* ── Grupos de campo ── */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-/* ── Inputs ── */
 input {
     background-color: var(--bg-color);
     width: 100%;
@@ -63,7 +59,6 @@ input:focus {
     outline-offset: 0;
 }
 
-/* ── Validación ── */
 input:required:user-invalid:not(:focus) {
     box-shadow: inset 5px 5px 10px rgba(211, 47, 47, 0.15),
                 inset -5px -5px 10px var(--shadow-light),
@@ -80,19 +75,17 @@ input:user-valid {
     outline: none;
 }
 
-/* ── File input ── */
 input[type="file"] {
-    height: auto;
+    height: 3rem;
     padding: 0.75rem 1.5rem;
     align-content: center;
     color: var(--text-light);
-    font-size: 0.9rem;
     cursor: pointer;
     font-size: 0;
     position: relative;
-    height: 3rem;
 }
-input[type="file"]::after{
+
+input[type="file"]::after {
     content: 'Elige una imagen de perfil';
     position: absolute;
     font-size: 1rem;
@@ -103,7 +96,6 @@ input[type="file"]::file-selector-button {
     display: none;
 }
 
-/* ── Preview foto ── */
 .photo-preview {
     display: flex;
     flex-direction: column;
@@ -112,7 +104,8 @@ input[type="file"]::file-selector-button {
     margin: 0.25rem 0;
 }
 
-.photo-preview img, .photo-preview svg {
+.photo-preview img,
+.photo-preview svg {
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -120,7 +113,6 @@ input[type="file"]::file-selector-button {
     box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
 }
 
-/* ── Mensajes de error ── */
 span {
     font-size: 0.82rem;
     color: var(--error);
@@ -128,7 +120,6 @@ span {
     margin-top: 0.1rem;
 }
 
-/* ── Botón submit ── */
 button {
     margin-top: 0.5rem;
     width: 60%;
@@ -165,7 +156,6 @@ button.dis {
     transform: none;
 }
 
-/* ── Link login ── */
 .login-link {
     text-align: center;
     font-size: 0.88rem;
@@ -182,8 +172,6 @@ button.dis {
     text-decoration: underline;
 }
 
-
-/* ── Botón quitar foto (añadido) ── */
 .btn-clear-photo {
     margin-top: 0.5rem;
     width: auto;
@@ -200,7 +188,14 @@ button.dis {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-clear-photo:hover {
+.btn-clear-photo:hover:not(:disabled) {
+    background-color: var(--error);
+    color: var(--text-white);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-clear-photo:active:not(:disabled) {
     background-color: var(--error);
     color: var(--text-white);
     transform: none;
@@ -215,6 +210,7 @@ button.dis {
     color: var(--text-light);
     margin-top: 0.5rem;
 }
+
 .form-group-check input[type="checkbox"] {
     width: 20px;
     height: 20px;
@@ -226,37 +222,18 @@ button.dis {
     cursor: pointer;
 }
 
-label{
+label {
     font-family: var(--font-body);
-    a{
+
+    a {
         color: var(--primary-color);
-        &:hover{
+
+        &:hover {
             text-decoration: underline;
         }
     }
 }
 
-/* ── Responsive ── */
-@media (max-width: 768px) {
-    :host {
-        padding: 1.75rem;
-    }
-
-    .card{
-        display: flex;
-        flex-direction: column;
-    }
-
-    legend {
-        font-size: 1.6rem;
-    }
-
-    button {
-        width: 100%;
-    }
-}
-
-/* ── Toggle contraseña ── */
 .input-wrapper {
     position: relative;
     display: flex;
@@ -286,7 +263,7 @@ label{
     margin: 0;
 }
 
-.toggle-password:hover {
+.toggle-password:hover:not(:disabled) {
     color: var(--primary-color);
     background: transparent;
     box-shadow: none;
@@ -296,4 +273,23 @@ label{
 .toggle-password svg {
     width: 18px;
     height: 18px;
+}
+
+@media (max-width: 768px) {
+    :host {
+        padding: 1.75rem;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    legend {
+        font-size: 1.6rem;
+    }
+
+    button {
+        width: 100%;
+    }
 }
