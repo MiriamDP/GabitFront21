@@ -20,7 +20,7 @@ h1 {
     font-family: var(--font-body);
     cursor: pointer;
     box-shadow:
-        4px 4px 8px var(--shadow-light),
+        4px 4px 8px var(--shadow-dark),
         -4px -4px 8px var(--shadow-light);
     transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }

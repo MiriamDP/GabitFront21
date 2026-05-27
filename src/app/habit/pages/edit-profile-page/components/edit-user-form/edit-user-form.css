@@ -17,11 +17,10 @@ h1 {
     gap: 1rem;
     align-items: center;
     justify-items: center;
-    /* flex-direction: row; */
-    /* align-items: center; */
     box-shadow: 5px 5px 5px var(--shadow-dark), -5px -5px 5px var(--shadow-light);
     width: 100%;
 }
+
 .form {
     border-radius: 2em;
     height: fit-content;
@@ -33,25 +32,25 @@ h1 {
     border: none;
 }
 
-.image-preview{
-    max-width: 250px; 
+.image-preview {
+    max-width: 250px;
     border-radius: 50%;
 }
 
 .user-avatar {
-  width: 250px;
-  height: 250px;
-  max-width: 250px;
-  max-height: 250px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-white);
-  font-weight: bold;
-  font-size: 6rem;
-  flex-shrink: 0;
+    width: 250px;
+    height: 250px;
+    max-width: 250px;
+    max-height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #05576B 0%, #3C9CB4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    font-weight: bold;
+    font-size: 6rem;
+    flex-shrink: 0;
 }
 
 input {
@@ -118,11 +117,10 @@ label {
     }
 }
 
-.photo{
+.photo {
     display: flex;
     flex-direction: column;
     border: none;
-
 }
 
 .btn-delete {
@@ -151,7 +149,7 @@ label {
     box-shadow: 5px 5px 5px #7b1c11 inset, -5px -5px 5px #e74c3c inset;
 }
 
-.btn-restore{
+.btn-restore {
     width: 100%;
     height: 3rem;
     background-color: transparent;
@@ -171,18 +169,18 @@ label {
     margin-top: 3rem;
 }
 
-.btn-photo{
+.btn-photo {
     display: flex;
     gap: 1.25rem;
 }
 
 
-input[type="file"]{
+input[type="file"] {
     align-content: center;
     color: var(--primary-color);
 }
 
-input[type="file"]::after{
+input[type="file"]::after {
     content: ' Elige una imagen de perfil';
     position: absolute;
     font-size: 1rem;
@@ -193,3 +191,51 @@ input[type="file"]::file-selector-button {
     display: none;
 }
 
+@media (max-width: 1000px) {
+    .card {
+        display: flex;
+        flex-direction: column;
+        padding: 0.75rem;
+    }
+
+    input[type="file"]::after {
+        display: none;
+    }
+
+    .preview,
+    .user-avatar {
+        height: 70px;
+        width: 70px;
+
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    .image-preview {
+        max-width: 150px;
+        border-radius: 50%;
+    }
+
+    .photo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .user-avatar {
+        font-size: 2rem;
+    }
+
+    .btn-photo {
+        display: flex;
+        margin-block: 2rem;
+        flex-direction: column;
+        gap: 2rem;
+
+        button {
+            margin-top: 0;
+        }
+    }
+}

@@ -98,6 +98,8 @@ body{
     --primary-color-700: #044B5E;/*Equivale a primary-600*/
     --primary-color-900: #043e4e; /*Equivale a primary-700*/
     --accent-color: #f19191;
+    --text-light: #8da0b9;
+
     
     --error: #DC2626;
     --success: #16a83b;

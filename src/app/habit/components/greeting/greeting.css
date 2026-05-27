@@ -12,3 +12,25 @@
   margin: 0;
   font-weight: 400;
 }
+
+@media (min-width: 769px) and (max-width: 1000px) {
+
+  .greeting, .subtitle {
+    margin-top: 0.5rem;
+    margin-left: 3rem;
+  }
+
+}
+
+/*Moviles pequeños en horizontal*/
+@media(max-width:768px) {
+  .greeting, .subtitle {
+    margin-top: 0.5rem;
+    margin-left: 3rem;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+  }
+}

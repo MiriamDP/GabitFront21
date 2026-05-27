@@ -6,6 +6,7 @@ main{
 
 h1,h2, h3{
     color: var(--primary-color);
+    font-weight: 500;
 }
 
 h3{
@@ -38,5 +39,11 @@ article{
 
     &>p{
         line-height: 1.25rem;
+    }
+}
+
+@media(prefers-color-scheme: dark){
+    p, li{
+        color: var(--text-light);
     }
 }

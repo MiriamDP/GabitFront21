@@ -241,8 +241,8 @@
   .habit-header {
     padding: 1rem;
     border-radius: 18px;
-    box-shadow: 6px 6px 14px rgba(163, 177, 198, 0.45),
-                -6px -6px 14px rgba(255, 255, 255, 0.85);
+    box-shadow: 6px 6px 14px var(--shadow-dark),
+                -6px -6px 14px var(--shadow-light);
     margin-bottom: 1rem;
   }
 
@@ -260,8 +260,8 @@
     padding: 0.55rem 0.9rem;
     font-size: 0.8125rem;
     margin-bottom: 0;
-    box-shadow: 3px 3px 6px rgba(163, 177, 198, 0.35),
-                -3px -3px 6px rgba(255, 255, 255, 0.75);
+    box-shadow: 3px 3px 6px var(--shadow-dark),
+                -3px -3px 6px var(--shadow-light);
   }
 
   .back-button svg,
@@ -288,8 +288,8 @@
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    box-shadow: 5px 5px 10px rgba(163, 177, 198, 0.4),
-                -5px -5px 10px rgba(255, 255, 255, 0.8);
+    box-shadow: 5px 5px 10px var(--shadow-dark),
+                -5px -5px 10px var(--shadow-light);
   }
 
   .title-content {

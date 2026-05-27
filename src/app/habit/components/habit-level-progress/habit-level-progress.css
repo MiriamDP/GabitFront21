@@ -309,8 +309,8 @@
   .level-detail-card {
     padding: 1rem;
     border-radius: 18px;
-    box-shadow: 6px 6px 14px rgba(163, 177, 198, 0.45),
-                -6px -6px 14px rgba(255, 255, 255, 0.85);
+    box-shadow: 6px 6px 14px var(--shadow-dark),
+                -6px -6px 14px var(--shadow-light);
     gap: 1.25rem;
   }
 
@@ -331,8 +331,8 @@
   .stat-item {
     padding: 0.875rem;
     gap: 0.75rem;
-    box-shadow: 5px 5px 10px rgba(163, 177, 198, 0.4),
-                -5px -5px 10px rgba(255, 255, 255, 0.75);
+    box-shadow: 5px 5px 10px var(--shadow-dark),
+                -5px -5px 10px var(--shadow-light);
   }
 
   .stat-icon {
@@ -368,8 +368,8 @@
   .status-message {
     padding: 0.875rem 1rem;
     gap: 0.5rem;
-    box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.35),
-                -4px -4px 8px rgba(255, 255, 255, 0.75);
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
   }
 
   .status-text {

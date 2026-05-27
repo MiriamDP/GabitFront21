@@ -133,4 +133,14 @@ button:active {
   .checkbox-input svg{
     color: var(--primary-color-300);
   }
+
+  .select{
+    color:var(--text-white);
+  }
+}
+
+@media (max-width:1000px){
+  .side-panel{
+    overflow-y:scroll ;
+  }
 }
