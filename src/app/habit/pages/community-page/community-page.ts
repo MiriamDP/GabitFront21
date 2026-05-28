@@ -62,7 +62,7 @@ export class CommunityPage {
   showFilter = signal(false);
 
   habitsResource = rxResource({
-    params: () => ({ page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [], owner: this.filters()?.owner ?? false }),
+    params: () => ({ page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [], owner: this.filters()?.owner ?? false, subscription: this.filters()?.subscription ?? 'not-subscribed' }),
 
     stream: ({ params }) => {
       return this.habitSvc.getAllPublicHabits(params).pipe(
