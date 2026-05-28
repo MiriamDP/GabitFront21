@@ -47,7 +47,7 @@ export class CommunityDetailPage {
     stream: ({ params }) => {
       if (params.id === '') return of(null);
       return this.habitSvc.getPublicDetail(params.id).pipe(
-        tap(resp=>resp.userIsSubscribed?this.showSuscriptionBtn.set(true):this.showSuscriptionBtn.set(false))
+        tap(resp=>this.showSuscriptionBtn.set(!resp.userIsSubscribed))
       );
     },
   });
