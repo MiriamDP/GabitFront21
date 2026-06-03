@@ -36,7 +36,6 @@ export class AchievementPage {
     stream: ({params})=>{
       this.router.navigate(['/my-gabit/achievements'],{queryParams:{filter: params.filter, page: params.page}})
       return this.achievementSvc.getAchievements(params).pipe(
-        tap(resp=>console.log(resp)),
         tap(resp=>this.totalPages.set(resp.meta.last_page))
       );
     }

@@ -36,7 +36,7 @@ export class LibraryPage {
 
   navigateEffect = effect(() => {
 
-    this.router.navigate(['/my-gabit/library'], { queryParams: { filter: this.searchHabit() } })
+    this.router.navigate(['/my-gabit/library'], { queryParams: { filter: this.searchHabit(), page: this.currentPage() } })
 
   })
 
@@ -58,26 +58,27 @@ export class LibraryPage {
 
     },
   ]
-
+  
+  habitsResource = rxResource({
+    params: () => ({ filter: this.searchHabit(), refresh: this.refresh(), page: this.currentPage() }),
+    stream: ({ params }) => {
+      
+      if (!params.filter) return of({ habits: [], pages: 0, total: 0 });
+      this.router.navigate(['/my-gabit/library'], { queryParams: { filter: params.filter, page: params.page } })
+      return this.habitSvc.getUserHabitsLibrary(params).pipe(
+        tap(resp=>console.log(resp)),
+        tap(resp => this.totalPages.set(resp.pages))
+      );
+    }
+  })
+  
   currentPageParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params => (params.get('page') ? +params.get('page')! : 1)),
     map(page => isNaN(page) ? 1 : page),
   ), {
     initialValue: 1
   });
-
-  habitsResource = rxResource({
-    params: () => ({ filter: this.searchHabit(), refresh: this.refresh(), page: this.currentPageParam() }),
-    stream: ({ params }) => {
-
-      if (!params.filter) return of({ habits: [], pages: 0, total: 0 });
-      this.router.navigate(['/my-gabit/library'], { queryParams: { filter: params.filter, page: params.page } })
-      return this.habitSvc.getUserHabitsLibrary(params).pipe(
-        tap(resp => this.totalPages.set(resp.pages))
-      );
-    }
-  })
-
+  currentPage=linkedSignal(()=>this.currentPageParam());
 
   changeHabit(actionData: any) {
     let action$: Observable<any> | undefined;
@@ -103,12 +104,12 @@ export class LibraryPage {
         if (
           actionData.action === 'delete' &&
           this.habitsResource.value()?.habits.length === 1 &&
-          this.currentPageParam() > 1
+          this.currentPage() > 1
         ) {
 
           this.router.navigate([], {
             queryParams: {
-              page: this.currentPageParam() - 1,
+              page: this.currentPage() - 1,
               filter: this.searchHabit()
             }
           });
@@ -164,6 +165,11 @@ export class LibraryPage {
       queryParams: params,
     });
 
+  }
+
+  onFilterChange(filter: string){
+    this.searchHabit.set(filter);
+    this.currentPage.set(1);
   }
 
 }

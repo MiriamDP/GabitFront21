@@ -1,5 +1,5 @@
 <h1>Tus hábitos</h1>
-<app-filter-buttons [buttons]="buttons" (query)="searchHabit.set($event)" [showNewButton]="true" [querySelected]="searchHabit()"></app-filter-buttons>
+<app-filter-buttons [buttons]="buttons" (query)="onFilterChange($event)" [showNewButton]="true" [querySelected]="searchHabit()"></app-filter-buttons>
 <section class="content">
     <div class="full">
         @if(habitsResource.isLoading()){
@@ -11,15 +11,18 @@
         @if (message()) {
             <app-message-result aria-live="polite" [submitMessage]="message()"></app-message-result>
         }
-        @if(habitsResource.hasValue() && habitsResource.value().habits.length===0){
-            @if (searchHabit()==='completed') {
+        @if(habitsResource.hasValue() && habitsResource.value().total===0){
+                @if (searchHabit()==='completed') {
                 <app-empty-state aria-live="polite" role="status" title="No has completado ningún hábito todavía" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
             }@else if (searchHabit()==='created') {
                 <app-empty-state aria-live="polite" role="status" title="Parece que todavía no has creado un hábito" subtitle="¿Te animas a crear tu propio camino?"></app-empty-state>
             }@else if (searchHabit()==='paused') {
                 <app-empty-state aria-live="polite" role="status" title="No has pausado ningún hábito todavía" subtitle="" [showNewButton]="false"></app-empty-state>
             }
+        }@else if(habitsResource.hasValue() && habitsResource.value().total!==0 && currentPage()>totalPages()) {
+            <app-empty-state aria-live="polite" role="status" title="Sin resultados" subtitle="No se han encontrado resultados para esta página. Inténtelo con una página anterior" [showNewButton]="false"></app-empty-state>
         }
+
     </div>
     @if(habitsResource.hasValue()){
         @for (habit of habitsResource.value().habits; track habit.idHabit) {

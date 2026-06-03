@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, linkedSignal, signal } from '@angular/core';
 import { ComunityHabitCard } from "../../components/comunity-habit-card/comunity-habit-card";
 import { HabitService } from '../../services/habit-service';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
@@ -33,6 +33,11 @@ export class CommunityPage {
   ), {
     initialValue: 1
   });
+  currentPage=linkedSignal(()=>this.currentPageParam());
+
+  navigateEffect=effect(()=>{
+      this.router.navigate(['/my-gabit/community'],{queryParams:{page: this.currentPage()}})
+  });
 
   searchUrlParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params => (params.get('search') ?? ''))
@@ -62,7 +67,7 @@ export class CommunityPage {
   showFilter = signal(false);
 
   habitsResource = rxResource({
-    params: () => ({ page: this.currentPageParam(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [], owner: this.filters()?.owner ?? false, subscription: this.filters()?.subscription ?? 'not-subscribed' }),
+    params: () => ({ page: this.currentPage(), search: this.searchUrlParam(), categories: this.categoriesUrlParam() ?? [], owner: this.filters()?.owner ?? false, subscription: this.filters()?.subscription ?? 'not-subscribed' }),
 
     stream: ({ params }) => {
       return this.habitSvc.getAllPublicHabits(params).pipe(
