@@ -5,7 +5,7 @@ import { Navbar } from "../components/navbar/navbar";
   selector: 'app-privacy-terms',
   imports: [Navbar],
   templateUrl: './privacy-terms.html',
-  styleUrl: './privacy-terms.css',
+  styleUrl: '../../shared/styles/terms-policy.css',
 })
 export class PrivacyTerms {
 
