@@ -1,31 +1,41 @@
 @if(isOpen){
-  <div class="backdrop" (click)="closeMenu()"></div>
+<div class="backdrop" (click)="closeMenu()"></div>
 }
 <nav class="sidebar">
-  <!-- Logo -->
   <div class="sidebar-header">
     <img src="assets/logoAzulCorrecto.png" alt="Logo de gabit" class="logo">
   </div>
 
   <app-user-navbar [user]="user()"></app-user-navbar>
-
-  <!-- Navigation Menu -->
   <ul class="nav-menu">
     @for (route of routes; track $index) {
-        <a (click)="closeMenu()" [routerLink]="route.path" routerLinkActive="active"  [routerLinkActiveOptions]="{
+    <a (click)="closeMenu()" [routerLink]="route.path" routerLinkActive="active" [routerLinkActiveOptions]="{
             paths: 'exact',
             queryParams: 'ignored',
             matrixParams: 'ignored',
             fragment: 'ignored'
           }">
-            <svg [lucideIcon]="route.iconObj" aria-hidden="true"></svg>
-            <span>{{route.data?.['title']}}</span>
-        </a>
+      <svg [lucideIcon]="route.iconObj" aria-hidden="true"></svg>
+      <span>{{route.data?.['title']}}</span>
+    </a>
     }
   </ul>
+ <div class="sidebar-footer">
+    <div class="theme-switcher" role="group" aria-label="Cambiar tema">
+      <button class="theme-btn" type="button" title="Claro" aria-label="Tema claro"
+              [class.active]="theme() === 'light'" (click)="setTheme('light')">
+        <svg lucideSun aria-hidden="true"></svg>
+      </button>
+      <button class="theme-btn" type="button" title="Oscuro" aria-label="Tema oscuro"
+              [class.active]="theme() === 'dark'" (click)="setTheme('dark')">
+        <svg lucideMoon aria-hidden="true"></svg>
+      </button>
+      <button class="theme-btn" type="button" title="Sistema" aria-label="Tema del sistema"
+              [class.active]="theme() === 'system'" (click)="setTheme('system')">
+        <svg lucideMonitor aria-hidden="true"></svg>
+      </button>
+    </div>
 
-  <!-- Logout Button -->
-  <div class="sidebar-footer">
     <button class="btn-logout" (click)="logout()">
       <svg lucideLogOut aria-hidden="true"></svg>
       <span>Cerrar sesión</span>
