@@ -66,7 +66,6 @@ export class LibraryPage {
       if (!params.filter) return of({ habits: [], pages: 0, total: 0 });
       this.router.navigate(['/my-gabit/library'], { queryParams: { filter: params.filter, page: params.page } })
       return this.habitSvc.getUserHabitsLibrary(params).pipe(
-        tap(resp=>console.log(resp)),
         tap(resp => this.totalPages.set(resp.pages))
       );
     }

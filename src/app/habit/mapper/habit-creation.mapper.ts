@@ -49,7 +49,7 @@ export class HabitCreationMapper{
                 description: achievementGroup.get('description')?.value,
                 icon: achievementGroup.get('icon')?.value,
                 level: achievementGroup.get('idLevel')?.value ?? null,
-                levelMission: achievementGroup.get('idMissionLevel')?.value ?? null,
+                levelMission: achievementGroup.get('idLevelMission')?.value ?? null,
                 mission: achievementGroup.get('idMission')?.value ?? null
             }
             switch(achievementType){
