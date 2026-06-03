@@ -25,7 +25,7 @@
 @if (habitsResource.hasValue()) {
 <div class="habits-section">
 
-    @if (habitsResource.value().habits.length === 0) {
+    @if (habitsResource.value().total === 0 && !searchUrlParam()) {
     <app-empty-state title="No tienes hábitos aún"
         subtitle="Crea tu primer hábito y comienza tu viaje de crecimiento personal"></app-empty-state>
     } @else {
@@ -35,16 +35,20 @@
             <p class="section-subtitle">{{ habitsResource.value().total | habitCounter }}</p>
         </div>
 
-        <app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
+        <div class="search-bar">
+            <app-search-bar (searchFilter)="searchFilter($event)"></app-search-bar>
+            <button class="btn-reset" (click)="searchFilter('')">Mostrar todos</button>
+        </div>
 
-        @if (searchUrlParam()) {
-        <p aria-live="polite">Mostrando resultados para {{searchUrlParam()}}</p>
+        @if (searchUrlParam() && habitsResource.value().habits.length!==0) {
+            <p aria-live="polite">Mostrando resultados para {{searchUrlParam()}}</p>
         }
+
         <section aria-labelledby="habits-publics">
             <h2 class="sr-only" id="habits-publics">Tus hábitos en progreso</h2>
             <div class="full">
                 @if (habitsResource.isLoading()) {
-                <app-load-spinner message="Buscando hábitos públicos"></app-load-spinner>
+                <app-load-spinner message="Buscando hábitos..."></app-load-spinner>
                 }
 
                 @if (habitsResource.error() && !habitsResource.isLoading()) {
@@ -52,9 +56,12 @@
                 }
             </div>
             @if(habitsResource.hasValue()){
-            @if (habitsResource.value().habits.length===0) {
-            <app-empty-state title="No hay hábitos públicos"
-                subtitle="No hay nuevos hábitos públicos disponibles para ti" [showNewButton]="false"></app-empty-state>
+            @if (habitsResource.value().habits.length===0 && searchUrlParam()) {
+            <app-empty-state title="Sin resultados"
+                [subtitle]="`No se han encontrado resultados para ${searchUrlParam()}`" [showNewButton]="false"></app-empty-state>
+            }@else if(habitsResource.value().habits.length===0 && !searchUrlParam()){
+            <app-empty-state title="Sin resultados"
+                subtitle="No se han encontrado hábitos en esta página. Intentelo en una página anterior." [showNewButton]="false"></app-empty-state>
             }@else {
             <ul class="content">
                 @for (habit of habitsResource.value().habits; track habit.idHabit) {

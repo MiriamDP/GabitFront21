@@ -15,6 +15,10 @@
 
 @media (min-width: 769px) and (max-width: 1000px) {
 
+  .greeting{
+    font-size: 1.75rem;
+  }
+
   .greeting, .subtitle {
     margin-top: 0.5rem;
     margin-left: 3rem;
@@ -24,6 +28,9 @@
 
 /*Moviles pequeños en horizontal*/
 @media(max-width:768px) {
+    .greeting{
+    font-size: 1.75rem;
+  }
   .greeting, .subtitle {
     margin-top: 0.5rem;
     margin-left: 3rem;

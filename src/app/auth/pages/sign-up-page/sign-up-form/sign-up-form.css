@@ -1,5 +1,6 @@
 :host {
     display: block;
+    background-color: var(--bg-color);
     border-radius: 2rem;
     padding: 2.5rem;
     box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);

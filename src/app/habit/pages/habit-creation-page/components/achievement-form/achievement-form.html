@@ -119,7 +119,7 @@
                                 <label [for]="'achievementMission' + $index" class="form-label-sm">Misión</label>
                                 <select [id]="'achievementMission' + $index" formControlName="idMission"
                                     class="form-select-sm"
-                                    [attr.disabled]="achievement.get('associationLevelIndex')?.value === null ? true : null">
+                                    [attr.disabled]="achievement.get('idLevelMission')?.value === null ? true : null">
                                     <option [ngValue]="null" disabled>Selecciona una misión</option>
                                     @for (mission of
                                     getMissionsInALevel(achievement.get('idLevelMission')?.value).controls; track
