@@ -66,7 +66,7 @@ export class EditProfilePage {
         this.router.navigateByUrl('/');
       },
       error:(err)=>{
-        this.submitMessage.set('Ha ocurrido un error al borrar tu cuenta. Intentalo de nuevo');
+        this.submitMessage.set('Ha ocurrido un error al borrar tu cuenta. Inténtalo de nuevo');
         setTimeout(()=>{
           this.submitMessage.set('');
         },5000)
