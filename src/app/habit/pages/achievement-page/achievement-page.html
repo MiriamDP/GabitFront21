@@ -1,5 +1,5 @@
 <h1>Logros</h1>
-<app-filter-buttons [buttons]="buttons" (query)="filterAchievement.set($event)" [showNewButton]="false" [querySelected]="filterAchievement()"></app-filter-buttons>
+<app-filter-buttons [buttons]="buttons" (query)="onFilterChange($event)" [showNewButton]="false" [querySelected]="filterAchievement()"></app-filter-buttons>
 <section class="content">
     <div class="full">
         @if (achivementsResource.isLoading()) {
@@ -8,8 +8,14 @@
         @if (achivementsResource.error() && !achivementsResource.isLoading()) {
             <app-error-state role="status" aria-live="polite" (retry)="achivementsResource.reload()"></app-error-state>
         }
-        @if(achivementsResource.hasValue() && achivementsResource.value().data.length===0){
+        @if(achivementsResource.hasValue() && achivementsResource.value().meta.total===0 && achivementsResource.value().meta.last_page>=currentPage() && filterAchievement()==='achieved'){
             <app-empty-state title="Aún no has conseguido ningún logro. ¡Sigue completando misiones!" subtitle="No te desanimes, tú puedes lograrlo" [showNewButton]="false"></app-empty-state>
+        }
+        @if(achivementsResource.hasValue() && achivementsResource.value().meta.total===0 && achivementsResource.value().meta.last_page>=currentPage() && filterAchievement()==='not-achieved'){
+            <app-empty-state title="¡Enhorabuena!" subtitle="No te quedan logros por conseguir. Busca nuevos hábitos para seguir sumando logros." [showNewButton]="false"></app-empty-state>
+        }
+        @if(achivementsResource.hasValue() && achivementsResource.value().meta.last_page<currentPage()){
+            <app-empty-state title="Sin resultados" subtitle="No se han encontrado logros para esta página" [showNewButton]="false"></app-empty-state>
         }
         
     </div>

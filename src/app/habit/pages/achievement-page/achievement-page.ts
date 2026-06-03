@@ -28,11 +28,11 @@ export class AchievementPage {
   refresh=signal(0);
 
   navigateEffect=effect(()=>{
-      this.router.navigate(['/my-gabit/achievements'],{queryParams:{filter: this.filterAchievement()}})
+      this.router.navigate(['/my-gabit/achievements'],{queryParams:{filter: this.filterAchievement(), page: this.currentPage()}})
   });
 
   achivementsResource=rxResource({
-    params:()=>({filter: this.filterAchievement(), refresh: this.refresh(), page: this.currentPageParam()}),
+    params:()=>({filter: this.filterAchievement(), refresh: this.refresh(), page: this.currentPage()}),
     stream: ({params})=>{
       this.router.navigate(['/my-gabit/achievements'],{queryParams:{filter: params.filter, page: params.page}})
       return this.achievementSvc.getAchievements(params).pipe(
@@ -48,6 +48,7 @@ export class AchievementPage {
   ), {
     initialValue: 1
   });
+  currentPage=linkedSignal(()=>this.currentPageParam());
   
   buttons: ButtonNavFilter[]=[
     {
@@ -69,5 +70,16 @@ export class AchievementPage {
         queryParams: params,
       });
   
+    }
+
+    onFilterChange(filter:string){
+      this.currentPage.set(1);
+      this.filterAchievement.set(filter);
+      // this.router.navigate(['/my-gabit/achivements',{
+      //   queryParams:{
+      //     filter:filter,
+      //     page:1
+      //   }
+      // }]);
     }
 }

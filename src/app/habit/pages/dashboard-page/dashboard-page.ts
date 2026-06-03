@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { AuthService } from '@auth/services/auth-service';
 import { Greeting } from '../../components/greeting/greeting';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -39,11 +39,14 @@ export class DashboardPage {
   });
   totalPages = signal(0);
 
-
   searchUrlParam = toSignal(this.activatedRoute.queryParamMap.pipe(
     map(params => (params.get('search') ?? ''))
   ), {
     initialValue: ''
+  });
+
+  navigateEffect=effect(()=>{
+      this.router.navigate(['/my-gabit/dashboard'],{queryParams:{page: this.currentPageParam(),search: this.searchUrlParam()||null}});
   });
 
   search=signal('');
