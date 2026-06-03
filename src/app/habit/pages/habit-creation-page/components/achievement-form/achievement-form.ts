@@ -1,13 +1,13 @@
 import { Component, inject, Input, output, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideDynamicIcon, LucideSave, LucideSquareX, LucideTrophy, LucideX } from '@lucide/angular';
+import { LucideDynamicIcon, LucideSave, LucideSquareX, LucideTrophy } from '@lucide/angular';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
 import { ErrorMessageInput } from '@shared/components/error-message-input/error-message-input';
 import { ICONS_AVAILABLE } from '@utils/lucide-icons-availables';
 
 @Component({
   selector: 'app-achievement-form',
-  imports: [EmptyState, ReactiveFormsModule, LucideSave, LucideDynamicIcon, LucideSquareX, ErrorMessageInput, LucideX],
+  imports: [EmptyState, ReactiveFormsModule, LucideSave, LucideDynamicIcon, LucideSquareX, ErrorMessageInput],
   templateUrl: './achievement-form.html',
   styleUrls: ['./achievement-form.css','../../../../../shared/styles/forms.css'],
 })

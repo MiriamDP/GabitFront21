@@ -45,7 +45,7 @@ export class MissionsForm {
 
   createMissionFormGroup():FormGroup{
     return this.fb.group({
-      description: ['', [Validators.required, Validators.minLength(5)]],
+      description: ['', [Validators.required, Validators.minLength(3)]],
       points: [10, [Validators.required, Validators.min(1)]],
     })
   }
@@ -54,7 +54,6 @@ export class MissionsForm {
     const missionsArray=this.getMissionsLevelArray(levelIndex);
     missionsArray.removeAt(missionIndex);
     this.missionUpdateMessage=`Misión eliminada del nivel ${levelIndex+1}`;
-
   }
 
   onSubmit(){
