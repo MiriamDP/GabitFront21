@@ -24,8 +24,6 @@ export class HabitService {
   publicHabitsCache = signal([]);
   suscribedHabitsCache = signal<HabitSuscribed[]>([]); //cache con los habitos en seguimiento del usuario
   categoriesCache = signal<Category[]>([]);
-  refreshLibrary=signal(0);
-
 
   getUserHabits(): Observable<HabitSuscribed[]> {
     if (this.suscribedHabitsCache().length > 0) {
