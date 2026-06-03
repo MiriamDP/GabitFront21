@@ -173,8 +173,8 @@ Si no se lanzase en localhost:4200, sustituir la linea 6 del package.json por es
 
 ### Sin Docker
 Si se prefiere hacer sin Docker hay que seguir los siguientes pasos, tras clonar el repositorio. Es necesario tener instalado node en la version 22 al menos.
-Tambien es necesario tener instalada CLI de Angular en la version 21
+También es necesario tener instalada CLI de Angular en la version 21
 En la terminal desde la raiz del repositorio hacemos <code>npm install</code> para instalar las dependencias.
 Tras esto ya podemos desplegar en local con <code>npm install</code>
 
-Con cualquiera de estos metodos solo se podrán ver las páginas públicas para poder logearse será necesario tener tambien el repositorio de la API corriendo.
+Con cualquiera de estos metodos solo se podrán ver las páginas públicas para poder logearse será necesario tener también el repositorio de la API corriendo.
