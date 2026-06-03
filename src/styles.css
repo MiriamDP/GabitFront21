@@ -136,6 +136,92 @@ body{
     --icon-color: #d4dde7;
 }
 }
+
+:root[data-theme="dark"] {
+    --primary-color: #377b8e;
+    --primary-color-300: #6b9fb0;
+    --primary-color-700: #044B5E;
+    --primary-color-900: #043e4e;
+    --accent-color: #f19191;
+    --text-light: #8da0b9;
+
+    --error: #DC2626;
+    --success: #16a83b;
+
+    --shadow-dark: rgba(25, 28, 31, 0.603);
+    --shadow-light: rgba(121, 121, 121, 0.8);
+
+    --button-hover: var(--primary-color-700);
+    --button-disabled: #64748B;
+
+    --bg-color: #3b3d3d;
+
+    --color-surface: #394047;
+    --color-surface-2: #2d343b;
+    --color-text-primary: #e2e8f0;
+    --color-text-secondary: #b6c0cc;
+    --color-border-soft: rgba(255,255,255,0.08);
+    --glass-highlight: rgba(255,255,255,0.05);
+    --glass-top-light: rgba(255,255,255,0.03);
+    --shadow-inset-dark: rgba(0,0,0,0.45);
+    --shadow-inset-light: rgba(255,255,255,0.04);
+    --shadow-small-dark: rgba(0,0,0,0.35);
+    --shadow-small-light: rgba(255,255,255,0.03);
+    --icon-bg: rgba(255,255,255,0.05);
+    --icon-color: #d4dde7;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+        --primary-color: #377b8e;
+        --primary-color-300: #6b9fb0;
+        --primary-color-700: #044B5E;
+        --primary-color-900: #043e4e;
+        --accent-color: #f19191;
+        --text-light: #8da0b9;
+
+        --error: #DC2626;
+        --success: #16a83b;
+
+        --shadow-dark: rgba(25, 28, 31, 0.603);
+        --shadow-light: rgba(121, 121, 121, 0.8);
+
+        --button-hover: var(--primary-color-700);
+        --button-disabled: #64748B;
+
+        --bg-color: #3b3d3d;
+
+        --color-surface: #394047;
+        --color-surface-2: #2d343b;
+        --color-text-primary: #e2e8f0;
+        --color-text-secondary: #b6c0cc;
+        --color-border-soft: rgba(255,255,255,0.08);
+        --glass-highlight: rgba(255,255,255,0.05);
+        --glass-top-light: rgba(255,255,255,0.03);
+        --shadow-inset-dark: rgba(0,0,0,0.45);
+        --shadow-inset-light: rgba(255,255,255,0.04);
+        --shadow-small-dark: rgba(0,0,0,0.35);
+        --shadow-small-light: rgba(255,255,255,0.03);
+        --icon-bg: rgba(255,255,255,0.05);
+        --icon-color: #d4dde7;
+    }
+}
+
+:root[data-theme="dark"] .habit-name,
+:root[data-theme="dark"] .habit-description,
+:root[data-theme="dark"] .stat-text,
+:root[data-theme="dark"] .category-name {
+    color: var(--text-white);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .habit-name,
+    :root[data-theme="system"] .habit-description,
+    :root[data-theme="system"] .stat-text,
+    :root[data-theme="system"] .category-name {
+        color: var(--text-white);
+    }
+}
  
 @media (prefers-color-scheme: dark){
   .habit-name, .habit-description, .stat-text, .category-name{
