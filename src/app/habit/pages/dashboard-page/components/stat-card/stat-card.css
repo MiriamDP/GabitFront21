@@ -60,8 +60,14 @@
   font-weight: 500;
 }
 
-@media (prefers-color-scheme: dark){
-.stat-card {
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .stat-card {
+  border: none;
+}
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .stat-card {
   border: none;
 }
 }

@@ -377,16 +377,30 @@
   }
 }
 
-@media(prefers-color-scheme: dark){
-  .stat-value, .status-text, .level-title{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .stat-value,
+:host-context([data-theme="dark"]) .status-text,
+:host-context([data-theme="dark"]) .level-title {
+    color: var(--primary-color);
+  }
+:host-context([data-theme="dark"]) .level-detail-card {
+    border: none;
+  }
+:host-context([data-theme="dark"]) .progress-title {
     color: var(--primary-color);
   }
 
-  .level-detail-card{
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .stat-value,
+  :host-context([data-theme="system"]) .status-text,
+  :host-context([data-theme="system"]) .level-title {
+    color: var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .level-detail-card {
     border: none;
   }
-
-  .progress-title{
+  :host-context([data-theme="system"]) .progress-title {
     color: var(--primary-color);
   }
 }

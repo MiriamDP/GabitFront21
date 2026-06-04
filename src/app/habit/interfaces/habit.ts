@@ -38,7 +38,8 @@ export interface Level {
     name: string;
     completed: boolean;
     description?: string,
-    missions: Mission[];
+    missions: Mission[],
+    habit?: Habit;
 }
 
 export interface Subscription {
@@ -52,5 +53,4 @@ export interface Subscription {
 export interface HabitLibrary extends Habit {
     leave_date: Date | null | string,
     completed_at: Date | null | string,
-    // is_owner?: boolean,
 }

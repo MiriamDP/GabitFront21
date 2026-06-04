@@ -158,8 +158,18 @@
     }
 }
 
-@media (prefers-color-scheme: dark){
-    .content, .back{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .content,
+:host-context([data-theme="dark"]) .back {
+        p{
+            color: var(--text-white);
+        }
+    }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .content,
+  :host-context([data-theme="system"]) .back {
         p{
             color: var(--text-white);
         }

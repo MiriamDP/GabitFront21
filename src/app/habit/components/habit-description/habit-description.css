@@ -333,8 +333,14 @@
   }
 }
 
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .habit-header {
+    border: none;
+  }
+
+/* Modo sistema: sigue al SO */
 @media (prefers-color-scheme: dark) {
-  .habit-header{
+  :host-context([data-theme="system"]) .habit-header {
     border: none;
   }
 }

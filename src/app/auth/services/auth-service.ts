@@ -65,7 +65,6 @@ export class AuthService {
     );
 }
 
-  //esta añadiendo en una de las ramas mias
   checkStatus(): Observable<boolean> {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -90,8 +89,7 @@ export class AuthService {
       })
     );
   }
-
-  //esta podria ser una peticion get ya que no hay informacion sensible ni hay datos que enviar
+  
   logout() {
     if(!this.token){
         this._user.set(null);

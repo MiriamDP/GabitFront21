@@ -126,15 +126,24 @@ button:active {
     inset -4px -4px 8px var(--shadow-light);
 }
 
-@media (prefers-color-scheme: dark){
-  .checkbox-input label{
+:host-context([data-theme="dark"]) .checkbox-input label {
     color: var(--text-white);
   }
-  .checkbox-input svg{
+:host-context([data-theme="dark"]) .checkbox-input svg {
     color: var(--primary-color-300);
   }
+:host-context([data-theme="dark"]) .select {
+    color:var(--text-white);
+  }
 
-  .select{
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .checkbox-input label {
+    color: var(--text-white);
+  }
+  :host-context([data-theme="system"]) .checkbox-input svg {
+    color: var(--primary-color-300);
+  }
+  :host-context([data-theme="system"]) .select {
     color:var(--text-white);
   }
 }

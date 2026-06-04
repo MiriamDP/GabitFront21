@@ -13,7 +13,7 @@ main {
     overflow: hidden;
 }
 
-/* ── SVG fondo ── */
+/* SVG fondo */
 .topo-bg {
     position: absolute;
     inset: 0;
@@ -23,7 +23,7 @@ main {
     z-index: 0;
 }
 
-/* ── Curvas topográficas ── */
+/* Curvas topográficas  */
 .topo-line {
     fill: none;
     stroke: var(--primary-color);
@@ -44,7 +44,7 @@ main {
     to   { opacity: 0.08; }
 }
 
-/* ── Partículas ── */
+/* Partículas */
 .particle {
     fill: var(--primary-color);
     opacity: 0;
@@ -72,7 +72,7 @@ main {
     100% { opacity: 0;    transform: scale(0.8); }
 }
 
-/* ── Sparkles ── */
+/* Sparkles */
 .sparkle {
     stroke: var(--primary-color);
     stroke-width: 1.5;
@@ -94,7 +94,7 @@ main {
     100% { opacity: 0;    transform: scale(0.5) rotate(0deg); }
 }
 
-/* ── Card ── */
+/* Card */
 .card {
     position: relative;
     z-index: 1;
@@ -102,7 +102,7 @@ main {
     max-width: 480px;
 }
 
-/* ── Error banner ── */
+/* Error banner */
 .error-banner {
     position: relative;
     z-index: 1;
@@ -119,7 +119,7 @@ main {
 }
 
 
-/* ── Wrapper card + error ── */
+/* Wrapper card + error */
 .form-wrapper {
     position: relative;
     z-index: 1;
@@ -131,14 +131,14 @@ main {
     gap: 1rem;
 }
 
-/* ── Responsive ── */
+/* Responsive  */
 @media (max-width: 768px) {
     main { padding: 1.5rem; }
 }
 
 
 
-/* ── Accesibilidad ── */
+/* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
 
     .particle {

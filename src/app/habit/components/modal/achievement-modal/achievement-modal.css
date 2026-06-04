@@ -252,14 +252,26 @@
   100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark){
-  .modal-content h2{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .modal-content h2 {
     color:var(--primary-color);
   }
-  .achievement-item-info h3{
+:host-context([data-theme="dark"]) .achievement-item-info h3 {
     color:var(--primary-color);
   }
-  .achievement-item-info p{
+:host-context([data-theme="dark"]) .achievement-item-info p {
+    color:var(--primary-color-300);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .modal-content h2 {
+    color:var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .achievement-item-info h3 {
+    color:var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .achievement-item-info p {
     color:var(--primary-color-300);
   }
 }

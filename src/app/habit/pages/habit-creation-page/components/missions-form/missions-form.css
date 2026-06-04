@@ -1,5 +1,3 @@
-
-
 .missions-container {
   display: flex;
   flex-direction: column;
@@ -146,11 +144,20 @@ fieldset{
   font-size: 0.95rem;
 }
 
-@media (prefers-color-scheme: dark){
-  .empty-missions{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .empty-missions {
     color: var(--error);
   }
-  .mission-card .mission-header .mission-number{
+:host-context([data-theme="dark"]) .mission-card .mission-header .mission-number {
+    color: var(--primary-color-900);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .empty-missions {
+    color: var(--error);
+  }
+  :host-context([data-theme="system"]) .mission-card .mission-header .mission-number {
     color: var(--primary-color-900);
   }
 }

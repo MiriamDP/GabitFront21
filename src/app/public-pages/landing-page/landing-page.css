@@ -35,7 +35,7 @@ img {
     height: auto;
 }
 
-/* ── Paralax ── */
+
 .hero__content {
     z-index: 0;
     min-height: 75vh;
@@ -72,7 +72,7 @@ img {
     position: relative;
 }
 
-/* ── Textos y botón mitad imagen ── */
+
 .hero {
     margin-left: 10vw;
     position: relative;
@@ -129,7 +129,7 @@ img {
     }
 }
 
-/* ── Efecto scroll / parallax speeds ── */
+
 header {
     --parallax-speed: 10;
     z-index: 20;
@@ -218,7 +218,7 @@ header {
     }
 }
 
-/* ── General ── */
+
 h1, h2 {
     font-family: var(--font-accent);
     font-weight: normal;
@@ -246,7 +246,7 @@ a.cta {
     font-family: var(--font-body);
 }
 
-/* ── Benefits ── */
+
 .benefits_content {
     position: relative;
     z-index: 30;
@@ -301,7 +301,7 @@ p {
     font-weight: 500;
 }
 
-/* ── Footer ── */
+
 footer {
     position: relative;
     z-index: 30;
@@ -374,7 +374,7 @@ footer > p {
     margin-top: 50px;
 }
 
-/* ── Accesibilidad ── */
+
 a:focus-visible {
     outline: 3px solid var(--accent-color);
     outline-offset: 4px;
@@ -393,11 +393,6 @@ a:focus-visible {
     border: 0;
 }
 
-/* ═══════════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════════ */
-
-/* ── Tablet (≤ 1024px) ── */
 @media (max-width: 1024px) {
 
     header {
@@ -409,7 +404,6 @@ a:focus-visible {
         font-size: 2.4rem;
     }
 
-    /* Animación del botón reducida para que no se salga */
     @keyframes buttonColor {
         0% {
             scale: 1;
@@ -430,7 +424,7 @@ a:focus-visible {
         }
     }
 
-    /* Benefits: una columna, imagen arriba, texto debajo */
+
     .benefits_content {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
@@ -476,7 +470,7 @@ a:focus-visible {
         }
     }
 
-    /* Anula el patrón alterno del desktop */
+
     .benefits_content article:nth-child(odd) .benefit_img,
     .benefits_content article:nth-child(odd) .benefit_text {
         grid-column: unset;
@@ -489,7 +483,6 @@ a:focus-visible {
 }
 
 
-/* ── Móvil grande (≤ 768px) ── */
 @media (max-width: 768px) {
 
     header {
@@ -517,12 +510,10 @@ a:focus-visible {
         max-width: 20ch;
     }
 
-    /* Sin animación de translate en móvil para evitar overflow */
     .hero_cta a.cta {
         animation: none;
     }
 
-    /* Benefits: una columna, imagen arriba, texto debajo */
     .benefits_content {
         display: flex;
         flex-direction: column;
@@ -588,8 +579,6 @@ a:focus-visible {
 }
 
 
-
-/* ── Móvil pequeño (≤ 480px) ── */
 @media (max-width: 480px) {
 
     header {

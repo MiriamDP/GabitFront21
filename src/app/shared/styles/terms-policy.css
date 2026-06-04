@@ -42,8 +42,16 @@ article{
     }
 }
 
-@media(prefers-color-scheme: dark){
-    p, li{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) p,
+:host-context([data-theme="dark"]) li {
+        color: var(--text-light);
+    }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) p,
+  :host-context([data-theme="system"]) li {
         color: var(--text-light);
     }
 }

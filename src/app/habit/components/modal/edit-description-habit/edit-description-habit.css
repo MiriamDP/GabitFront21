@@ -1,8 +1,3 @@
-/* ============================================
-   MODAL EDITAR INFO GENERAL DEL HÁBITO
-   Coherente con el flujo de creación (neumorfismo)
-   ============================================ */
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -330,8 +325,14 @@ fieldset{
   }
 }
 
-@media (prefers-color-scheme: dark){
-  .category-card .category-name {
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .category-card .category-name {
+  color: var(--primary-color);
+}
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .category-card .category-name {
   color: var(--primary-color);
 }
 }

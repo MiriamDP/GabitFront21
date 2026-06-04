@@ -166,8 +166,14 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-  .mission-description{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .mission-description {
+    color: var(--primary-color);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .mission-description {
     color: var(--primary-color);
   }
 }

@@ -8,7 +8,7 @@
             <p>{{ achievement.description }}</p>
         </div>
     </div>
-    <a class="see-habit-link" [routerLink]="['/my-gabit/habit', achievement.habit?.idHabit]">
-        Ver hábito: {{ achievement.habit?.name }}
-    </a>
+   <a class="see-habit-link" [routerLink]="['/my-gabit/habit', achievement.idHabit]">
+    Ver hábito: {{ achievement.habit?.name ?? achievement.level?.habit?.name ?? achievement.mission?.level?.habit?.name }}
+</a>
 </div>

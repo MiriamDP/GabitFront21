@@ -26,7 +26,6 @@
 
 }
 
-/*Moviles pequeños en horizontal*/
 @media(max-width:768px) {
     .greeting{
     font-size: 1.75rem;
