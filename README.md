@@ -1,4 +1,4 @@
-<h1 align="center">Gabit · Backend</h1>
+<h1 align="center">Gabit · Frontend</h1>
 
 <p align="center">
   Frontend de usuarios de <strong>Gabit</strong>, una aplicación gamificada de seguimiento de hábitos.
