@@ -50,7 +50,7 @@ export class EditMissionsHabit {
 						level.missions!.forEach(mission=>{
 							(this.missionsForm.at(-1) as FormArray).push(this.fb.group({
 								idMission:[mission.idMission],
-								description: [mission.description, [Validators.required, Validators.minLength(5)]],
+								description: [mission.description, [Validators.required, Validators.minLength(3)]],
 								points: [mission.points, [Validators.required, Validators.min(1)]],
 							}))
 						})
