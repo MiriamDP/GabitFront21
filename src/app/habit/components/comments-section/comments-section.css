@@ -176,12 +176,20 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-.send-btn {
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .send-btn {
   color: #9fa1f1;
 }
+:host-context([data-theme="dark"]) .comment-form textarea {
+  color: var(--text-white);
+}
 
-.comment-form textarea{
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .send-btn {
+  color: #9fa1f1;
+}
+  :host-context([data-theme="system"]) .comment-form textarea {
   color: var(--text-white);
 }
 }

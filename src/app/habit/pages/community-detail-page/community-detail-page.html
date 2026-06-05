@@ -33,7 +33,7 @@
                 </app-all-levels-public>
             </aside>
             <main class="main-content">
-                <!-- Header del nivel seleccionado, en línea con el estilo del habit detail -->
+
                 <div class="level-header">
                     <span class="level-badge">
                         Nivel {{ habitResource.value()!.levels[levelSelected()].levelNumber }}
@@ -49,7 +49,6 @@
             </main>
         </div>
 
-        <!-- Sección de comentarios al final -->
         <app-comments-section
             [idHabit]="habitResource.value()!.idHabit"
             [currentUser]="currentUser()">

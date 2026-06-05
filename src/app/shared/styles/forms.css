@@ -531,13 +531,28 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-  input[type="text"], .form-textarea, .form-textarea-sm, input[type="number"],.form-select, .form-select-sm{
+:host-context([data-theme="dark"]) input[type="text"],
+:host-context([data-theme="dark"]) .form-textarea,
+:host-context([data-theme="dark"]) .form-textarea-sm,
+:host-context([data-theme="dark"]) input[type="number"],
+:host-context([data-theme="dark"]) .form-select,
+:host-context([data-theme="dark"]) .form-select-sm {
     color: var(--primary-color);
   }
-
-  .checkbox-label .checkbox-text{
+:host-context([data-theme="dark"]) .checkbox-label .checkbox-text {
     color: var(--text-light);
   }
-  
+
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) input[type="text"],
+  :host-context([data-theme="system"]) .form-textarea,
+  :host-context([data-theme="system"]) .form-textarea-sm,
+  :host-context([data-theme="system"]) input[type="number"],
+  :host-context([data-theme="system"]) .form-select,
+  :host-context([data-theme="system"]) .form-select-sm {
+    color: var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .checkbox-label .checkbox-text {
+    color: var(--text-light);
+  }
 }

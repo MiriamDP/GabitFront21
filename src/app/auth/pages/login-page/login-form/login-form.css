@@ -14,7 +14,7 @@
     gap: 1.25rem;
 }
 
-/* ── Título ── */
+/* Título  */
 legend {
     font-family: var(--font-accent);
     font-size: 2rem;
@@ -23,14 +23,13 @@ legend {
     line-height: 1.2;
 }
 
-/* ── Grupos de campo ── */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-/* ── Inputs ── */
+/* Inputs  */
 input {
     background-color: var(--bg-color);
     width: 100%;
@@ -55,7 +54,7 @@ input:focus {
     outline-offset: 0;
 }
 
-/* ── Validación ── */
+/* Validación */
 input:required:user-invalid:not(:focus) {
     box-shadow: inset 5px 5px 10px rgba(211, 47, 47, 0.15),
                 inset -5px -5px 10px var(--shadow-light),
@@ -72,7 +71,7 @@ input:user-valid {
     outline: none;
 }
 
-/* ── Botón submit ── */
+/* Botón submit ─ */
 button {
     margin-top: 0.5rem;
     width: 60%;
@@ -116,7 +115,7 @@ button.dis {
     transform: none;
 }
 
-/* ── Link registro ── */
+/* Link registro */
 .signup-link {
     text-align: center;
     font-size: 0.88rem;
@@ -133,7 +132,7 @@ button.dis {
     text-decoration: underline;
 }
 
-/* ── Responsive ── */
+/* Responsive  */
 @media (max-width: 480px) {
     :host {
         padding: 1.75rem;
@@ -148,7 +147,7 @@ button.dis {
     }
 }
 
-/* ── Toggle contraseña ── */
+/* Toggle contraseña */
 .input-wrapper {
     position: relative;
     display: flex;

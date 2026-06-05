@@ -127,8 +127,14 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-  .creator{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .creator {
+    color: var(--text-light);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .creator {
     color: var(--text-light);
   }
 }

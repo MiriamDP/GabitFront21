@@ -24,7 +24,7 @@
   animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Scrollbar discreta del modal */
+
 .modal-content {
   scrollbar-width: thin;
   scrollbar-color: rgba(91, 122, 130, 0.35) transparent;
@@ -47,7 +47,6 @@
   background: rgba(91, 122, 130, 0.5);
 }
 
-/* Quitar glow de focus en los inputs del modal */
 .modal-content .form-input:focus,
 .modal-content .form-textarea:focus,
 .modal-content .form-select:focus,
@@ -59,7 +58,7 @@
     inset -5px -5px 10px var(--shadow-light);
 }
 
-/* Botón cerrar */
+
 .close-btn {
   position: absolute;
   top: 1.25rem;
@@ -97,7 +96,7 @@
   cursor: pointer;
 }
 
-/* Cabecera del modal */
+
 .modal-header {
   margin-bottom: 2rem;
   padding-right: 3rem;
@@ -118,7 +117,7 @@
   margin: 0;
 }
 
-/* Cabecera de columnas (labels) */
+
 .labels {
   display: grid;
   grid-template-columns: 60px 1fr 1.4fr 44px;
@@ -136,7 +135,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Cada fila de nivel como tarjeta neumórfica */
 form {
   display: grid;
   grid-template-columns: 60px 1fr 1.4fr 44px;
@@ -159,7 +157,7 @@ form:hover {
     -7px -7px 14px var(--shadow-light);
 }
 
-/* Número del nivel */
+
 form > div:first-child {
   display: flex;
   align-items: center;
@@ -181,7 +179,7 @@ form > div:first-child span {
   font-family: var(--font-accent);
 }
 
-/* Iconos de borrar */
+
 form > svg {
   color: #C2185B;
   cursor: pointer;
@@ -195,12 +193,11 @@ form > svg:hover {
   transform: scale(1.15);
 }
 
-/* Botón añadir nivel */
+
 .btn-add-small {
   margin: 1rem 0;
 }
 
-/* Contenedor del botón submit alineado a la derecha */
 .right {
   display: flex;
   justify-content: flex-end;
@@ -246,12 +243,11 @@ form > svg:hover {
     margin-bottom: 1.5rem;
   }
 
-  /* Ocultar la fila de labels (no encaja con el layout vertical) */
+
   .labels {
     display: none;
   }
 
-  /* Cada nivel se convierte en una tarjeta apilada */
   form {
     display: grid;
     grid-template-columns: 44px 1fr 32px;
@@ -281,7 +277,7 @@ form > svg:hover {
     justify-self: end;
   }
 
-  /* Label visible dentro del campo descripción en mobile */
+
   form > div:nth-child(3)::before {
     content: 'Descripción';
     display: block;

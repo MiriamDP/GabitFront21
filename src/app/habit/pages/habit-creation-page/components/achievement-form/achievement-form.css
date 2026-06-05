@@ -56,7 +56,7 @@
   padding: 1.5rem 1.25rem;
 }
 
-/* --- Selector de icono --- */
+
 .achievement-icon-input {
   position: relative;
   z-index: 5;
@@ -175,7 +175,7 @@
   border: none;
 }
 
-/*Accesibilidad especifica*/
+
 .icon-item:focus-visible,
 .btn-clear:focus-visible,
 .close-icon:focus-visible {

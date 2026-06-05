@@ -121,8 +121,15 @@
     transform: translateY(-1px);
 }
 
-@media (prefers-color-scheme: dark){
-    .see-habit-link:hover {
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .see-habit-link:hover {
+    color: var(--primary-color-300);
+    background: rgba(5, 87, 107, 0.637);
+}
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .see-habit-link:hover {
     color: var(--primary-color-300);
     background: rgba(5, 87, 107, 0.637);
 }

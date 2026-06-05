@@ -13,7 +13,7 @@ main {
     position: relative;
 }
 
-/* ── SVG fondo ── */
+/* SVG fondo */
 .path-bg {
     position: absolute;
     inset: 0;
@@ -23,7 +23,7 @@ main {
     z-index: 0;
 }
 
-/* ── Líneas del sendero ── */
+/* Líneas del sendero */
 .path-line {
     fill: none;
     stroke: var(--primary-color);
@@ -45,7 +45,7 @@ main {
     100% { stroke-dashoffset: 0; }
 }
 
-/* ── Puntos del sendero ── */
+/* Puntos del sendero  */
 .path-dot {
     fill: var(--primary-color);
     opacity: 0;
@@ -70,7 +70,7 @@ main {
     100% { opacity: 0.28; transform: scale(1); }
 }
 
-/* ── Card encima del fondo ── */
+/* Card encima del fondo  */
 .card {
     position: relative;
     z-index: 1;
@@ -78,7 +78,7 @@ main {
     max-width: 900px;
 }
 
-/* ── Error banner ── */
+/* Error banner  */
 .error-banner {
     position: relative;
     z-index: 1;
@@ -94,7 +94,7 @@ main {
     width: 100%;
 }
 
-/* ── Responsive ── */
+/* Responsive  */
 @media (max-width: 768px) {
     .path-line--right {
         display: none;
@@ -110,7 +110,7 @@ main {
 }
 
 
-/* ── Accesibilidad ── */
+/* Accesibilidad  */
 @media (prefers-reduced-motion: reduce) {
 
     .path-dot {

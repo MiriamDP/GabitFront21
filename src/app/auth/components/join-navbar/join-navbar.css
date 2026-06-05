@@ -9,7 +9,7 @@ header {
     z-index: 10;
 }
 
-/* ── Logo ── */
+/* Logo */
 header>a {
     display: flex;
     align-items: center;
@@ -21,7 +21,7 @@ header>a img {
     object-fit: contain;
 }
 
-/* ── Nav ── */
+/* NAV */
 nav ul {
     display: flex;
     gap: 0.75rem;

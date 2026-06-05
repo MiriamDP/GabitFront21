@@ -1,6 +1,4 @@
-/* ============================
-   ESTRUCTURA DEL COMPONENTE (Host)
-   ============================ */
+
 :host {
   display: block;
   width: 280px;     
@@ -25,9 +23,7 @@
   z-index: 200;
 }
 
-/* ============================
-   LOGO (Arreglo del logo gigante)
-   ============================ */
+
 .sidebar-header {
   text-align: center;
   padding-bottom: 2rem;
@@ -45,9 +41,6 @@
 
 
 
-/* ============================
-   MENÚ
-   ============================ */
 .nav-menu {
   flex: 1;
   list-style: none;
@@ -189,8 +182,14 @@ span{
               -3px -3px 6px var(--shadow-light);
 }
 
-@media (prefers-color-scheme: dark){
-  .nav-menu a.active{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .nav-menu a.active {
+    color:var(--primary-color-300);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .nav-menu a.active {
     color:var(--primary-color-300);
   }
 }

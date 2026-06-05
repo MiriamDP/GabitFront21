@@ -134,19 +134,32 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-  .habit-name{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .habit-name {
     color: var(--primary-color);
     &:hover{
       color: var(--primary-color-300);
     }
   }
-
-  .category-name{
+:host-context([data-theme="dark"]) .category-name {
     color: var(--primary-color);
   }
+:host-context([data-theme="dark"]) .habit-description {
+    color: var(--text-white);
+  }
 
-  .habit-description{
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .habit-name {
+    color: var(--primary-color);
+    &:hover{
+      color: var(--primary-color-300);
+    }
+  }
+  :host-context([data-theme="system"]) .category-name {
+    color: var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .habit-description {
     color: var(--text-white);
   }
 }

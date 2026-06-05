@@ -133,11 +133,20 @@
   }
 }
 
-@media (prefers-color-scheme: dark){
-  .comment-meta strong{
+/* Modo oscuro explicito (toggle) */
+:host-context([data-theme="dark"]) .comment-meta strong {
     color: var(--primary-color);
   }
-  .comment-content{
+:host-context([data-theme="dark"]) .comment-content {
+    color: var(--text-white);
+  }
+
+/* Modo sistema: sigue al SO */
+@media (prefers-color-scheme: dark) {
+  :host-context([data-theme="system"]) .comment-meta strong {
+    color: var(--primary-color);
+  }
+  :host-context([data-theme="system"]) .comment-content {
     color: var(--text-white);
   }
 }
